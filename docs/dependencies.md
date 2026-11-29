@@ -229,12 +229,11 @@ Orca の版が変わるたびにずれるので、書き込みは Orca に任せ
 `mise bootstrap dotfiles status` が `~/.codex/hooks.json` を「差分あり」と出すのも
 Orca の追記によるもので、異常ではない。
 
-`statusLine` の `~/.claude/statusline.py` は repo 管理（`ai/claude/statusline.py` を
-`[dotfiles]` が template で実体として書き出す）だが、同じく `run-if-present` で包む。
-`mise bootstrap` をまだ流していないマシンでは配布先にファイルが無く、素通しだと
-statusline のたびに「ファイルが無い」エラーが出続けるため。実体を配る方式なので、
-`ai/claude/statusline.py` を直したら `mise bootstrap dotfiles apply` で配り直すまで
-`~/.claude/statusline.py` には反映されない。
+`statusLine` は `[tools]` の `github:ba0918/claude-statusline` で入れる `claude-statusline` を
+`run-if-present command claude-statusline` で起動する。この repo が導入するものだが、
+`mise install` をまだ流していないマシンでは statusline のたびに「コマンドが無い」エラーが
+出続けるので、`command` mode で包んで何も出さないようにしている。`claude-statusline` は
+引数を受け付けない（渡すと終了コード 2）。
 
 `run-if-present` が飲み込むのは「依存が無い」ケースだけで、コマンド自体の失敗は
 そのまま終了コードとして伝播する。存在チェック自体が失敗した場合（権限エラーなど）、
@@ -262,7 +261,7 @@ statusline のたびに「ファイルが無い」エラーが出続けるため
   宣言が無いと mise のシムは `python3` を system の 3.12 へ落とし、system に無い `python` は
   エラーになる。3.15 系は試したうえで見送った（pyyaml 6.0.3 など、3.15 用の配布物が無い
   パッケージに固定している依存があり、apm の依存の解決結果を lock に記録できなかった）。
-  hook と statusline は `/usr/bin/python3` を絶対パスで呼ぶので、system の 3.12 のまま動く
+  hook は `/usr/bin/python3` を絶対パスで呼ぶので、system の 3.12 のまま動く
 - **ripgrep** — `[tools]` の `ripgrep`。旧 apt 版から mise 管理へ移行済み
 - **ollama** — `[tools]` の `ollama`（aqua）。公式 installer は使わず
   `ollama serve` で手動起動

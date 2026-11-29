@@ -45,7 +45,6 @@ ai/claude/*
 !ai/claude/build-settings
 !ai/claude/rules/
 !ai/claude/agents/
-!ai/claude/statusline.py
 !ai/claude/tests/
 # (explicit allow-list is appended as assets are adopted)
 
