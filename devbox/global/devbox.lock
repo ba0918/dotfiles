@@ -6,8 +6,8 @@
       "resolved": "github:NixOS/nixpkgs/5adc50831c259f87faeb09ddf930d43597197473?lastModified=1792506237&narHash=sha256-Q%2F8KLB6jNfpaUN1HAedE%2Fu%2FEt9feE%2FzYSsutBLKrCFk%3D"
     },
     "php85Extensions.pcov@latest": {
-      "last_modified": "2026-11-02T01:28:21Z",
-      "resolved": "github:NixOS/nixpkgs/5c9de89ec55bff981cb8da1a4ee92b10f1438ffc#php85Extensions.pcov",
+      "last_modified": "2026-11-22T18:15:35Z",
+      "resolved": "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356#php85Extensions.pcov",
       "source": "devbox-search",
       "version": "1.0.12",
       "systems": {
@@ -15,21 +15,21 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/vwp96anv34pkf8kkpx6gsjld8h38qffy-php-pcov-1.0.12",
+              "path": "/nix/store/dqxpsahbnhsnbk4drdysjajkad4zp22c-php-pcov-1.0.12",
               "default": true
             }
           ],
-          "store_path": "/nix/store/vwp96anv34pkf8kkpx6gsjld8h38qffy-php-pcov-1.0.12"
+          "store_path": "/nix/store/dqxpsahbnhsnbk4drdysjajkad4zp22c-php-pcov-1.0.12"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/nxcdjb3xmwll96x4s7zj9kxyz9bj2qr3-php-pcov-1.0.12",
+              "path": "/nix/store/k0bnqrl9nvs602gsv6b6qni4n37wi25v-php-pcov-1.0.12",
               "default": true
             }
           ],
-          "store_path": "/nix/store/nxcdjb3xmwll96x4s7zj9kxyz9bj2qr3-php-pcov-1.0.12"
+          "store_path": "/nix/store/k0bnqrl9nvs602gsv6b6qni4n37wi25v-php-pcov-1.0.12"
         },
         "x86_64-darwin": {
           "outputs": [
@@ -45,17 +45,17 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/c4lmrskhah1qw2r5gzcq6cvnr7xl0nyk-php-pcov-1.0.12",
+              "path": "/nix/store/3qgd5m8nv6ag9k0c0gmk0aiwxfz3ngd2-php-pcov-1.0.12",
               "default": true
             }
           ],
-          "store_path": "/nix/store/c4lmrskhah1qw2r5gzcq6cvnr7xl0nyk-php-pcov-1.0.12"
+          "store_path": "/nix/store/3qgd5m8nv6ag9k0c0gmk0aiwxfz3ngd2-php-pcov-1.0.12"
         }
       }
     },
     "php85Extensions.xdebug@latest": {
-      "last_modified": "2026-11-02T01:28:21Z",
-      "resolved": "github:NixOS/nixpkgs/5c9de89ec55bff981cb8da1a4ee92b10f1438ffc#php85Extensions.xdebug",
+      "last_modified": "2026-11-22T18:15:35Z",
+      "resolved": "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356#php85Extensions.xdebug",
       "source": "devbox-search",
       "version": "3.5.3",
       "systems": {
@@ -63,21 +63,21 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/r2m4gj4kpx2fcizq2qvjmdawc2ynwxjw-php-xdebug-3.5.3",
+              "path": "/nix/store/mgbq3x9c07prw13vc2k8a8plc2ms2alk-php-xdebug-3.5.3",
               "default": true
             }
           ],
-          "store_path": "/nix/store/r2m4gj4kpx2fcizq2qvjmdawc2ynwxjw-php-xdebug-3.5.3"
+          "store_path": "/nix/store/mgbq3x9c07prw13vc2k8a8plc2ms2alk-php-xdebug-3.5.3"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/jd0xdvjgp5xayzdd63wa2c86slkdr89f-php-xdebug-3.5.3",
+              "path": "/nix/store/9kl1pq5y1zqk1zffgl3c7w62pkcbk18d-php-xdebug-3.5.3",
               "default": true
             }
           ],
-          "store_path": "/nix/store/jd0xdvjgp5xayzdd63wa2c86slkdr89f-php-xdebug-3.5.3"
+          "store_path": "/nix/store/9kl1pq5y1zqk1zffgl3c7w62pkcbk18d-php-xdebug-3.5.3"
         },
         "x86_64-darwin": {
           "outputs": [
@@ -93,50 +93,50 @@
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/bxsrx38wavlimp89nkw95lwvf9q3qd4c-php-xdebug-3.5.3",
+              "path": "/nix/store/37wj9376vq9y29wama2c0flmhdcgi4v0-php-xdebug-3.5.3",
               "default": true
             }
           ],
-          "store_path": "/nix/store/bxsrx38wavlimp89nkw95lwvf9q3qd4c-php-xdebug-3.5.3"
+          "store_path": "/nix/store/37wj9376vq9y29wama2c0flmhdcgi4v0-php-xdebug-3.5.3"
         }
       }
     },
-    "php@latest": {
-      "last_modified": "2026-11-02T01:28:21Z",
+    "php@8.5": {
+      "last_modified": "2026-11-22T18:15:35Z",
       "plugin_version": "0.0.4",
-      "resolved": "github:NixOS/nixpkgs/5c9de89ec55bff981cb8da1a4ee92b10f1438ffc#php",
+      "resolved": "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356#php",
       "source": "devbox-search",
-      "version": "8.5.12",
+      "version": "8.5.13",
       "systems": {
         "aarch64-darwin": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/6zrslij504rm1s420i2klhkxjss2qr0f-php-with-extensions-8.5.12",
+              "path": "/nix/store/6s6y8i0gik2f8kd2gfzi7yz4r64iz50a-php-with-extensions-8.5.13",
               "default": true
             }
           ],
-          "store_path": "/nix/store/6zrslij504rm1s420i2klhkxjss2qr0f-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/6s6y8i0gik2f8kd2gfzi7yz4r64iz50a-php-with-extensions-8.5.13"
         },
         "aarch64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/bcyisq530wmfrkxrkjmr817si49wqmwl-php-with-extensions-8.5.12",
+              "path": "/nix/store/m5lbgppway0a3ikn61lwqhksqannky93-php-with-extensions-8.5.13",
               "default": true
             }
           ],
-          "store_path": "/nix/store/bcyisq530wmfrkxrkjmr817si49wqmwl-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/m5lbgppway0a3ikn61lwqhksqannky93-php-with-extensions-8.5.13"
         },
         "x86_64-linux": {
           "outputs": [
             {
               "name": "out",
-              "path": "/nix/store/x2b9xr7jbni827d82hy9mz67w1cy5rfs-php-with-extensions-8.5.12",
+              "path": "/nix/store/igcvjifxbdjjir5mi6dfvxvg64dpg9gh-php-with-extensions-8.5.13",
               "default": true
             }
           ],
-          "store_path": "/nix/store/x2b9xr7jbni827d82hy9mz67w1cy5rfs-php-with-extensions-8.5.12"
+          "store_path": "/nix/store/igcvjifxbdjjir5mi6dfvxvg64dpg9gh-php-with-extensions-8.5.13"
         }
       }
     }
