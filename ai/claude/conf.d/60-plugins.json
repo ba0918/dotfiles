@@ -1,15 +1,24 @@
 {
   "enabledPlugins": {
+    "agent-rows@claude-mods": true,
     "codex@openai-codex": true,
     "context7@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "php-lsp@claude-plugins-official": true,
     "remote-merge-skill@remote-merge-skill": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
+    "statusline-companion@claude-mods": true,
+    "timeline@claude-mods": true,
     "typescript-lsp@claude-plugins-official": true,
     "wiki@wiki-knowledge": true
   },
   "extraKnownMarketplaces": {
+    "claude-mods": {
+      "source": {
+        "source": "github",
+        "repo": "ba0918/claude-mods"
+      }
+    },
     "openai-codex": {
       "source": {
         "source": "github",
