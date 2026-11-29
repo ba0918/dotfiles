@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.17.5/.schema/devbox.schema.json",
   "packages": [
-    "php@latest",
+    "php@8.5",
     "php85Extensions.xdebug@latest",
     "php85Extensions.pcov@latest"
   ]
