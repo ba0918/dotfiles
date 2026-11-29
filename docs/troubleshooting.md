@@ -36,7 +36,7 @@
 旧方式の symlink が残っていないか、apply 後に確認する。
 
 ```bash
-for file in ~/.claude/CLAUDE.md ~/.claude/statusline.py ~/.codex/hooks.json; do
+for file in ~/.claude/CLAUDE.md ~/.codex/hooks.json; do
   if test -f "$file" && test ! -L "$file"; then
     printf 'OK: %s\n' "$file"
   else

@@ -119,11 +119,10 @@ symlink で配らないのは、設定ディレクトリのファイルが `rw` 
 dotfiles をワークスペースにした起動が仕様 5.6 節の検査で止まるため。直したら apply し直す。
 `kakoi init` は使わない（配布後は `profile/default.toml` が既にあるので、
 仕様 4.1 節どおり `init` は種類 `path` の診断で止まる）。プロファイルが `ro` に載せる
-`~/.claude/CLAUDE.md`・`~/.claude/statusline.py`・
-`~/.codex/hooks.json` の 3 つも `[dotfiles]` から template で実体を配る（`ro` が効くのは
+`~/.claude/CLAUDE.md`・`~/.codex/hooks.json` の 2 つも `[dotfiles]` から template で
+実体を配る（`ro` が効くのは
 symlink を解決した実体なので、`rw` の `~/.claude` / `~/.codex` の直下に残るリンクの名前は
 隔離の中から消して通常ファイルに差し替えられる。仕様 5.6 節・6.2 節）。
-`statusline.py` はホスト側で実行されるため、書き換えられると隔離の外でコードが動く。
 hooks は個別リンクで配るが、配布先の親ディレクトリとリンク先 `ai/shared/hooks` を
 両方 `ro` にする。前者はリンクの差し替え、後者はリンク越しの書き換えを防ぐ。
 rules / agents / output-styles のリンク先は `ro` に含めず、上の保護の限界として扱う。

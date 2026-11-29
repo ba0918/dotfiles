@@ -74,9 +74,6 @@ ro = [
     # and plugins/ is where an installed plugin's own hooks live.
     "~/.claude/settings.local.json",
     "~/.claude/plugins",
-    # The host runs statusline.py outside the isolation, through statusLine. Writable
-    # here would mean arbitrary code on the host.
-    "~/.claude/statusline.py",
     "~/.claude/hooks",
     "~/.claude/rules",
     "~/.claude/output-styles",

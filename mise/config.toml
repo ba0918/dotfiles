@@ -78,11 +78,10 @@ compile = false
 "~/.config/secretlint" = "../git/.config/secretlint"
 
 # Claude Code: tests / pyc を配らないため個別宣言する。
-# CLAUDE.md / statusline.py はリンクの差し替えを防ぐため実体配布（変更後に再 apply）。
+# CLAUDE.md はリンクの差し替えを防ぐため実体配布（変更後に再 apply）。
 # hooks は配布先の親とリンク先を ro で保護する。制約と限界: docs/kakoi.md。
 "~/.claude/.gitkeep" = "../ai/claude/.gitkeep"
 "~/.claude/CLAUDE.md" = { source = "../ai/claude/CLAUDE.md", mode = "template" }
-"~/.claude/statusline.py" = { source = "../ai/claude/statusline.py", mode = "template" }
 "~/.claude/output-styles/gal.md" = "../ai/shared/persona/gal.md"
 "~/.claude/rules/interaction.md" = "../ai/shared/interaction.md"
 "~/.claude/rules/human-readable.md" = "../ai/shared/human-readable.md"
@@ -224,7 +223,7 @@ pnpm = "latest"
 # python: PATH 上の python / python3 の版。宣言が無いと mise のシムは python3 を
 # system の /usr/bin/python3 へ落とし、system に無い `python` はエラーになる。
 # 系列は固定する（新しい系列は、対応していないライブラリが出やすい）。
-# hook と statusline は /usr/bin/python3 を絶対パスで呼ぶので、ここの版に左右されない
+# hook は /usr/bin/python3 を絶対パスで呼ぶので、ここの版に左右されない
 python = "3.14"
 ripgrep = "latest"
 # rust: rust-analyzer は Claude Code の LSP プラグイン用。rustup component add は
@@ -268,6 +267,7 @@ gcloud = "latest"
 # run-if-present: hook の repo 外依存を存在チェック付きで起動する自作 CLI。
 # kakoi: codex を隔離して起動する自作 CLI（docs/kakoi.md）。
 # kemi: 変更を人のレビューに出すローカルの diff ビューア（diff-review の提示手段）。
+# claude-statusline: Claude Code の statusLine を出す自作 CLI。
 # どれも自分がリリースするので minimum_release_age で待たない（0d）。github backend は
 # aqua registry を通らないので cosign 検証は無い。GitHub Artifact Attestations は
 # リリースに付いていれば検証され、無ければ asset の digest / checksum の照合だけになる
@@ -277,6 +277,7 @@ gcloud = "latest"
 "github:ba0918/kotowari" = { version = "latest", minimum_release_age = "0d" }
 "github:ba0918/command-guardian" = { version = "latest", minimum_release_age = "0d" }
 "github:ba0918/shoryo" = { version = "latest", minimum_release_age = "0d" }
+"github:ba0918/claude-statusline" = { version = "latest", minimum_release_age = "0d" }
 "npm:wrangler" = "latest"
 "npm:cf" = "latest"
 
