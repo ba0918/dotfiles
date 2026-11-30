@@ -304,14 +304,14 @@ url = "https://github.com/ba0918/kemi/releases/download/v0.4.5/kemi-x86_64-unkno
 url_api = "https://api.github.com/repos/ba0918/kemi/releases/assets/770081006"
 
 [[tools."github:ba0918/kotowari"]]
-version = "kotowari-v0.8.4"
+version = "kotowari-v0.8.5"
 backend = "github:ba0918/kotowari"
 specifiers = ["latest"]
 
 [tools."github:ba0918/kotowari"."platforms.linux-x64"]
-checksum = "sha256:3fc9af2d37d615dd3245e787889f5dc7050c798953e5ac11d927c231fcbd7621"
-url = "https://github.com/ba0918/kotowari/releases/download/kotowari-v0.8.4/kotowari-v0.8.4-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/kotowari/releases/assets/803124141"
+checksum = "sha256:be7b878ae276c9c67a1cf9a274b8a224e444484749aee8af4f3fc7f4d0421f18"
+url = "https://github.com/ba0918/kotowari/releases/download/kotowari-v0.8.5/kotowari-v0.8.5-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/kotowari/releases/assets/807927494"
 
 [[tools."github:ba0918/run-if-present"]]
 version = "0.1.0"
@@ -325,15 +325,14 @@ url = "https://github.com/ba0918/run-if-present/releases/download/v0.1.0/run-if-
 url_api = "https://api.github.com/repos/ba0918/run-if-present/releases/assets/541588532"
 
 [[tools."github:ba0918/shoryo"]]
-version = "0.2.0"
+version = "0.3.0"
 backend = "github:ba0918/shoryo"
 specifiers = ["latest"]
 
 [tools."github:ba0918/shoryo"."platforms.linux-x64"]
-checksum = "sha256:526cd2af112e36c9a970cd50b6e30f8302da4792509a2c7cb314c878ede85db3"
-checksum_source = "mise-versions"
-url = "https://github.com/ba0918/shoryo/releases/download/v0.2.0/shoryo-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/shoryo/releases/assets/718673369"
+checksum = "sha256:5100df751dab1693728945b6b7a3f18162bc5e5280fcee6f149f351fac4f75c3"
+url = "https://github.com/ba0918/shoryo/releases/download/v0.3.0/shoryo-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/shoryo/releases/assets/807776008"
 
 [[tools.glab]]
 version = "1.131.0"
