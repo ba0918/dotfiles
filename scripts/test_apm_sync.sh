@@ -40,17 +40,25 @@ mkdir -p "${TMP}/bin"
 cat > "${TMP}/bin/apm" <<SH
 #!/usr/bin/env bash
 printf '%s\n' "\$*" >> "${TMP}/calls"
+if [ -n "\${APM_HOME:-}" ] && [ -f "\${APM_HOME}/apm.yml" ]; then
+	cp "\${APM_HOME}/apm.yml" "${TMP}/seen-\$1.yml"
+fi
 if [ "\$1" = "\${APM_FAIL_ON:-}" ]; then
 	exit 3
 fi
 SH
 chmod +x "${TMP}/bin/apm"
 
+# The machine-local dev list defaults to a path that does not exist, so the
+# list of the machine running the tests never leaks in.
 run() {
 	local manifest="$1"
 	: > "${TMP}/calls"
+	rm -f "${TMP}"/seen-*.yml
 	set +e
 	OUT="$(PATH="${TMP}/bin:/usr/bin:/bin" APM_SYNC_MANIFEST="${manifest}" \
+		APM_SYNC_DEV_LIST="${DEV_LIST:-${TMP}/no-dev-list}" \
+		APM_HOME="${TMP}/apm-home" \
 		APM_FAIL_ON="${FAIL_ON:-}" bash "${SCRIPT}" 2>&1)"
 	RC=$?
 	set -e
@@ -117,6 +125,44 @@ check "install is not attempted after a failed update" '! grep -q "^install" <<<
 
 FAIL_ON=install run "${TMP}/mixed.yml"
 check "a failed install fails the run" '[ "${RC}" -ne 0 ]'
+
+# --- dev list: entries linked to a local checkout are left to the person ----------------
+
+mkdir -p "${TMP}/apm-home"
+cp "${TMP}/mixed.yml" "${TMP}/apm-home/apm.yml"
+
+run "${TMP}/mixed.yml"
+check "without a dev list apm sees the deployed manifest as is" \
+	'cmp -s "${TMP}/seen-install.yml" "${TMP}/mixed.yml"'
+
+cat > "${TMP}/dev-list" <<'LIST'
+# skills linked to a checkout on this machine
+
+owner/skills/skills/own-skill
+other/repo/skills/thing#89abcdef0123456789abcdef0123456789abcdef
+LIST
+
+DEV_LIST="${TMP}/dev-list" run "${TMP}/mixed.yml"
+check "a dev list run succeeds" '[ "${RC}" -eq 0 ]'
+check "a listed unpinned entry is not passed to update" \
+	'[ "$(sed -n 1p <<<"${CALLS}")" = "update -g --yes owner/own-rules" ]'
+check "apm does not see the listed entries in the manifest" \
+	'! grep -qE "own-skill|other/repo" "${TMP}/seen-update.yml" && ! grep -qE "own-skill|other/repo" "${TMP}/seen-install.yml"'
+check "apm still sees the other entries" \
+	'grep -q "owner/own-rules" "${TMP}/seen-install.yml" && grep -q "other/plugin#" "${TMP}/seen-install.yml"'
+check "the deployed manifest is restored after the run" \
+	'cmp -s "${TMP}/apm-home/apm.yml" "${TMP}/mixed.yml"'
+
+DEV_LIST="${TMP}/dev-list" FAIL_ON=install run "${TMP}/mixed.yml"
+check "a failed install with a dev list fails the run" '[ "${RC}" -ne 0 ]'
+check "the deployed manifest is restored after a failed run" \
+	'cmp -s "${TMP}/apm-home/apm.yml" "${TMP}/mixed.yml"'
+
+printf 'owner/not-in-manifest\n' > "${TMP}/dev-list-typo"
+DEV_LIST="${TMP}/dev-list-typo" run "${TMP}/mixed.yml"
+check "a dev list entry missing from the manifest fails" '[ "${RC}" -ne 0 ]'
+check "nothing is run for a dev list entry missing from the manifest" '[ -z "${CALLS}" ]'
+check "the missing dev list entry is named" 'grep -q "owner/not-in-manifest" <<<"${OUT}"'
 
 # --- the real manifest ---------------------------------------------------------------
 
