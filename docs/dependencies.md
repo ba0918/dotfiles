@@ -253,6 +253,13 @@ Orca の追記によるもので、異常ではない。
   名前を渡さない `apm update -g` は pin を上流の新しいリリースタグへ書き換えるので、
   `apm-sync.sh` は pin の無い項目だけを `apm update` に渡し、残りを `apm install -g`
   （`apm.lock.yaml` と pin の commit に留まる）で入れる。
+  そのマシンで開発中のスキルは、`~/.claude/skills/<名前>` と `~/.agents/skills/<名前>` を
+  開発 repo のスキルディレクトリへの symlink にし、apm.yml の項目をマシン固有の
+  `~/.config/dotfiles/apm-dev-skills` に 1 行ずつ書く。`apm-sync.sh` はその項目を外した
+  manifest で apm を実行し、終わったら `~/.apm/apm.yml` を元に戻す。apm は symlink を
+  経由した配置を拒否するので、一覧に無いまま symlink にすると install 全体が失敗する。
+  既に apm で配った項目を移すときは、編集済みのファイルを退避してから
+  `apm uninstall -g <項目>` で lock から外し、その後で symlink を張る
   プロジェクト単位の `apm.yml` はそれぞれのリポジトリで管理する
 - **kemi** — 変更を人のレビューに出すローカルの diff ビューア。本体は `[tools]` の
   `github:ba0918/kemi`（自分がリリースするので `minimum_release_age` は per-tool で 0d）、
