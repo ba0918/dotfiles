@@ -221,6 +221,9 @@ ollama = "latest"
 "npm:@opencode/cli" = { version = "latest", minimum_release_age = "0d", allow_builds = "@opencode/cli" }
 # pi: お試し導入のコーディング agent（aqua:earendil-works/pi）。aqua の検証は sha256 のみ
 pi = { version = "latest", minimum_release_age = "0d" }
+# antigravity-cli: お試し導入の Google Antigravity の CLI（aqua:google-antigravity/antigravity-cli）。
+# コマンド名は agy。他の AI CLI と同じく最新追従のため 0d。aqua の検証は sha256 のみ
+antigravity-cli = { version = "latest", minimum_release_age = "0d" }
 pnpm = "latest"
 # python: PATH 上の python / python3 の版。宣言が無いと mise のシムは python3 を
 # system の /usr/bin/python3 へ落とし、system に無い `python` はエラーになる。
