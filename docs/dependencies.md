@@ -242,7 +242,8 @@ Orca の追記によるもので、異常ではない。
 ## その他
 
 - **apm** — `[tools]` の `pipx:apm-cli` で導入。Agent Package Manager。
-  ユーザースコープの `~/.apm/apm.yml` は `ai/apm/apm.yml` から symlink 配布し、
+  ユーザースコープの `~/.apm/apm.yml` は `ai/apm/apm.yml` から実体配布し（apm が書き戻すと
+  symlink が実ファイルに置き換わるため）、
   `mise run bootstrap` の `scripts/apm-sync.sh` が宣言どおりに規範スキルを
   `~/.claude/skills` と `~/.agents/skills` に入れる。自分のリポジトリ
   （規範の `ba0918/agentic-rules`、workflow の `ba0918/agentic-workflow` 等）は pin せず
