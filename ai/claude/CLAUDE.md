@@ -24,7 +24,7 @@ Read only the skills that apply to the current work.
 | When                                     | Read                        |
 | ---------------------------------------- | --------------------------- |
 | architecture / design decision           | ba0918-design, ba0918-reuse |
-| implementation                           | ba0918-tdd                  |
+| implementation / tests / mutation testing | ba0918-testing             |
 | writing prose for a person               | ba0918-readability          |
 | information placement decision           | ba0918-placement            |
 | document creation / organization / pruning | ba0918-documents           |
@@ -34,7 +34,6 @@ Read only the skills that apply to the current work.
 | diff review                              | ba0918-diff-review          |
 | release                                  | ba0918-release              |
 | CI / CD pipeline (workflow files)        | ba0918-ci                   |
-| mutation testing (run / configure / CI)  | ba0918-mutation-testing     |
 | verification / review                    | ba0918-verification         |
 | worktree                                 | ba0918-worktree             |
 
