@@ -84,9 +84,6 @@ if status is-interactive
     abbr gap 'git add -p'
     abbr gls 'git log --oneline --grep'
 
-    # mise
-    abbr mui 'mise up --interactive'
-
     # AI usage ledger（bunx で実行。たまにしか使わないため install はしない）
     abbr ccul 'bunx ccusage-ledger'
 
