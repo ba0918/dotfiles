@@ -109,8 +109,10 @@ compile = false
 
 # APM: ユーザースコープの manifest。規範スキル（agentic-rules 等）を各エージェント CLI に
 # 配る宣言で、実体は bootstrap タスクの scripts/apm-sync.sh が ~/.claude/skills と
-# ~/.agents/skills に置く。apm.lock.yaml は生成物として ~/.apm 側に留める
-"~/.apm/apm.yml" = "../ai/apm/apm.yml"
+# ~/.agents/skills に置く。apm.lock.yaml は生成物として ~/.apm 側に留める。
+# apm は apm.yml を一時ファイルからの rename で書き戻し、symlink を実ファイルに
+# 置き換えて次の apply を止めるため、symlink ではなく実体配布する
+"~/.apm/apm.yml" = { source = "../ai/apm/apm.yml", mode = "template" }
 
 # Codex: hooks.json はリンク差し替え防止のため実体配布。スクリプトは Claude と共有。
 # tests / pyc を配らないため個別宣言する。ro の範囲: docs/kakoi.md。
