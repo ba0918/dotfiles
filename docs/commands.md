@@ -68,15 +68,31 @@ GitHub Actions（`.github/workflows/ci.yml`）が main への push で全テス�
 secret スキャン（gitleaks + secretlint）を回す。PR 運用ではないので CI は入った後の
 検知器であり、push 前に手元で回すのが基本。
 
-このリポジトリでは、clone 後に `lefthook install` を一度実行する。
-コミット前に ShellCheck と git template の pre-commit hook（環境固有語と secretlint の検査）、
-push 前に全テストが走る。hook は環境固有語の一覧が無いとコミットを拒否する
+このリポジトリだけで hk を試用する。コミット前に ShellCheck と Git テンプレートの
+pre-commit hook（環境固有語と secretlint の検査）、push 前に全テストが走る。
+コミット前は未ステージの変更を一時退避し、ステージ済みの内容を検査してから元に戻す。
+自動修正や自動ステージはしない。環境固有語の一覧が無いとコミットを拒否する
 （[依存](dependencies.md)の「環境固有語の一覧」）。
 secretlint の依存は `npm ci --prefix git/.config/secretlint --ignore-scripts --no-fund --no-audit` で導入する。
-ShellCheck の版は CI・Lefthook とも `mise/config.toml` を参照する。
-更新時は CI の配布アーカイブの SHA-256 も合わせて更新する。
+ShellCheck の版は CI・hk とも `mise/config.toml` を参照する。更新時は CI の配布アーカイブの
+SHA-256 も合わせて更新する。
+
+clone 後、リポジトリのルートで次を実行する。既存の `pre-commit`・`pre-push` があれば、
+内容を確認して `git rev-parse --git-path hooks` が示すディレクトリの外へ退避してから
+hk を登録する。`--global` は使わない。
 
 ```bash
+mise trust ./mise.toml
+mise install --locked hk
+mise x hk -- hk validate
+mise x hk -- hk install --mise
+```
+
+切り戻す場合は、設定を戻す前に `mise x hk -- hk uninstall` を実行し、移行前の
+リポジトリ設定と退避したフックを戻す。Lefthook のグローバル設定は変更しない。
+
+```bash
+mise x hk -- hk run pre-commit --plan      # 実行対象を表示（検査・退避はしない）
 mise run test                              # 全テスト（scripts/run-tests.sh。CI と同じ入口）
 mise run lint                              # 追跡中の bash スクリプト全部に shellcheck（scripts/lint.sh）
 ```

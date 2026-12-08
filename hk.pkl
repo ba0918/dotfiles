@@ -1,0 +1,32 @@
+amends "hk:/Config.pkl"
+
+hooks {
+  ["pre-commit"] {
+    // Secretlint reads files from disk, so it needs the staged contents there.
+    stash = "git"
+    fix = false
+    stage = false
+    steps {
+      ["lint"] {
+        check = #"MISE_GLOBAL_CONFIG_FILE="$PWD/mise/config.toml" mise x shellcheck -- bash scripts/lint.sh"#
+        output_summary = "combined"
+      }
+      ["secrets"] {
+        check = #"MISE_GLOBAL_CONFIG_FILE="$PWD/mise/config.toml" XDG_CONFIG_HOME="$PWD/git/.config" mise x node -- bash git/.config/git/template/hooks/pre-commit"#
+        output_summary = "combined"
+      }
+    }
+  }
+  ["pre-push"] {
+    steps {
+      ["tests"] {
+        // The test suite creates its own Git repositories, including from linked worktrees.
+        check = """
+          unset $(git rev-parse --local-env-vars)
+          MISE_GLOBAL_CONFIG_FILE="$PWD/mise/config.toml" mise run test
+          """
+        output_summary = "combined"
+      }
+    }
+  }
+}

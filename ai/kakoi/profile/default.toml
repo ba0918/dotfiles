@@ -294,7 +294,7 @@ examples.allow = [
 # The pre-commit and pre-push hooks run the secret scan, lint and tests; skipping them
 # lets a leaked credential or a failing change reach history or the remote. `-n` means
 # --no-verify only for commit (for push it is --dry-run), so it has a rule of its own.
-# The LEFTHOOK* variables turn lefthook off or swap its binary from the environment.
+# Hook runner overrides can disable checks or replace their configuration.
 [[commands.guard]]
 program = "git"
 guard-absolute-path = true
@@ -302,7 +302,11 @@ reason = "commit and push hooks run the secret scan and the tests; do not skip t
 options-with-value = ["-C", "-c", "--config-env", "--git-dir", "--work-tree", "--namespace"]
 for = [["commit"], ["push"], ["merge"], ["rebase"], ["am"], ["cherry-pick"], ["revert"]]
 deny-flags = ["--no-verify"]
-deny-env = ["LEFTHOOK", "LEFTHOOK_BIN", "LEFTHOOK_EXCLUDE"]
+deny-env = [
+    "LEFTHOOK", "LEFTHOOK_BIN", "LEFTHOOK_EXCLUDE",
+    "HK", "HK_SKIP_HOOK", "HK_SKIP_HOOKS", "HK_SKIP_STEP", "HK_SKIP_STEPS",
+    "HK_FILE", "HK_CONFIG_DIR", "HK_STASH",
+]
 examples.deny = [
     "git commit --no-verify -m msg",
     "git push --no-verify",
@@ -310,6 +314,11 @@ examples.deny = [
     "git rebase --no-verify main",
     "LEFTHOOK=0 git commit -m msg",
     "LEFTHOOK_BIN=/bin/true git push",
+    "HK=0 git commit -m msg",
+    "HK_SKIP_STEPS=secrets git commit -m msg",
+    "HK_SKIP_HOOKS=pre-push git push",
+    "HK_FILE=other.pkl git commit -m msg",
+    "HK_STASH=none git commit -m msg",
 ]
 examples.allow = [
     "git commit -m 'drop --no-verify from the docs'",
