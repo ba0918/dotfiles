@@ -257,14 +257,14 @@ url = "https://github.com/x-motemen/ghq/releases/download/v1.12.0/ghq_linux_amd6
 url_api = "https://api.github.com/repos/x-motemen/ghq/releases/assets/706006368"
 
 [[tools."github:ba0918/claude-statusline"]]
-version = "0.1.1"
+version = "0.2.0"
 backend = "github:ba0918/claude-statusline"
 specifiers = ["latest"]
 
 [tools."github:ba0918/claude-statusline"."platforms.linux-x64"]
-checksum = "sha256:f098c732cc06d9bd5388c1e839429a18c1381953239b881ff71eff85a3fee57e"
-url = "https://github.com/ba0918/claude-statusline/releases/download/v0.1.1/claude-statusline-v0.1.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/claude-statusline/releases/assets/808801894"
+checksum = "sha256:92d754ea5ab92417da5d7739c221f2bc980bc5faedca2cb9305f23dbadf01451"
+url = "https://github.com/ba0918/claude-statusline/releases/download/v0.2.0/claude-statusline-v0.2.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/claude-statusline/releases/assets/851686893"
 
 [[tools."github:ba0918/clipboard2path-wsl"]]
 version = "0.5.0"

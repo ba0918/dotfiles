@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "${1-}:$#" in
+  :0) dry_run=false ;;
+  --dry-run:1) dry_run=true ;;
+  *) printf 'Usage: apply-statusline [--dry-run]\n' >&2; exit 2 ;;
+esac
+
+dir="${HOME:?}/.gemini/antigravity-cli"
+target="$dir/settings.json"
+command='run-if-present command claude-statusline --provider agy'
+
+# The CLI rewrites this file; never follow a settings symlink into another file.
+if [[ -L "$target" || ( -e "$target" && ! -f "$target" ) ]]; then
+  printf 'error: Antigravity settings must be a regular file\n' >&2
+  exit 1
+fi
+
+current='{}'
+if [[ -f "$target" ]]; then
+  if ! current=$(jq -ces 'if length == 1 and (.[0] | type == "object") then .[0] else error("expected one object") end' "$target" 2>/dev/null); then
+    printf 'error: Antigravity settings must contain one JSON object\n' >&2
+    exit 1
+  fi
+fi
+
+updated=$(jq -ce --arg command "$command" '
+  .statusLine |= (
+    if . == null then {} elif type == "object" then . else error("statusLine must be an object") end
+    | if .command == null or .command == "" or .command == $command then .
+      else error("another statusLine command is configured; remove it before applying") end
+    | if has("stack_with_default") then . else .stack_with_default = true end
+    | . + {type: "command", command: $command, enabled: true}
+  )
+' <<< "$current")
+
+if [[ "$updated" == "$current" ]]; then
+  printf 'Antigravity status line is already configured.\n'
+elif "$dry_run"; then
+  printf 'Would enable the Antigravity status line.\n'
+else
+  mkdir -p -- "$dir"
+  temp=$(mktemp -- "$dir/.settings.json.XXXXXXXX")
+  trap 'rm -f -- "$temp"' EXIT
+  jq . <<< "$updated" > "$temp"
+  mv -T -- "$temp" "$target"
+  trap - EXIT
+  printf 'Antigravity status line enabled.\n'
+fi
