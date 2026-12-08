@@ -119,6 +119,7 @@ bash scripts/test_docker_install.sh        # Docker 導入スクリプト
 bash scripts/test_ssh_install.sh           # sshd 導入スクリプト
 bash scripts/test_run_tests.sh             # テスト入口（run-tests.sh）自身
 bash scripts/test_lint.sh                  # lint 入口（lint.sh）自身
+bash scripts/test_dsh_fork.sh              # dsh の起動 wrapper（dsh-fork.sh）。force-push への追従とビルドの判定
 bash scripts/test_pre_commit.sh            # git template の pre-commit hook（環境固有語・secretlint・プロジェクトの hook への中継。要 mise run bootstrap）
 ```
 
@@ -139,6 +140,25 @@ aqua 版から移行する既存マシンでも、上の `init --no-hook` を実
 `./bootstrap.sh` は導入後にこの初期化を行うが、`mise bootstrap` 単独では行わない。
 再生成後は `systemctl --user cat clipboard2path` で `ExecStart` が github 版の導入先を
 指すことと、`clipboard2path-wsl status` でサービスの状態を確認する。
+
+## DeepSeek Harness（時雨堂 fork）
+
+npm には無いので、ghq の checkout（`shiguredo/deepseek-harness`）をビルドして使う。
+fish の `dsh` が `scripts/dsh-fork.sh` を呼ぶ。
+
+```bash
+ghq get shiguredo/deepseek-harness  # 初回だけ
+dsh --check                # 更新を確認 → 必要なら pnpm install / build → dsh web を起動
+dsh                        # ビルド済みのまま dsh web を起動
+dsh --check web --no-open  # 引数があればそのまま dsh に渡す（web は省略できない）
+```
+
+- dsh はカレントディレクトリで起動する（作業ディレクトリは `process.cwd()` で決まる）
+- fork のブランチは upstream への追従のたびに force-push される。`--check` は、手元の
+  ブランチが前回取得した remote のコミットのままなら新しいコミットへ移し、未コミットの
+  変更や手元のコミットがあれば止まる
+- fork の Node 要件がグローバルの node より新しいときは、checkout 直下の
+  `.mise.local.toml` で node を指定する（グローバルの gitignore で除外済み）
 
 ## devbox / PHP
 
