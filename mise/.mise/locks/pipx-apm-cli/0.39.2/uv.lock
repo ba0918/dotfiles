@@ -8,7 +8,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-11-30T01:13:17.940629483Z"
+exclude-newer = "2026-11-30T12:28:06.291318508Z"
 
 [[package]]
 name = "aiohappyeyeballs"
@@ -216,7 +216,7 @@ wheels = [
 
 [[package]]
 name = "apm-cli"
-version = "0.39.1"
+version = "0.39.2"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "click" },
@@ -237,9 +237,9 @@ dependencies = [
     { name = "watchdog" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fb/60/3121ddecf7c5c5a74799bad82c670c1dcb23fae528fe94ae86209b1ca43a/apm_cli-0.39.1.tar.gz", hash = "sha256:b569fea62e19504a8d5fd4983f765241eacebd4d7f64465c105b755450b67b96", size = 2880767, upload-time = "2026-11-26T16:41:59.542Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/11/da/1a5526a18149dfb704063cbec58739afb408abdf48b02401c4bb84d2dd44/apm_cli-0.39.2.tar.gz", hash = "sha256:377ae1add185684f5e9237e8f1413a90fb017d7d45b1d1fd269c4f58cdeecb9e", size = 2889088, upload-time = "2026-11-30T09:28:50.947Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fa/68/2c86228fd2a30be0b8f8031bd84524edf463299632e6e450ba645bf75467/apm_cli-0.39.1-py3-none-any.whl", hash = "sha256:af1636869ee0217129549f16d8ac9e645c77af5a6d4fbfc9dbd08e47bdefd0da", size = 3252236, upload-time = "2026-11-26T16:41:57.649Z" },
+    { url = "https://files.pythonhosted.org/packages/29/05/650cb57c52ef73b266d9ed57e8d80e8745feda41319f062a2ecf74d193e9/apm_cli-0.39.2-py3-none-any.whl", hash = "sha256:bd4278b4f353060c346fe20355a64d2dc2584c5af88d09d5e5ba10926399e9d6", size = 3261618, upload-time = "2026-11-30T09:28:49.237Z" },
 ]
 
 [[package]]
@@ -860,7 +860,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "apm-cli", specifier = "==0.39.1" }]
+requires-dist = [{ name = "apm-cli", specifier = "==0.39.2" }]
 
 [[package]]
 name = "multidict"
