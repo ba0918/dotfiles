@@ -42,9 +42,11 @@
   持てばよく、このマシンでは `lefthook install` を打たない（打つと lefthook が
   この hook を `pre-commit.old` に退避して自分の hook に置き換え、検査が止まる）。
   lefthook は `[tools]` の `lefthook` で入り、PATH に無ければ mise の shims から探す。
-  見つからなければコミットを拒否する。dotfiles 自身は `lefthook install` した上で
-  `lefthook.yml` からこの hook を呼ぶので、そこでは `LEFTHOOK=0` を付けて
-  入れ子の lefthook を止めている
+  見つからなければコミットを拒否する。dotfiles 自身は hk からこのスクリプトを呼ぶ。
+  ほかのリポジトリ向けの Git テンプレートは hk には中継しない
+- **hk** — dotfiles 自身で試用する Git フックの実行ツール。ルートの `mise.toml` と
+  `mise.lock` で版と配布物を固定する。Pkl の評価器は同梱され、別途 Pkl の導入は不要。
+  登録・切り戻しは [テストの手順](commands.md#テスト)を参照
 
 ## fish
 

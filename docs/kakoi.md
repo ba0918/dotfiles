@@ -206,8 +206,9 @@ force push（`--force` 系のフラグ、`--mirror`、`+` で始まる refspec�
 （`-c alias.*`、`git config alias.*`。別名で force push を包む迂回を塞ぐ）、GitHub 上の
 削除と archive（`gh issue delete`、`gh repo delete` / `archive`、`gh release delete` /
 `delete-asset`、`gh api -X DELETE`）、commit / push の hook の飛ばし（`--no-verify`、
-commit の `-n`、`LEFTHOOK` / `LEFTHOOK_BIN` / `LEFTHOOK_EXCLUDE` の環境変数、
-`core.hooksPath` の書き換え）。hook は secretlint と lint とテストを回すので、
+commit の `-n`、`LEFTHOOK` / `LEFTHOOK_BIN` / `LEFTHOOK_EXCLUDE` や `HK` / `HK_SKIP_*` /
+`HK_FILE` / `HK_CONFIG_DIR` / `HK_STASH` の環境変数、`core.hooksPath` の書き換え）。
+hook は secretlint と lint とテストを回すので、
 飛ばすと秘密や壊れた変更が履歴やリモートへ届く。規則は `guard-absolute-path` で
 `/usr/bin/git` のような絶対パスでの起動も見張り、見張りの外にある Debian の2つ目の
 git（`/usr/lib/git-core/git` とそこへリンクする `git-commit` 等）は `hide` で起動できなくする。
