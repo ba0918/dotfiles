@@ -97,6 +97,18 @@ mise run test                              # 全テスト（scripts/run-tests.sh
 mise run lint                              # 追跡中の bash スクリプト全部に shellcheck（scripts/lint.sh）
 ```
 
+編集中のシェルスクリプトだけを手元で検査・修正する場合:
+
+```bash
+mise x hk -- hk check                      # 変更されたシェルスクリプトを検査するだけ
+mise x hk -- hk fix --step shellcheck      # 自動修正できる指摘だけを作業ツリーに反映
+git diff                                   # 修正内容を見て、必要な変更を自分でステージする
+```
+
+手動実行はステージ済みの内容に限らず、作業ツリー上のファイルを対象にする。
+修正後に再検査し、自動修正できない指摘が残っていれば失敗として報告する。
+コミット前と CI の全体検査は変わらない。
+
 個別に回すとき:
 
 ```bash
