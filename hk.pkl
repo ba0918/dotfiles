@@ -1,6 +1,17 @@
 amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+// Top-level steps would also run on commit, which already checks all tracked Bash scripts.
+local manualShellcheck = new Mapping<String, Step> {
+  ["shellcheck"] = (Builtins.shellcheck) {
+    prefix = List("mise", "x", "shellcheck", "--")
+  }
+}
 
 hooks {
+  ["check"] { steps = manualShellcheck }
+  ["fix"] { steps = manualShellcheck }
+
   ["pre-commit"] {
     // Secretlint reads files from disk, so it needs the staged contents there.
     stash = "git"
