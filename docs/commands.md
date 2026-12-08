@@ -47,6 +47,21 @@ scripts/generate-deny.sh opencode-apply  # ~/.config/opencode/opencode.json の 
 bash scripts/apm-sync.sh            # 規範スキルを同期（bootstrap でも実行）。pin の無い項目は最新へ、pin した項目は据え置き
 ```
 
+### Antigravity CLI のステータスライン
+
+起動中の `agy` を閉じてから、次のコマンドを実行する。
+
+```bash
+mise install github:ba0918/claude-statusline  # agy 対応は v0.2.0 以降
+mise run agy:statusline -- --dry-run          # 変更予定だけ確認
+mise run agy:statusline                       # 有効化。次回の agy 起動から反映
+```
+
+`agy` 自身が設定を書き戻すため、bootstrap では設定全体を配布しない。このタスクは
+`~/.gemini/antigravity-cli/settings.json` の `statusLine` だけを変更し、初期設定では組み込み表示の下に
+カスタム表示を追加する。別のカスタムコマンドが設定されていれば上書きしない。切り替える場合は
+先に agy の `/statusline delete` で解除する。同じ操作で組み込み表示だけに戻せる。
+
 ## テスト
 
 GitHub Actions（`.github/workflows/ci.yml`）が main への push で全テスト・shellcheck・
