@@ -210,7 +210,7 @@ lazygit = "latest"
 # （旧 code.gitea.io/tea は go.mod の宣言と食い違い導入不能）。上げるときは gitea.com/gitea/tea の release を見る
 "go:gitea.dev/tea" = "0.16.0"
 neovim = "latest"
-node = "26.12.1"
+node = "26.14.0"
 # ollama: ローカル LLM。公式 installer（/usr/local/bin + systemd service）ではなく
 # バイナリだけを mise で持つ。サーバは使うときに `ollama serve` で手動起動
 ollama = "latest"
@@ -229,7 +229,7 @@ pnpm = "latest"
 # system の /usr/bin/python3 へ落とし、system に無い `python` はエラーになる。
 # 系列は固定する（新しい系列は、対応していないライブラリが出やすい）。
 # hook は /usr/bin/python3 を絶対パスで呼ぶので、ここの版に左右されない
-python = "3.14"
+python = "3.15"
 ripgrep = "latest"
 # rust: rust-analyzer は Claude Code の LSP プラグイン用。rustup component add は
 # その時点の toolchain にしか入らず、latest で版が上がると消えるので宣言する
@@ -261,7 +261,7 @@ zellij = "latest"
 # 0.9.8 に fish 4.x 退行（embedded cd.fish 未対応）があったが 0.10.0 で修正済み
 zoxide = "latest"
 lefthook = "latest"
-npm = "12.2.0"
+npm = "12.2.3"
 "npm:fkill-cli" = "latest"
 "npm:hunkdiff" = "latest"
 # Claude Code の typescript-lsp プラグインが起動する LSP。npm -g は node の版ごとに
