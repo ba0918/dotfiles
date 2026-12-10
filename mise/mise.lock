@@ -3,14 +3,14 @@
 lockfile_version = 4
 
 [[tools.antigravity-cli]]
-version = "1.5.27"
+version = "1.5.28"
 backend = "aqua:google-antigravity/antigravity-cli"
 specifiers = ["latest"]
 
 [tools.antigravity-cli."platforms.linux-x64"]
-checksum = "sha256:7265b9b1ce68fce4e5b29e12bcfbb2c67a04c675d5b1f7698ed6d693e93422d2"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.27/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/852896997"
+checksum = "sha256:b648a39bbab6d15c9b8516395cc59a14e39ae6c3ead23dc7f9d98cfe37371613"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.28/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/859219671"
 
 [[tools."aqua:jetify-com/devbox"]]
 version = "0.23.0"
@@ -46,24 +46,24 @@ url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-
 url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/753396224"
 
 [[tools.atuin]]
-version = "18.25.1"
+version = "18.26.0"
 backend = "aqua:atuinsh/atuin"
 specifiers = ["latest"]
 
 [tools.atuin."platforms.linux-x64"]
-checksum = "sha256:bd586c8c5ba631c3e545b1665fdd0bfc1d8aa4954e6b6a488dc712c8d8a89f10"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.25.1/atuin-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/773455537"
+checksum = "sha256:46c3881c3ed7e1d9e4172c0b291a51a15b8286747550602ad76195d4223a1508"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.26.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/825290095"
 provenance = "github-attestations"
 
 [[tools.aws-cli]]
-version = "2.43.1"
+version = "2.43.2"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "blake3:fb680237951e1a7c6e51513e50a4699b22734cfdd0598302ab9bae144604e4cc"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.1.zip"
+checksum = "blake3:125cd6b158793598b1400d782d5e0925d47f7a6a0141fdf9142d472e303627c0"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.2.zip"
 
 [[tools.bottom]]
 version = "0.15.0"
@@ -103,7 +103,7 @@ backend = "cargo:cargo-audit"
 specifiers = ["latest"]
 
 [[tools."cargo:cargo-deny"]]
-version = "0.22.2"
+version = "0.22.3"
 backend = "cargo:cargo-deny"
 specifiers = ["latest"]
 
@@ -143,14 +143,14 @@ backend = "cargo:similarity-ts"
 specifiers = ["latest"]
 
 [[tools.claude]]
-version = "2.1.340"
+version = "2.1.341"
 backend = "aqua:anthropics/claude-code"
 specifiers = ["latest"]
 
 [tools.claude."platforms.linux-x64"]
-checksum = "sha256:78d0fe2d0c5ce23278fff9b14e3cb1e907f3bbc4026d3538c41d6e12c099aecd"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.340/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/852097835"
+checksum = "sha256:524fc7cbeff59b7a862634f3aabe953f3597c8c381fab92e1ffaf06e149c483f"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.341/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/856635621"
 
 [[tools.codex]]
 version = "0.175.0"
@@ -342,14 +342,14 @@ url = "https://github.com/ba0918/shoryo/releases/download/v0.4.0/shoryo-x86_64-u
 url_api = "https://api.github.com/repos/ba0918/shoryo/releases/assets/813242280"
 
 [[tools.glab]]
-version = "1.134.0"
+version = "1.135.0"
 backend = "gitlab:gitlab-org/cli"
 specifiers = ["latest"]
 
 [tools.glab."platforms.linux-x64"]
-checksum = "sha256:cf27589ab886285a89666d7e58dbd602ece1b54a0d98d99fad1b6b080aa4fa86"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.134.0/downloads/glab_1.134.0_linux_amd64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E134%2E0/glab_1%2E134%2E0_linux_amd64%2Etar%2Egz"
+checksum = "sha256:45d86ac243d76370c5c9e0bcd7766e4fe3096b842a871acf0736d94c8a9a6536"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.135.0/downloads/glab_1.135.0_linux_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E135%2E0/glab_1%2E135%2E0_linux_amd64%2Etar%2Egz"
 
 [[tools.glow]]
 version = "3.1.0"
@@ -421,15 +421,14 @@ url = "https://github.com/casey/just/releases/download/1.59.0/just-1.59.0-x86_64
 url_api = "https://api.github.com/repos/casey/just/releases/assets/642949555"
 
 [[tools.lazygit]]
-version = "0.66.3"
+version = "0.67.0"
 backend = "aqua:jesseduffield/lazygit"
 specifiers = ["latest"]
 
 [tools.lazygit."platforms.linux-x64"]
-checksum = "sha256:0a23f429a95f0d09db298b3c291536d818de066aa5a85c255806f0490ff6656b"
-checksum_source = "mise-versions"
-url = "https://github.com/jesseduffield/lazygit/releases/download/v0.66.3/lazygit_0.66.3_linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/jesseduffield/lazygit/releases/assets/722268995"
+checksum = "sha256:0347b058ceccd067f412e6db1a40217a4161fca53663183ffe34d0ac429a3f87"
+url = "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/jesseduffield/lazygit/releases/assets/822213003"
 
 [[tools.lefthook]]
 version = "2.2.4"
@@ -473,8 +472,8 @@ checksum = "blake3:698092c76b1664e098e67ab3dac54ef6e74eb03f32d17870b2469cfd648ff
 url = "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz"
 
 [[tools."npm:@opencode/cli"]]
-version = "2.5.0"
-aube = { path = ".mise/locks/npm-opencode-cli/2.5.0~009061c2", digest = "sha256:c055807b699fcefef7b8609e65977c627be1142a29fe30ba024a31603035dbb3" }
+version = "2.5.1"
+aube = { path = ".mise/locks/npm-opencode-cli/2.5.1~009061c2", digest = "sha256:cdef6311b7fdb8e470b127393d6702347b03447a48d2e999d5dee4af9aac70e6" }
 backend = "npm:@opencode/cli"
 specifiers = ["latest"]
 
@@ -534,20 +533,20 @@ url = "https://github.com/ollama/ollama/releases/download/v0.40.20/ollama-linux-
 url_api = "https://api.github.com/repos/ollama/ollama/releases/assets/829848041"
 
 [[tools.pi]]
-version = "1.8.0"
+version = "1.9.0"
 backend = "aqua:earendil-works/pi"
 specifiers = ["latest"]
 
 [tools.pi."platforms.linux-x64"]
-checksum = "sha256:acb943e33e71fe6f4db786f869724d3f43fa20dccac5d6b6b7e0d7461831a2f0"
-url = "https://github.com/earendil-works/pi/releases/download/v1.8.0/pi-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/827051935"
+checksum = "sha256:fd0226bf0c1d11de33d7915d61fabc06f06c0549e9a5f2d4d936636a0293e842"
+url = "https://github.com/earendil-works/pi/releases/download/v1.9.0/pi-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/857194989"
 
 [[tools."pipx:apm-cli"]]
-version = "0.39.3"
+version = "0.39.4"
 backend = "pipx:apm-cli"
 specifiers = ["latest"]
-uv = { path = ".mise/locks/pipx-apm-cli/0.39.3", digest = "sha256:a8993c3c5d50b4660ba6a1c921f8124e9a2f30faeadd574bbce2f9f5d51aa271" }
+uv = { path = ".mise/locks/pipx-apm-cli/0.39.4", digest = "sha256:dd93169807a1295d1f7a6f2754b423ba9068cbf7a6cab4d725c0e66c26b874f3" }
 
 [[tools."pipx:pytest"]]
 version = "9.2.0"
@@ -655,12 +654,11 @@ url = "https://github.com/zellij-org/zellij/releases/download/v0.46.1/zellij-x86
 url_api = "https://api.github.com/repos/zellij-org/zellij/releases/assets/786116478"
 
 [[tools.zoxide]]
-version = "0.10.0"
+version = "0.11.0"
 backend = "aqua:ajeetdsouza/zoxide"
 specifiers = ["latest"]
 
 [tools.zoxide."platforms.linux-x64"]
-checksum = "sha256:2d93385b99f3e82cf2701609a1bffcad863fbeb75aa3fe7eb6be4d29be68b1ae"
-checksum_source = "mise-versions"
-url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.10.0/zoxide-0.10.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/466316293"
+checksum = "sha256:566b8401ac2bf1bb8e3c7f823fc7061624b86ad330862ba99bcebd478dce19b0"
+url = "https://github.com/ajeetdsouza/zoxide/releases/download/v0.11.0/zoxide-0.11.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ajeetdsouza/zoxide/releases/assets/826644547"
