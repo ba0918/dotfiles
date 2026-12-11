@@ -93,6 +93,8 @@ compile = false
 "~/.claude/hooks/detect_mojibake.py" = "../ai/shared/hooks/detect_mojibake.py"
 "~/.claude/hooks/detect_secret.py" = "../ai/shared/hooks/detect_secret.py"
 "~/.claude/hooks/hook_input.py" = "../ai/shared/hooks/hook_input.py"
+# Claude Code の transcript を読むため Claude だけに配る
+"~/.claude/hooks/detect_english_reply.py" = "../ai/shared/hooks/detect_english_reply.py"
 
 # Codex: グローバル AGENTS.md。共有文書への絶対パス参照（{{ vars.dotfiles_root }}）があるため
 # symlink ではなく template で配布する（rendered 実ファイルになる）

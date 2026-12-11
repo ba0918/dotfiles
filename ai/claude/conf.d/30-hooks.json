@@ -66,6 +66,11 @@
         "hooks": [
           {
             "type": "command",
+            "command": "/usr/bin/python3 -I \"$HOME/.claude/hooks/detect_english_reply.py\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
             "command": "run-if-present --chdir \"$HOME/develop/claude-notify\" path \"$HOME/develop/claude-notify\" -- /usr/bin/python3 -m claude_notify"
           }
         ]
