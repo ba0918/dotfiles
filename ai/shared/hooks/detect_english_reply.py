@@ -17,8 +17,11 @@ Subagents are excluded: their text goes to the caller, not the user, and may
 be English. The hook is registered on Stop only (subagents fire SubagentStop),
 ignores a SubagentStop event if one is routed here, and skips sidechain entries.
 
-To avoid an endless loop, the hook gives up after MAX_RETRIES blocks of its own
-since the last user prompt.
+To avoid an endless loop, the hook gives up after MAX_RETRIES consecutive blocks
+of its own. The count restarts at a user prompt and at any assistant text that
+is not English (a successful rewrite), because a long turn driven by agent
+messages (recorded with isMeta, so not a prompt) can need several separate
+rewrites.
 
 Pure logic lives in `judge()` and `decide()` so it is testable without I/O.
 
@@ -106,6 +109,8 @@ def decide(entries: Iterable[dict], last_message: str | None = None) -> str | No
             for t in _texts(entry.get("message", {}).get("content")):
                 if t.strip():
                     last_text = t
+                    if not judge(t).english:
+                        retries = 0
     if isinstance(last_message, str) and last_message.strip():
         last_text = last_message
     if last_text is None or retries >= MAX_RETRIES:

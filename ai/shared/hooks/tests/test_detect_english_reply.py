@@ -112,6 +112,18 @@ def test_blocks_again_below_max_retries():
     assert decide(entries) is not None
 
 
+def test_retry_count_resets_after_successful_rewrite():
+    # agent messages are isMeta, so a long turn has no prompt between separate rewrites
+    agent_message = {"type": "user", "isMeta": True, "message": {"content": "Another Claude session sent a message"}}
+    entries = [
+        prompt("直して"),
+        reply(ENGLISH), own_feedback(), reply(JAPANESE),
+        agent_message, reply(ENGLISH), own_feedback(), reply(JAPANESE),
+        agent_message, reply(ENGLISH),
+    ]
+    assert decide(entries) is not None
+
+
 def test_retry_count_resets_on_new_prompt():
     entries = [
         prompt("直して"), reply(ENGLISH), own_feedback(), reply(ENGLISH), own_feedback(), reply(ENGLISH),
