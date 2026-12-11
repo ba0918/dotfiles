@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Stop hook: block a reply whose final text is English and ask for a Japanese rewrite.
 
-Claude Code only (it reads the Claude Code transcript JSONL). The hook input
-carries `transcript_path`; the last assistant text block in it is the message
-the user sees, so only that block is judged. Earlier blocks of the turn are not
-judged: once rewritten they stay in the transcript, and judging them again
-would block every later stop (for example after a task notification).
+Claude Code only (it reads the Claude Code transcript JSONL). Only the final
+message of the reply is judged, the one the user sees. It is taken from the hook
+input's `last_assistant_message`; the transcript's last assistant text is only a
+fallback, because the final message may not be written to the transcript yet
+when the hook runs (an English report passed that way). Earlier texts of the
+turn are not judged: once rewritten they stay in the transcript, and judging
+them again would block every later stop (for example after a task notification).
 
 Judgement: code fences, inline code, URLs and paths are removed, then the text
 is English when it has at least MIN_LATIN Latin letters and the Japanese share
@@ -85,8 +87,12 @@ def _is_own_feedback(entry: dict) -> bool:
     return any(MARKER in t for t in _texts(entry.get("message", {}).get("content")))
 
 
-def decide(entries: Iterable[dict]) -> str | None:
-    """Return the block reason for the transcript entries, or None to let the stop through."""
+def decide(entries: Iterable[dict], last_message: str | None = None) -> str | None:
+    """Return the block reason, or None to let the stop through.
+
+    `last_message` is the hook input's final message; when absent or empty the
+    last assistant text of the transcript entries is judged instead.
+    """
     last_text = None
     retries = 0
     for entry in entries:
@@ -100,6 +106,8 @@ def decide(entries: Iterable[dict]) -> str | None:
             for t in _texts(entry.get("message", {}).get("content")):
                 if t.strip():
                     last_text = t
+    if isinstance(last_message, str) and last_message.strip():
+        last_text = last_message
     if last_text is None or retries >= MAX_RETRIES:
         return None
     if not judge(last_text).english:
@@ -147,7 +155,7 @@ def main() -> int:
     if not path:
         return 0
     try:
-        reason = decide(_read_entries(path))
+        reason = decide(_read_entries(path), event.get("last_assistant_message"))
     except OSError:
         return 0
     if reason:

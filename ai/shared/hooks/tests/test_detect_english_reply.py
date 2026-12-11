@@ -131,6 +131,24 @@ def test_sidechain_entries_are_ignored():
     assert decide([prompt("直して"), reply(JAPANESE), sidechain]) is None
 
 
+def test_last_message_is_judged_when_transcript_lags():
+    # the final message may not be in the transcript yet when the hook runs
+    assert decide([prompt("直して"), reply(JAPANESE)], last_message=ENGLISH) is not None
+
+
+def test_last_message_overrides_transcript_text():
+    assert decide([prompt("直して"), reply(ENGLISH)], last_message=JAPANESE) is None
+
+
+def test_empty_last_message_falls_back_to_transcript():
+    assert decide([prompt("直して"), reply(ENGLISH)], last_message="") is not None
+
+
+def test_retry_cap_applies_to_last_message():
+    entries = [prompt("直して"), reply(ENGLISH), own_feedback(), reply(ENGLISH), own_feedback()]
+    assert decide(entries, last_message=ENGLISH) is None
+
+
 def test_no_text_passes():
     assert decide([prompt("直して"), tool_use()]) is None
 
@@ -160,6 +178,12 @@ def test_main_prints_block_decision(tmp_path, monkeypatch, capsys):
 def test_main_prints_nothing_for_japanese(tmp_path, monkeypatch, capsys):
     path = write_transcript(tmp_path, [prompt("直して"), reply(JAPANESE)])
     assert run_main(monkeypatch, capsys, {"hook_event_name": "Stop", "transcript_path": path}) == ""
+
+
+def test_main_judges_last_assistant_message(tmp_path, monkeypatch, capsys):
+    path = write_transcript(tmp_path, [prompt("直して"), reply(JAPANESE)])
+    event = {"hook_event_name": "Stop", "transcript_path": path, "last_assistant_message": ENGLISH}
+    assert json.loads(run_main(monkeypatch, capsys, event))["decision"] == "block"
 
 
 def test_main_ignores_subagent_stop(tmp_path, monkeypatch, capsys):
