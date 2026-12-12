@@ -63,10 +63,9 @@ that received an implementation brief.
 
 A seat for a different model, added alongside the quality reviewer in a full review by kotowari-review or ba0918-review. When only a count is given, use them from the top.
 
-- gpt: run it with `ba0918-opencode-exec`. Pass these values.
-  - model: `openai/gpt-6.1-sol`
-  - command name: `opencode`
-  - prefix command: `kakoi` `--profile` `external-review` `--policy-file` `{{ vars.dotfiles_root }}/ai/kakoi/policy/readonly-workspace.toml` `--`
-  - no-change: set it
-  - prompt: write the review request to a file and pass it
-  - reading the result: read the last message in the stdout file as the findings JSON. The stderr file holds the opencode logs and the kakoi warnings.
+- gpt: run it with the agentic-connector MCP `delegate` tool (read the `agentic-connector` skill first). Pass these values.
+  - agent name: `opencode-astra`
+  - profile: `review`
+  - cwd: the repository under review
+  - prompt: the review request itself, asking for no edits and for the findings as JSON
+  - reading the result: check `status` and `model_check`, then read the reply as the findings JSON.
