@@ -153,14 +153,14 @@ url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/clau
 url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861754876"
 
 [[tools.codex]]
-version = "0.177.3"
+version = "0.177.4"
 backend = "aqua:openai/codex"
 specifiers = ["latest"]
 
 [tools.codex."platforms.linux-x64"]
-checksum = "sha256:385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/867717645"
+checksum = "sha256:5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/871942982"
 
 [[tools.deno]]
 version = "2.9.8"
@@ -331,14 +331,14 @@ url = "https://github.com/ba0918/run-if-present/releases/download/v0.1.0/run-if-
 url_api = "https://api.github.com/repos/ba0918/run-if-present/releases/assets/541588532"
 
 [[tools."github:ba0918/shoryo"]]
-version = "0.6.0"
+version = "0.7.0"
 backend = "github:ba0918/shoryo"
 specifiers = ["latest"]
 
 [tools."github:ba0918/shoryo"."platforms.linux-x64"]
-checksum = "sha256:fb5bfac87b64684f7436efe90c0a4add69434cab9b2993a4daa69467aacc5e63"
-url = "https://github.com/ba0918/shoryo/releases/download/v0.6.0/shoryo-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/shoryo/releases/assets/871634867"
+checksum = "sha256:856abaa719675219454de0e2dff0cc903308306ad708fac2daa6850ca962b49b"
+url = "https://github.com/ba0918/shoryo/releases/download/v0.7.0/shoryo-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/shoryo/releases/assets/872194438"
 
 [[tools.glab]]
 version = "1.135.0"
