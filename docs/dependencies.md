@@ -148,6 +148,12 @@ agent 定義（`judge.md` / `scout.md`）は `ai/claude/agents/` から同様に
 `~/.claude/output-styles/` から symlink する。これにより `@` 参照を使わずに
 すべてのモデルで共通設定が効く
 
+Codex と DSH は rules ディレクトリを持たないため、グローバル指示ファイルから
+共有契約を絶対パスで参照する。`~/.codex/AGENTS.md` と `~/.dsh/AGENTS.md` は
+どちらも template 配布で、`ai/shared/` の実体を指す。DSH は
+`$DSH_HOME/AGENTS.md`（既定 `~/.dsh/AGENTS.md`）に加えて `~/.agents/AGENTS.md` も
+ユーザーグローバル指示として読み、内容が同一なら重複排除される
+
 hook スクリプトの実体は `ai/shared/hooks/` にあり、Claude Code と Codex
 の両方に同じファイルを配布する。`detect_*.py` は同じディレクトリの
 `hook_input.py` を import するため、配布先ごとに `hook_input.py` も併せて配る。

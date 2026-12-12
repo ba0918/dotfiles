@@ -159,6 +159,7 @@ dsh --check web --no-open  # 引数があればそのまま dsh に渡す（web 
   変更や手元のコミットがあれば止まる
 - fork の Node 要件がグローバルの node より新しいときは、checkout 直下の
   `.mise.local.toml` で node を指定する（グローバルの gitignore で除外済み）
+- グローバル指示は `~/.dsh/AGENTS.md`（`ai/dsh/AGENTS.md` の template）として読まれる
 
 ## devbox / PHP
 

@@ -100,6 +100,10 @@ compile = false
 # symlink ではなく template で配布する（rendered 実ファイルになる）
 "~/.codex/AGENTS.md" = { source = "../ai/codex/AGENTS.md", mode = "template" }
 
+# DSH: ユーザーグローバル指示として $DSH_HOME/AGENTS.md（既定 ~/.dsh/AGENTS.md）を読む。
+# 共有文書を絶対パスで参照するため Codex と同じく template で配布する
+"~/.dsh/AGENTS.md" = { source = "../ai/dsh/AGENTS.md", mode = "template" }
+
 # rw 配下の symlink を経由させないため実体配布する。適用後の確認: docs/kakoi.md。
 "~/.config/kakoi/profile/default.toml" = { source = "../ai/kakoi/profile/default.toml", mode = "template" }
 "~/.config/kakoi/profile/external-review.toml" = { source = "../ai/kakoi/profile/external-review.toml", mode = "template" }
