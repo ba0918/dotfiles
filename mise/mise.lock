@@ -256,6 +256,16 @@ checksum_source = "mise-versions"
 url = "https://github.com/x-motemen/ghq/releases/download/v1.12.0/ghq_linux_amd64.zip"
 url_api = "https://api.github.com/repos/x-motemen/ghq/releases/assets/706006368"
 
+[[tools."github:ba0918/agentic-connector"]]
+version = "0.1.0"
+backend = "github:ba0918/agentic-connector"
+specifiers = ["latest"]
+
+[tools."github:ba0918/agentic-connector"."platforms.linux-x64"]
+checksum = "sha256:76d4c34098775795a815476cba3fe4f3b015f6a1b637a10b907479419cf02e18"
+url = "https://github.com/ba0918/agentic-connector/releases/download/v0.1.0/agentic-connector-0.1.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/agentic-connector/releases/assets/874491502"
+
 [[tools."github:ba0918/claude-statusline"]]
 version = "0.2.0"
 backend = "github:ba0918/claude-statusline"
