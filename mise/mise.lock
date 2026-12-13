@@ -108,7 +108,7 @@ backend = "cargo:cargo-deny"
 specifiers = ["latest"]
 
 [[tools."cargo:cargo-llvm-cov"]]
-version = "0.9.3"
+version = "0.9.4"
 backend = "cargo:cargo-llvm-cov"
 specifiers = ["latest"]
 
@@ -257,14 +257,14 @@ url = "https://github.com/x-motemen/ghq/releases/download/v1.12.0/ghq_linux_amd6
 url_api = "https://api.github.com/repos/x-motemen/ghq/releases/assets/706006368"
 
 [[tools."github:ba0918/agentic-connector"]]
-version = "0.1.0"
+version = "0.2.0"
 backend = "github:ba0918/agentic-connector"
-specifiers = ["latest"]
+specifiers = ["0.2.0"]
 
 [tools."github:ba0918/agentic-connector"."platforms.linux-x64"]
-checksum = "sha256:76d4c34098775795a815476cba3fe4f3b015f6a1b637a10b907479419cf02e18"
-url = "https://github.com/ba0918/agentic-connector/releases/download/v0.1.0/agentic-connector-0.1.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/agentic-connector/releases/assets/874491502"
+checksum = "sha256:f4c900dc247aa087aa4c70095cd5525b0b68869446fce0a5d5cece5e4fe784f6"
+url = "https://github.com/ba0918/agentic-connector/releases/download/v0.2.0/agentic-connector-0.2.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/agentic-connector/releases/assets/875927098"
 
 [[tools."github:ba0918/claude-statusline"]]
 version = "0.2.0"
@@ -299,15 +299,14 @@ url = "https://github.com/ba0918/command-guardian/releases/download/v0.3.1/comma
 url_api = "https://api.github.com/repos/ba0918/command-guardian/releases/assets/609953041"
 
 [[tools."github:ba0918/kakoi"]]
-version = "0.7.0"
+version = "0.8.0"
 backend = "github:ba0918/kakoi"
 specifiers = ["latest"]
 
 [tools."github:ba0918/kakoi"."platforms.linux-x64"]
-checksum = "sha256:220e9b9eee1493f99078871a43860ea4598fb0c7b83082ac45978abd10ae5625"
-checksum_source = "mise-versions"
-url = "https://github.com/ba0918/kakoi/releases/download/v0.7.0/kakoi-v0.7.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/kakoi/releases/assets/608579197"
+checksum = "sha256:b5c249b07eb67539d7b8af4947d3be3cb327b3b3a6cabc4b01bcc9425c30eb2f"
+url = "https://github.com/ba0918/kakoi/releases/download/v0.8.0/kakoi-v0.8.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/kakoi/releases/assets/875503069"
 
 [[tools."github:ba0918/kemi"]]
 version = "0.4.6"
@@ -341,14 +340,14 @@ url = "https://github.com/ba0918/run-if-present/releases/download/v0.1.0/run-if-
 url_api = "https://api.github.com/repos/ba0918/run-if-present/releases/assets/541588532"
 
 [[tools."github:ba0918/shoryo"]]
-version = "0.7.0"
+version = "0.7.1"
 backend = "github:ba0918/shoryo"
 specifiers = ["latest"]
 
 [tools."github:ba0918/shoryo"."platforms.linux-x64"]
-checksum = "sha256:856abaa719675219454de0e2dff0cc903308306ad708fac2daa6850ca962b49b"
-url = "https://github.com/ba0918/shoryo/releases/download/v0.7.0/shoryo-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/shoryo/releases/assets/872194438"
+checksum = "sha256:8cbef0aa424f315c91b4f608623388c79aeb452e680f1b77fac93786ecd7c909"
+url = "https://github.com/ba0918/shoryo/releases/download/v0.7.1/shoryo-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/shoryo/releases/assets/875835819"
 
 [[tools.glab]]
 version = "1.135.0"
