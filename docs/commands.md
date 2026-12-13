@@ -126,8 +126,10 @@ bash scripts/test_pre_commit.sh            # git template の pre-commit hook（
 
 ## agentic-connector のレビュー席
 
-`mise bootstrap dotfiles apply` の post-dotfiles hook が `ai/agentic-connector/apply-seats` を実行し、
-`seats.json` の席を agentic-connector の user 範囲に登録する。単独でも実行できる。
+`mise bootstrap` の post-dotfiles と post-tools の hook が `ai/agentic-connector/apply-seats` を実行する。
+Claude Code に MCP 接続（`agentic-connector setup claude user`）を足してから、`seats.json` の席を
+agentic-connector の user 範囲に登録する。新しい PC では dotfiles の時点で agentic-connector が
+まだ入っていないので、post-tools の回で登録される。単独でも実行できる。
 
 ```bash
 bash ai/agentic-connector/apply-seats   # 席ごとに added / updated / unchanged を表示
@@ -137,7 +139,10 @@ bash ai/agentic-connector/apply-seats   # 席ごとに added / updated / unchang
 - `seats.json` の `@HOME@` は `$HOME`、`@DOTFILES@` はこのリポジトリのルートに置き換わる
 - agentic-connector に登録用の CLI が無いため、`agentic-connector serve` に MCP で `register` を送っている
 - 席が動くには、ほかに次が要る（apply では入らない）
-  - メインへの MCP 接続: `agentic-connector setup claude user` など
+  - Claude Code 以外をメインにするときの MCP 接続: `agentic-connector setup opencode user` など。
+    Claude Code の接続が既にあって内容が違うときは warning を出して変えないので、`--update` を付けて手で実行する
+  - DSH の席: `~/.dsh/profiles/web/cordis.patch.yml`（`--patch` で渡す。dsh web の設定として作られ、
+    モデルの一覧を持つ）
   - DSH の席: `ghq get shiguredo/deepseek-harness` と `dsh --check`（取得とビルド）
   - 各 CLI のログイン: claude、agy、dsh、opencode
 

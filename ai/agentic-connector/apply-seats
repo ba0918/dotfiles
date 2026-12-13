@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Register the review seats in seats.json with agentic-connector (user scope).
+# Register the review seats in seats.json with agentic-connector (user scope),
+# after connecting Claude Code to it with `agentic-connector setup claude user`.
 #
 # agentic-connector has no CLI for registration, so this talks MCP to
 # `agentic-connector serve` over stdio and calls its `register` tool with
@@ -22,9 +23,24 @@ here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 dotfiles="$(cd "$here/../.." && pwd)"
 seats_file="${AGENTIC_SEATS_FILE:-$here/seats.json}"
 
-if ! command -v agentic-connector >/dev/null 2>&1; then
+# Bootstrap hooks may run without mise's shims on PATH. Prefer the shim over the
+# versioned install path: `setup` records this path, and the shim survives upgrades.
+shim="${MISE_DATA_DIR:-$HOME/.local/share/mise}/shims/agentic-connector"
+connector=$(command -v agentic-connector 2>/dev/null \
+  || { [[ -x "$shim" ]] && printf '%s\n' "$shim"; } \
+  || { command -v mise >/dev/null 2>&1 && mise which agentic-connector 2>/dev/null; } \
+  || true)
+if [[ -z "$connector" ]]; then
   printf 'agentic-connector is not installed; skipping seat registration.\n'
   exit 0
+fi
+
+# Connect Claude Code (the main session) to the connector. An existing entry that
+# differs is left alone and reported, since replacing it is the user's call.
+setup_result=$("$connector" setup claude user 2>&1) || setup_result="failed: $setup_result"
+printf 'agentic-connector setup claude user: %s\n' "$setup_result"
+if [[ "$setup_result" != added && "$setup_result" != unchanged && "$setup_result" != updated ]]; then
+  printf 'warning: agentic-connector setup claude user did not apply; run it with --update to replace the existing entry\n' >&2
 fi
 
 seats=$(jq -ce --arg home "${HOME:?}" --arg dotfiles "$dotfiles" '
@@ -43,7 +59,7 @@ requests=$(jq -c '
 
 # serve drops calls still running when its input closes, so keep the input open
 # and wait for each answer before sending the next request.
-coproc SERVE { agentic-connector serve; }
+coproc SERVE { "$connector" serve; }
 trap '' PIPE
 responses=""
 while IFS= read -r request; do

@@ -25,6 +25,11 @@ JSON
 # every tools/call with the status in FAKE_STATUS (or an error when it is "error").
 cat > "$BIN/agentic-connector" <<'FAKE'
 #!/usr/bin/env bash
+if [[ "$1" == setup ]]; then
+  printf '%s\n' "$*" >> "$FAKE_SETUP_LOG"
+  [[ "${FAKE_SETUP:-ok}" == ok ]] && { echo unchanged; exit 0; }
+  echo conflict; exit 0
+fi
 [[ "$1" == serve ]] || exit 64
 tee "$FAKE_LOG" | jq -c --unbuffered --arg status "$FAKE_STATUS" '
   select(.id != null)
@@ -36,7 +41,7 @@ FAKE
 chmod +x "$BIN/agentic-connector"
 
 apply() {
-  PATH="$BIN:/usr/bin:/bin" HOME=/home/tester FAKE_LOG="$WORK/sent.jsonl" \
+  PATH="$BIN:/usr/bin:/bin" HOME=/home/tester MISE_DATA_DIR="$WORK/mise" FAKE_LOG="$WORK/sent.jsonl" FAKE_SETUP_LOG="$WORK/setup.log" \
     AGENTIC_SEATS_FILE="$seats" AGENTIC_SEATS_TIMEOUT=2 bash "$APPLY"
 }
 
@@ -51,6 +56,14 @@ jq -se --arg dot "$ROOT" '
 grep -qx 'agentic-connector seat one: updated' "$WORK/out"
 grep -qx 'agentic-connector seat two: updated' "$WORK/out"
 echo 'PASS: every seat is registered with update and the home and repo paths filled in'
+
+grep -qx 'setup claude user' "$WORK/setup.log"
+echo 'PASS: Claude Code is connected to the connector before the seats are registered'
+
+FAKE_SETUP=conflict FAKE_STATUS=unchanged apply > "$WORK/out" 2> "$WORK/err"
+grep -q 'warning: agentic-connector setup claude user' "$WORK/err"
+grep -qx 'agentic-connector seat two: unchanged' "$WORK/out"
+echo 'PASS: a conflicting MCP entry is reported and the seats are still registered'
 
 for status in error conflict missing; do
   if FAKE_STATUS=$status apply > /dev/null 2>&1; then
