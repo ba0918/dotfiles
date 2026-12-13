@@ -1,0 +1,41 @@
+# Shared by both agy ACP reviewers. Keep the host login and session store
+# together so token rotation and conversation updates can replace files.
+# The reviewer has access to that account's history and credentials.
+[mounts]
+mode = "listed"
+ro = [
+    "${workspace}",
+    "${worktree}",
+    "${git_common_dir}",
+    "~/.local/share/mise/installs/antigravity-cli",
+    "~/.gemini/antigravity-cli/settings.json",
+]
+rw = ["~/.gemini/antigravity-cli"]
+
+[[mounts.scan]]
+root = "${worktree}"
+names = [".env", ".env.*"]
+prune = [".git"]
+
+[env]
+mode = "clear"
+pass = ["HOME", "USER", "LANG", "TZ"]
+set = { PATH = "/usr/bin:/bin" }
+
+[network]
+mode = "filtered"
+
+[[network.allow]]
+destination = { dns = "daily-cloudcode-pa.googleapis.com" }
+protocol = "tcp"
+ports = ["443"]
+
+[[network.allow]]
+destination = { dns = "aicode.googleapis.com" }
+protocol = "tcp"
+ports = ["443"]
+
+[[network.allow]]
+destination = { dns = "oauth2.googleapis.com" }
+protocol = "tcp"
+ports = ["443"]

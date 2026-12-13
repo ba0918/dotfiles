@@ -1,0 +1,48 @@
+# Start the already-built shiguredo fork directly, without a build or a package manager.
+# Both ACP models share DSH's token store and session history.
+[mounts]
+mode = "listed"
+ro = [
+    "${workspace}", "${worktree}", "${git_common_dir}",
+    "~/.local/share/mise/installs/node",
+    "~/ghq/github.com/shiguredo/deepseek-harness",
+    "~/develop/agentic-connector/examples/dsh",
+    "~/.dsh/profiles", "~/.dsh/cordis.patch.yml", "~/.dsh/AGENTS.md",
+    "~/.dsh/push-guard",
+]
+rw = ["~/.dsh"]
+# DSH rewrites its generated root entry on every launch.
+rw-copy = ["~/.dsh/profiles/acp/cordis.yml"]
+
+[[mounts.scan]]
+root = "${worktree}"
+names = [".env", ".env.*"]
+prune = [".git"]
+
+[env]
+mode = "clear"
+pass = ["HOME", "USER", "LANG", "TZ"]
+set = { PATH = "/usr/bin:/bin" }
+
+[network]
+mode = "filtered"
+
+[[network.allow]]
+destination = { dns = "api.openai.com" }
+protocol = "tcp"
+ports = ["443"]
+
+[[network.allow]]
+destination = { dns = "chatgpt.com" }
+protocol = "tcp"
+ports = ["443"]
+
+[[network.allow]]
+destination = { dns = "auth.openai.com" }
+protocol = "tcp"
+ports = ["443"]
+
+[[network.allow]]
+destination = { dns = "opencode.ai" }
+protocol = "tcp"
+ports = ["443"]

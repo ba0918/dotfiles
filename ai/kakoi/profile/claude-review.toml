@@ -1,0 +1,47 @@
+# Run the installed Claude ACP adapter without giving it the npm registry.
+# Keep token rotation and session storage on the host, not the CLI's MCP settings.
+[mounts]
+mode = "listed"
+ro = [
+    "${workspace}", "${worktree}", "${git_common_dir}",
+    "~/.local/share/mise/installs/node",
+    "~/.local/share/mise/installs/claude",
+    "~/.local/share/mise/installs/github-ba0918-command-guardian",
+    "~/.config/command-guardian",
+    "~/.npm/_npx/6d62f2eceb05b28b/node_modules",
+    "~/.claude/CLAUDE.md", "~/.claude/settings.json", "~/.claude/settings.local.json",
+    "~/.claude/plugins", "~/.claude/hooks", "~/.claude/rules",
+    "~/.claude/output-styles", "~/.claude/agents", "~/.claude/commands", "~/.claude/skills",
+    "~/develop/dotfiles/ai/shared/hooks",
+]
+rw = ["~/.claude"]
+rw-copy = ["~/.claude.json"]
+hide = ["~/.claude/shell-snapshots", "~/.claude/session-env"]
+
+[[mounts.scan]]
+root = "${worktree}"
+names = [".env", ".env.*"]
+prune = [".git"]
+
+[env]
+mode = "clear"
+pass = ["HOME", "USER", "LANG", "TZ"]
+set = { PATH = "/usr/bin:/bin", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC = "1" }
+
+[network]
+mode = "filtered"
+
+[[network.allow]]
+destination = { dns = "api.anthropic.com" }
+protocol = "tcp"
+ports = ["443"]
+
+[[network.allow]]
+destination = { dns = "platform.claude.com" }
+protocol = "tcp"
+ports = ["443"]
+
+[[network.allow]]
+destination = { dns = "console.anthropic.com" }
+protocol = "tcp"
+ports = ["443"]
