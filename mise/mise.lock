@@ -479,6 +479,15 @@ specifiers = ["12.2.3"]
 checksum = "blake3:698092c76b1664e098e67ab3dac54ef6e74eb03f32d17870b2469cfd648ff4c4"
 url = "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz"
 
+[[tools."npm:@agentclientprotocol/claude-agent-acp"]]
+version = "0.115.0"
+aube = { path = ".mise/locks/npm-agentclientprotocol-claude-agent-acp/0.115.0", digest = "sha256:91789f3bd533f61691e717ea85cc35c960bcdbc316c748f02280273068997826" }
+backend = "npm:@agentclientprotocol/claude-agent-acp"
+specifiers = ["latest"]
+
+[tools."npm:@agentclientprotocol/claude-agent-acp".provenance]
+repository = "github.com/agentclientprotocol/claude-agent-acp"
+
 [[tools."npm:@opencode/cli"]]
 version = "2.5.1"
 aube = { path = ".mise/locks/npm-opencode-cli/2.5.1~009061c2", digest = "sha256:cdef6311b7fdb8e470b127393d6702347b03447a48d2e999d5dee4af9aac70e6" }

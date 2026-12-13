@@ -8,7 +8,7 @@ ro = [
     "~/.local/share/mise/installs/claude",
     "~/.local/share/mise/installs/github-ba0918-command-guardian",
     "~/.config/command-guardian",
-    "~/.npm/_npx/6d62f2eceb05b28b/node_modules",
+    "~/.local/share/mise/installs/npm-agentclientprotocol-claude-agent-acp",
     "~/.claude/CLAUDE.md", "~/.claude/settings.json", "~/.claude/settings.local.json",
     "~/.claude/plugins", "~/.claude/hooks", "~/.claude/rules",
     "~/.claude/output-styles", "~/.claude/agents", "~/.claude/commands", "~/.claude/skills",

@@ -273,6 +273,10 @@ lefthook = "latest"
 npm = "12.2.3"
 "npm:fkill-cli" = "latest"
 "npm:hunkdiff" = "latest"
+# Claude の ACP アダプタ。agentic-connector のレビュー席が kakoi の claude-review
+# プロファイル越しに node で直接起動する。npx のキャッシュはハッシュ名で場所が
+# 変わるため、mise の固定パス（installs/<tool>/global）から読ませる。
+"npm:@agentclientprotocol/claude-agent-acp" = "latest"
 # Claude Code の typescript-lsp プラグインが起動する LSP。npm -g は node の版ごとに
 # 入るため node を上げると消える。mise で管理する。tsserver はワークスペースの
 # node_modules/typescript を使う（TypeScript 7 は tsserver.js を持たないので使えない）
