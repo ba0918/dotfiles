@@ -122,7 +122,9 @@ SAFE_CHAIN_SHA256="e9bfa05430bca0efcf26e5a0f06d09b9da8cc21de2e0ffab03f512dde649e
 # counts as another version, so the pin wins on doubt.
 safe_chain_at_pinned_version() {
 	[ -x "$HOME/.safe-chain/bin/safe-chain" ] || return 1
-	"$HOME/.safe-chain/bin/safe-chain" --version 2>/dev/null | grep -qF -- "version: ${SAFE_CHAIN_VERSION}"
+	local output
+	output=$("$HOME/.safe-chain/bin/safe-chain" --version 2>/dev/null) || return 1
+	[[ $output == *"version: ${SAFE_CHAIN_VERSION}"* ]]
 }
 
 # The installer ends with `safe-chain setup`, which appends
