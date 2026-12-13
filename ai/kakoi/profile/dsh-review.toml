@@ -6,8 +6,8 @@ ro = [
     "${workspace}", "${worktree}", "${git_common_dir}",
     "~/.local/share/mise/installs/node",
     "~/ghq/github.com/shiguredo/deepseek-harness",
-    "~/develop/agentic-connector/examples/dsh",
     "~/.dsh/profiles", "~/.dsh/cordis.patch.yml", "~/.dsh/AGENTS.md",
+    "~/.dsh/acp-patches",
     "~/.dsh/push-guard",
 ]
 rw = ["~/.dsh"]
