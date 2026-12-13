@@ -120,8 +120,26 @@ bash scripts/test_ssh_install.sh           # sshd 導入スクリプト
 bash scripts/test_run_tests.sh             # テスト入口（run-tests.sh）自身
 bash scripts/test_lint.sh                  # lint 入口（lint.sh）自身
 bash scripts/test_dsh_fork.sh              # dsh の起動 wrapper（dsh-fork.sh）。force-push への追従とビルドの判定
+bash scripts/test_agentic_seats.sh         # レビュー席の登録（apply-seats）
 bash scripts/test_pre_commit.sh            # git template の pre-commit hook（環境固有語・secretlint・プロジェクトの hook への中継。要 mise run bootstrap）
 ```
+
+## agentic-connector のレビュー席
+
+`mise bootstrap dotfiles apply` の post-dotfiles hook が `ai/agentic-connector/apply-seats` を実行し、
+`seats.json` の席を agentic-connector の user 範囲に登録する。単独でも実行できる。
+
+```bash
+bash ai/agentic-connector/apply-seats   # 席ごとに added / updated / unchanged を表示
+```
+
+- 席を変えるときは `seats.json` を編集する。セッションから `register` で同名の席を変えても、次の apply で戻る
+- `seats.json` の `@HOME@` は `$HOME`、`@DOTFILES@` はこのリポジトリのルートに置き換わる
+- agentic-connector に登録用の CLI が無いため、`agentic-connector serve` に MCP で `register` を送っている
+- 席が動くには、ほかに次が要る（apply では入らない）
+  - メインへの MCP 接続: `agentic-connector setup claude user` など
+  - DSH の席: `ghq get shiguredo/deepseek-harness` と `dsh --check`（取得とビルド）
+  - 各 CLI のログイン: claude、agy、dsh、opencode
 
 ## clipboard2path-wsl
 

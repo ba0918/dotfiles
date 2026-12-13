@@ -1,0 +1,59 @@
+[
+  {
+    "name": "agy-carbon", "scope": "user", "agent": "antigravity-cli", "model": "gemini-4-carbon-medium",
+    "profiles": {"review": {
+      "command": "kakoi",
+      "args": ["--nested=isolate", "--profile", "agy-review", "--",
+               "@HOME@/.local/share/mise/installs/antigravity-cli/global/agy", "acp", "--disable-telemetry"],
+      "history": "antigravity-cli-local-default", "permission": "allow", "idle": 300, "total": 1800, "quota": "agy"}}
+  },
+  {
+    "name": "agy-neon", "scope": "user", "agent": "antigravity-cli", "model": "gemini-4-neon",
+    "profiles": {"review": {
+      "command": "kakoi",
+      "args": ["--nested=isolate", "--profile", "agy-review", "--",
+               "@HOME@/.local/share/mise/installs/antigravity-cli/global/agy", "acp", "--disable-telemetry"],
+      "history": "antigravity-cli-local-default", "permission": "allow", "idle": 300, "total": 1800, "quota": "agy"}}
+  },
+  {
+    "name": "claude", "scope": "user", "agent": "claude-agent-acp", "model": "opus", "allow_unverified": false,
+    "profiles": {"review": {
+      "command": "kakoi",
+      "args": ["--nested=isolate", "--profile", "claude-review", "--",
+               "@HOME@/.local/share/mise/installs/node/global/bin/node",
+               "@HOME@/.local/share/mise/installs/npm-agentclientprotocol-claude-agent-acp/global/node_modules/@agentclientprotocol/claude-agent-acp/dist/index.js"],
+      "history": "claude-code-local-default", "permission": "allow", "idle": 300, "total": 1800, "quota": "claude"}}
+  },
+  {
+    "name": "dsh-astra", "scope": "user", "agent": "deepseek-harness", "model": "[\"openai\",\"gpt-6.3-astra\"]", "allow_unverified": false,
+    "profiles": {"review": {
+      "command": "kakoi",
+      "args": ["--nested=isolate", "--profile", "dsh-review", "--",
+               "@HOME@/.local/share/mise/installs/node/global/bin/node",
+               "@HOME@/ghq/github.com/shiguredo/deepseek-harness/apps/cli/lib/bin.js",
+               "--profile", "acp",
+               "--patch", "@HOME@/.dsh/profiles/web/cordis.patch.yml",
+               "--patch", "@HOME@/.dsh/acp-patches/astra.yml"],
+      "history": "shiguredo-dsh-acp-default", "permission": "allow", "idle": 300, "total": 1800, "quota": "codex"}}
+  },
+  {
+    "name": "dsh-deepseek", "scope": "user", "agent": "deepseek-harness", "model": "[\"opencode-go\",\"deepseek-v4-pro\"]", "allow_unverified": false,
+    "profiles": {"review": {
+      "command": "kakoi",
+      "args": ["--nested=isolate", "--profile", "dsh-review", "--",
+               "@HOME@/.local/share/mise/installs/node/global/bin/node",
+               "@HOME@/ghq/github.com/shiguredo/deepseek-harness/apps/cli/lib/bin.js",
+               "--profile", "acp",
+               "--patch", "@HOME@/.dsh/profiles/web/cordis.patch.yml",
+               "--patch", "@HOME@/.dsh/acp-patches/deepseek.yml"],
+      "history": "shiguredo-dsh-acp-default", "permission": "allow", "idle": 300, "total": 1800, "quota": "go"}}
+  },
+  {
+    "name": "opencode-astra", "scope": "user", "agent": "opencode", "model": "openai/gpt-6.3-astra",
+    "profiles": {"review": {
+      "command": "kakoi",
+      "args": ["--profile", "external-review", "--policy-file", "@DOTFILES@/ai/kakoi/policy/readonly-workspace.toml",
+               "--", "opencode", "acp"],
+      "history": "opencode-local-default", "permission": "allow", "idle": 300, "total": 1800, "quota": "codex"}}
+  }
+]

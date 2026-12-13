@@ -341,6 +341,7 @@ run = "test -n \"${MISE_GLOBAL_CONFIG_FILE:-}\" && [ \"${MISE_GLOBAL_CONFIG_ROOT
 # post-dotfiles: deny-patterns.yaml から各ツールの deny 設定を合成・適用
 # Claude Code: conf.d/ → settings.json（[dotfiles] 管轄外、runtime allow 保持）
 # OpenCode: template 配布後に deny パターンを上書き
+# agentic-connector: ai/agentic-connector/seats.json のレビュー席を user 範囲に登録
 # 合成の失敗を成功扱いしないため set -e が必要。詳細: meta/LLM-SETTINGS.md。
 [bootstrap.hooks.post-dotfiles]
 run = """
@@ -348,4 +349,5 @@ set -e
 REPO_ROOT="$(dirname "$(dirname "${MISE_GLOBAL_CONFIG_FILE}")")"
 bash "$REPO_ROOT/ai/claude/build-settings"
 bash "$REPO_ROOT/scripts/generate-deny.sh" opencode-apply
+bash "$REPO_ROOT/ai/agentic-connector/apply-seats"
 """

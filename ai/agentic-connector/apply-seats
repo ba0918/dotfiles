@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# Register the review seats in seats.json with agentic-connector (user scope).
+#
+# agentic-connector has no CLI for registration, so this talks MCP to
+# `agentic-connector serve` over stdio and calls its `register` tool with
+# update=true for each seat. Seats with other names, and project-scope
+# registrations, are left as they are.
+#
+# In seats.json, @HOME@ stands for $HOME and @DOTFILES@ for this repository's root.
+#
+# Environment:
+#   AGENTIC_SEATS_FILE     seat definitions to use in place of seats.json (tests)
+#   AGENTIC_SEATS_TIMEOUT  seconds to wait for each answer (default: 60)
+set -euo pipefail
+
+if [[ $# -ne 0 ]]; then
+  printf 'Usage: apply-seats\n' >&2
+  exit 2
+fi
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+dotfiles="$(cd "$here/../.." && pwd)"
+seats_file="${AGENTIC_SEATS_FILE:-$here/seats.json}"
+
+if ! command -v agentic-connector >/dev/null 2>&1; then
+  printf 'agentic-connector is not installed; skipping seat registration.\n'
+  exit 0
+fi
+
+seats=$(jq -ce --arg home "${HOME:?}" --arg dotfiles "$dotfiles" '
+  if type == "array" and length > 0 then . else error("expected a non-empty array of seats") end
+  | walk(if type == "string" then gsub("@HOME@"; $home) | gsub("@DOTFILES@"; $dotfiles) else . end)
+' "$seats_file")
+
+requests=$(jq -c '
+  {jsonrpc: "2.0", id: 1, method: "initialize",
+   params: {protocolVersion: "2025-06-18", capabilities: {},
+            clientInfo: {name: "dotfiles-apply-seats", version: "1"}}},
+  {jsonrpc: "2.0", method: "notifications/initialized"},
+  (to_entries[] | {jsonrpc: "2.0", id: (.key + 2), method: "tools/call",
+                   params: {name: "register", arguments: (.value + {update: true})}})
+' <<< "$seats")
+
+# serve drops calls still running when its input closes, so keep the input open
+# and wait for each answer before sending the next request.
+coproc SERVE { agentic-connector serve; }
+trap '' PIPE
+responses=""
+while IFS= read -r request; do
+  printf '%s\n' "$request" 1>&"${SERVE[1]}" 2>/dev/null || break
+  if [[ "$(jq -r '.id // empty' <<< "$request")" != "" ]]; then
+    IFS= read -r -t "${AGENTIC_SEATS_TIMEOUT:-60}" response <&"${SERVE[0]}" || break
+    responses+="$response"$'\n'
+  fi
+done <<< "$requests"
+serve_in=${SERVE[1]}
+exec {serve_in}>&-
+wait "$SERVE_PID" || true
+
+# One line per seat: "<name>\t<status>", where status is the register result,
+# or "error: ..." when the call failed or was not answered.
+report=$(jq -nr --argjson seats "$seats" --arg responses "$responses" '
+  ($responses | [splits("\n") | select(length > 0) | fromjson] | map({key: (.id | tostring), value: .}) | from_entries) as $by_id
+  | $seats | to_entries[]
+  | $by_id[(.key + 2) | tostring] as $r
+  | .value.name + "\t" + (
+      if $r == null then "error: no answer"
+      elif $r.error != null then "error: " + ($r.error.message // "unknown")
+      elif $r.result.isError then "error: " + ($r.result.content[0].text // "unknown")
+      else ($r.result.content[0].text | try fromjson catch "error: unreadable answer")
+        | if . == "added" or . == "updated" or . == "unchanged" then . else "error: " + tostring end
+      end)
+')
+
+failed=false
+while IFS=$'\t' read -r name status; do
+  printf 'agentic-connector seat %s: %s\n' "$name" "$status"
+  [[ "$status" == error:* ]] && failed=true
+done <<< "$report"
+
+if "$failed"; then
+  printf 'error: some seats were not registered\n' >&2
+  exit 1
+fi
