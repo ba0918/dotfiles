@@ -69,3 +69,4 @@ A seat for a different model, added alongside the quality reviewer in a full rev
   - cwd: the repository under review
   - prompt: the review request itself, asking for no edits and for the findings as JSON
   - reading the result: check `status` and `model_check`, then read the reply as the findings JSON.
+- gemini: the same as gpt, with agent name `gemini` (Antigravity CLI `agy`, model `gemini-4-neon`).
