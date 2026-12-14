@@ -9,6 +9,14 @@
     "{{ vars.dotfiles_root }}/ai/shared/tools-guide.md",
     "{{ vars.dotfiles_root }}/ai/shared/review-seats.md"
   ],
+  "mcp": {
+    "servers": {
+      "agentic-connector": {
+        "type": "local",
+        "command": ["{{ vars.mise_shims }}/agentic-connector", "serve"]
+      }
+    }
+  },
   "permission": {
     "*": "ask",
     "read": {

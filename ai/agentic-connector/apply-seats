@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Connect Claude Code to agentic-connector and register the review seats in
+# Connect the main sessions to agentic-connector and register the review seats in
 # seats.json (user scope). Seats with other names, and project-scope
 # registrations, are left as they are; seats with the same name are replaced.
 #
@@ -30,20 +30,26 @@ if [[ -z "$connector" ]]; then
   exit 0
 fi
 
-# setup records the path it is given. The shim keeps working across upgrades of
-# agentic-connector; the versioned install path does not.
-setup_args=(setup claude user)
+# Connect the main sessions that setup writes to without the file being
+# overwritten by apply: Claude Code (~/.claude.json) and DSH (~/.dsh/cordis.patch.yml).
+# OpenCode's entry lives in ai/opencode/opencode.json instead, since apply renders
+# that whole file. setup records the path it is given; the shim keeps working
+# across upgrades of agentic-connector, the versioned install path does not.
+command_args=()
 if [[ -x "$shim" ]]; then
-  setup_args+=(--command "$shim")
+  command_args=(--command "$shim")
 fi
-# An existing entry that differs is left alone and reported, since replacing it
-# is the user's call.
-if setup_result=$("$connector" "${setup_args[@]}" 2>&1); then
-  printf 'agentic-connector setup claude user: %s\n' "$setup_result"
-else
-  printf 'agentic-connector setup claude user: %s\n' "$setup_result"
-  printf 'warning: the existing Claude Code entry was kept; run "agentic-connector %s --update" to replace it\n' "${setup_args[*]}" >&2
-fi
+for product in claude dsh; do
+  setup_args=(setup "$product" user "${command_args[@]}")
+  # An existing entry that differs is left alone and reported, since replacing
+  # it is the user's call.
+  if setup_result=$("$connector" "${setup_args[@]}" 2>&1); then
+    printf 'agentic-connector setup %s user: %s\n' "$product" "$setup_result"
+  else
+    printf 'agentic-connector setup %s user: %s\n' "$product" "$setup_result"
+    printf 'warning: the existing %s entry was kept; run "agentic-connector %s --update" to replace it\n' "$product" "${setup_args[*]}" >&2
+  fi
+done
 
 seats=$(jq -ce --arg home "${HOME:?}" --arg dotfiles "$dotfiles" '
   if type == "array" and length > 0 then . else error("expected a non-empty array of seats") end

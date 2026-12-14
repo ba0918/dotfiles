@@ -59,15 +59,17 @@ grep -qx 'agentic-connector seat two: updated' "$WORK/out"
 echo 'PASS: every seat is registered with update and the home and repo paths filled in'
 
 grep -qx 'setup claude user' "$WORK/args"
+grep -qx 'setup dsh user' "$WORK/args"
 : > "$WORK/args"
 ln -s "$BIN/agentic-connector" "$SHIMS/agentic-connector"
 FAKE_STATUS=unchanged apply > /dev/null
 grep -qx "setup claude user --command $SHIMS/agentic-connector" "$WORK/args"
+grep -qx "setup dsh user --command $SHIMS/agentic-connector" "$WORK/args"
 rm -- "$SHIMS/agentic-connector"
-echo 'PASS: Claude Code is connected through the mise shim when there is one'
+echo 'PASS: Claude Code and DSH are connected through the mise shim when there is one'
 
 FAKE_SETUP=conflict FAKE_STATUS=unchanged apply > "$WORK/out" 2> "$WORK/err"
-grep -q 'warning: the existing Claude Code entry was kept' "$WORK/err"
+grep -q 'warning: the existing claude entry was kept' "$WORK/err"
 grep -qx 'agentic-connector seat two: unchanged' "$WORK/out"
 echo 'PASS: a conflicting MCP entry is reported and the seats are still registered'
 
