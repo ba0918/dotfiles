@@ -5,13 +5,17 @@ kotowari-review or ba0918-review.
 
 ## Default
 
-Every full review runs two seats, both from providers other than the one behind the main
-session, so that the review crosses models. With the required seats, that makes four reviewers.
+Every full review runs two seats, gpt and neon. When the model behind the main session comes
+from the same provider as one of them, run claude in its place, so that the review always
+crosses providers. With the required seats, that makes four reviewers. Decide by the main
+session's model, not by its product: OpenCode and DSH can run models from several providers.
 
-| Main session | Seats |
+| Main session's model | Seats |
 |---|---|
-| Claude Code | gpt, neon |
-| OpenCode, Codex, DSH | claude, neon |
+| Anthropic (Claude) | gpt, neon |
+| OpenAI (GPT) | claude, neon |
+| Google (Gemini) | gpt, claude |
+| any other provider (DeepSeek and others) | gpt, neon |
 
 Run fewer only when the person says so for this run; a count without names takes the seats in
 the order of the row above.
