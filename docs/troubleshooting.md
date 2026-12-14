@@ -3,6 +3,7 @@
 | 症状 | 原因と対処 |
 |------|-----------|
 | `mise bootstrap dotfiles apply` で "refusing to overwrite existing files" | `$HOME` 側に実ファイルがある。内容を確認して `--force` で置換するか退避する |
+| このリポジトリでのコミットが "the commit author address ... is not allowed" で止まる | PC の git 設定のアドレス（会社のアドレスなど）でコミットしようとしている。このリポジトリは公開なので、`git config user.email <許可したアドレス>` をリポジトリ単位で設定する。許可したアドレスは `scripts/check-commit-identity.sh` にある |
 | `git` 実行時に `delta: command not found` | delta 未導入。`mise bootstrap` で入れるか一時的に `git -c core.pager=less ...` で回避 |
 | `git commit` が `[pre-commit] secretlint is not installed` で拒否される | `git/.config/secretlint/node_modules` が無い。`mise run bootstrap`（または `npm ci --prefix ~/.config/secretlint`）で入れる |
 | `git commit` が `[pre-commit] no terms in .../leak-terms.txt` で拒否される | 環境固有語の一覧が無いか空。表示された場所に 1 行 1 語で作る（[依存](dependencies.md)の「環境固有語の一覧」） |

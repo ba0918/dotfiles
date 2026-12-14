@@ -18,6 +18,11 @@ hooks {
     fix = false
     stage = false
     steps {
+      // This repository is public; keep work addresses out of its history.
+      ["identity"] {
+        check = "bash scripts/check-commit-identity.sh"
+        output_summary = "combined"
+      }
       ["lint"] {
         check = #"MISE_GLOBAL_CONFIG_FILE="$PWD/mise/config.toml" mise x shellcheck -- bash scripts/lint.sh"#
         output_summary = "combined"

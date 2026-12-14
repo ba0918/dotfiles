@@ -121,6 +121,7 @@ bash scripts/test_run_tests.sh             # テスト入口（run-tests.sh）�
 bash scripts/test_lint.sh                  # lint 入口（lint.sh）自身
 bash scripts/test_dsh_fork.sh              # dsh の起動 wrapper（dsh-fork.sh）。force-push への追従とビルドの判定
 bash scripts/test_agentic_seats.sh         # レビュー席の登録（apply-seats）
+bash scripts/test_commit_identity.sh       # コミットの作者アドレスの検査（check-commit-identity.sh）
 bash scripts/test_pre_commit.sh            # git template の pre-commit hook（環境固有語・secretlint・プロジェクトの hook への中継。要 mise run bootstrap）
 ```
 
