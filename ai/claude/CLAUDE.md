@@ -58,15 +58,3 @@ that received an implementation brief.
 | Role | Executor | Evidence |
 |---|---|---|
 | implementer | Agent tool, model `opus`, effort medium | 2026-11-25: user decision, not measured |
-
-## Optional review seats (kotowari-review / ba0918-review)
-
-A seat for a different model, added alongside the quality reviewer in a full review by kotowari-review or ba0918-review. When only a count is given, use them from the top.
-
-- gpt: run it with the agentic-connector MCP `delegate` tool (read the `agentic-connector` skill first). Pass these values.
-  - agent name: `opencode-astra`
-  - profile: `review`
-  - cwd: the repository under review
-  - prompt: the review request itself, asking for no edits and for the findings as JSON
-  - reading the result: check `status` and `model_check`, then read the reply as the findings JSON.
-- gemini: the same as gpt, with agent name `agy-neon` (Antigravity CLI `agy`, model `gemini-4-neon`).

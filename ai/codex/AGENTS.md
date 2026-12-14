@@ -62,6 +62,11 @@ When deciding whether to create a document file, deciding where to place, move, 
 
 Use the `kemi` skill to present diff reviews.
 
+## Review seats
+
+Before a full review by kotowari-review or ba0918-review, read
+`{{ vars.dotfiles_root }}/ai/shared/review-seats.md` for the optional seats to run.
+
 ## Tool Guide
 
 When unsure which development tool to use, see
