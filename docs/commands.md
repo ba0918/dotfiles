@@ -128,7 +128,7 @@ bash scripts/test_pre_commit.sh            # git template の pre-commit hook（
 
 `mise bootstrap` の post-dotfiles と post-tools の hook が `ai/agentic-connector/apply-seats` を実行する。
 Claude Code に MCP 接続（`agentic-connector setup claude user`）を足してから、`seats.json` の席を
-agentic-connector の user 範囲に登録する。新しい PC では dotfiles の時点で agentic-connector が
+`agentic-connector register --file - --update` で user 範囲に登録する。新しい PC では dotfiles の時点で agentic-connector が
 まだ入っていないので、post-tools の回で登録される。単独でも実行できる。
 
 ```bash
@@ -137,7 +137,8 @@ bash ai/agentic-connector/apply-seats   # 席ごとに added / updated / unchang
 
 - 席を変えるときは `seats.json` を編集する。セッションから `register` で同名の席を変えても、次の apply で戻る
 - `seats.json` の `@HOME@` は `$HOME`、`@DOTFILES@` はこのリポジトリのルートに置き換わる
-- agentic-connector に登録用の CLI が無いため、`agentic-connector serve` に MCP で `register` を送っている
+- MCP 接続には mise の shim（`~/.local/share/mise/shims/agentic-connector`）を `--command` で記録する。
+  版入りの install パスを記録すると、agentic-connector を上げたときに接続が切れる
 - 席が動くには、ほかに次が要る（apply では入らない）
   - Claude Code 以外をメインにするときの MCP 接続: `agentic-connector setup opencode user` など。
     Claude Code の接続が既にあって内容が違うときは warning を出して変えないので、`--update` を付けて手で実行する
