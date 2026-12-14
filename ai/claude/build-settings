@@ -187,6 +187,27 @@ if [ -f "$TARGET" ]; then
     | if ($plugins | length) > 0 then .enabledPlugins = ($plugins + (.enabledPlugins // {})) else . end')
 fi
 
+# The connector rejects a permission without its four hooks. Keep only its
+# complete registration, even under --clean, so enable can repair an empty one.
+if [ -f "$TARGET" ]; then
+  entry="${XDG_CONFIG_HOME:-$HOME/.config}/agentic-connector/messaging/claude/index.js"
+  RESULT=$(jq --slurpfile current "$TARGET" --arg cmd "node '$entry' hook" '
+    "mcp__agentic-message__*" as $permission
+    | .permissions.allow -= [$permission]
+    | ["UserPromptSubmit", "PreToolUse", "SessionStart", "SessionEnd"] as $events
+    | def registration($event):
+        {hooks: [{type: "command", command: $cmd}]}
+        + (if $event == "PreToolUse" then {matcher: "^mcp__agentic-message__"} else {} end);
+    if (($current[0].permissions.allow // []) | index($permission)) and
+       all($events[]; . as $event |
+         ($current[0].hooks[$event] // []) | index(registration($event)))
+    then
+      .permissions.allow += [$permission]
+      | reduce $events[] as $event (.;
+          .hooks[$event] += [registration($event)])
+    else . end' <<< "$RESULT")
+fi
+
 # Step 8: Output
 if $DRY_RUN; then
   echo "$RESULT" | jq .

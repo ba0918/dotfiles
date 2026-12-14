@@ -33,7 +33,8 @@ def run_build(checkout, *args):
     repo, home = checkout
     return subprocess.run(
         ["bash", str(repo / "ai/claude/build-settings"), *args],
-        env={**os.environ, "HOME": str(home), "MISE_GLOBAL_CONFIG_ROOT": str(repo)},
+        env={**os.environ, "HOME": str(home), "XDG_CONFIG_HOME": str(home / ".config"),
+             "MISE_GLOBAL_CONFIG_ROOT": str(repo)},
         text=True, capture_output=True, check=True,
     )
 
@@ -73,6 +74,41 @@ def test_apply_matches_preview_and_preserves_runtime_permissions(checkout):
         text=True, capture_output=True, check=True,
     ).stdout)
     assert generated == expected
+
+
+def test_orphaned_messaging_permission_does_not_block_reinstallation(checkout):
+    _, home = checkout
+    path = home / ".claude/settings.json"
+    settings = json.loads(path.read_text())
+    settings["permissions"]["allow"].append("mcp__agentic-message__*")
+    path.write_text(json.dumps(settings))
+    run_build(checkout)
+    allowed = json.loads(path.read_text())["permissions"]["allow"]
+    assert "mcp__agentic-message__*" not in allowed
+    assert "Bash(example-command)" in allowed
+
+
+@pytest.mark.parametrize("args", [(), ("--clean",)])
+def test_messaging_hooks_and_permission_survive_together(checkout, args):
+    _, home = checkout
+    path = home / ".claude/settings.json"
+    settings = json.loads(path.read_text())
+    entry = home / ".config/agentic-connector/messaging/claude/index.js"
+    permission = "mcp__agentic-message__*"
+    settings["permissions"]["allow"].append(permission)
+    hook = {"type": "command", "command": f"node '{entry}' hook"}
+    events = ["UserPromptSubmit", "PreToolUse", "SessionStart", "SessionEnd"]
+    settings["hooks"] = {event: [{"hooks": [hook]}] for event in events}
+    settings["hooks"]["PreToolUse"][0]["matcher"] = "^mcp__agentic-message__"
+    settings["hooks"]["SessionStart"].append({"hooks": [{"command": "unmanaged"}]})
+    path.write_text(json.dumps(settings))
+    run_build(checkout, *args)
+    result = json.loads(path.read_text())
+    assert result["permissions"]["allow"].count(permission) == 1
+    for event in events:
+        assert result["hooks"][event].count(settings["hooks"][event][0]) == 1
+    assert "unmanaged" not in str(result["hooks"])
+    assert len(result["hooks"]["PreToolUse"]) > 1
 
 
 APM_MARKETPLACE = {"source": {"source": "directory", "path": "/home/user/.agents/plugins"}}

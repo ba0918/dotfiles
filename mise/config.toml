@@ -37,6 +37,7 @@ idiomatic_version_file_enable_tools = ["rust"]
 dotfiles_root = "{{ config_root }}"
 # mise updates this alias with the binary, so the plugin never follows a separate Git tag.
 command_guardian_plugin = '{{ get_env(name="MISE_DATA_DIR", default=xdg_data_home ~ "/mise") }}/installs/github-ba0918-command-guardian/latest/opencode'
+agentic_message_plugin = '{{ get_env(name="XDG_CONFIG_HOME", default=env.HOME ~ "/.config") }}/agentic-connector/messaging/opencode'
 # mise の shim。版を上げても変わらないので、外部ツールに記録させる起動パスに使う。
 mise_shims = '{{ get_env(name="MISE_DATA_DIR", default=xdg_data_home ~ "/mise") }}/shims'
 

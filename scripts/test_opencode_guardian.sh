@@ -13,7 +13,8 @@ settings = json.loads((root / 'ai/opencode/opencode.json').read_text())
 assert config['dotfiles']['~/.config/opencode/opencode.json']['source'] == '../ai/opencode/opencode.json'
 assert '~/.opencode/opencode.json' not in config['dotfiles']
 assert settings['shell'] == '/bin/bash'
-assert settings['plugins'] == ['{{ vars.command_guardian_plugin }}']
+assert settings['plugins'] == ['{{ vars.command_guardian_plugin }}', '{{ vars.agentic_message_plugin }}']
+assert config['vars']['agentic_message_plugin'].endswith('/agentic-connector/messaging/opencode')
 assert config['vars']['command_guardian_plugin'].endswith('/latest/opencode')
 assert 'MISE_DATA_DIR' in config['vars']['command_guardian_plugin']
 assert config['tools']['github:ba0918/command-guardian']['version'] == 'latest'
@@ -32,7 +33,7 @@ python3 - "$TMP" <<'PY'
 import json, pathlib, sys
 root = pathlib.Path(sys.argv[1])
 settings = json.loads((root / '.config/opencode/opencode.json').read_text())
-assert settings['plugins'] == ['{{ vars.command_guardian_plugin }}']
+assert settings['plugins'] == ['{{ vars.command_guardian_plugin }}', '{{ vars.agentic_message_plugin }}']
 assert settings['shell'] == '/bin/bash'
 assert settings['permission']['bash']['sudo *'] == 'deny'
 assert sum(value == 'deny' for value in settings['permission']['read'].values()) > 100

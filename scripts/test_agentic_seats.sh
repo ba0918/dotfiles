@@ -28,6 +28,7 @@ cat > "$BIN/agentic-connector" <<'FAKE'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >> "$FAKE_ARGS"
 case "$1" in
+  messaging) [[ "$2" == enable && "$3" != "${FAKE_MESSAGE_FAILURE:-}" ]] ;;
   setup)
     echo "${FAKE_SETUP:-unchanged}"
     [[ "${FAKE_SETUP:-unchanged}" != conflict ]] ;;
@@ -57,6 +58,18 @@ grep -qx 'register --file - --update' "$WORK/args"
 grep -qx 'agentic-connector seat one: updated' "$WORK/out"
 grep -qx 'agentic-connector seat two: updated' "$WORK/out"
 echo 'PASS: every seat is registered with update and the home and repo paths filled in'
+
+for product in claude opencode dsh agy; do
+  grep -qx "messaging enable $product" "$WORK/args" || {
+    echo "FAIL: messaging was not enabled for $product" >&2
+    exit 1
+  }
+done
+if FAKE_MESSAGE_FAILURE=opencode FAKE_STATUS=unchanged apply > "$WORK/out" 2>&1; then
+  echo 'FAIL: messaging setup failure was ignored' >&2
+  exit 1
+fi
+echo 'PASS: messaging is enabled for all four products and setup failures propagate'
 
 grep -qx 'setup claude user' "$WORK/args"
 grep -qx 'setup dsh user' "$WORK/args"
