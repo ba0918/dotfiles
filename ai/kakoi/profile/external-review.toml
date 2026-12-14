@@ -111,6 +111,15 @@ destination = { dns = "auth.openai.com" }
 protocol = "tcp"
 ports = ["443"]
 
+# The OpenAI API under the ChatGPT sign-in. Measured 2026-12-14 with opencode 2.5.1 and
+# openai/gpt-6.3-astra: on some machines the sign-in goes through chatgpt-token-sharing,
+# which lists models at api.openai.com/v1/models and sends the requests there as well, so
+# chatgpt.com alone hangs; on others chatgpt.com alone still completes a run.
+[[network.allow]]
+destination = { dns = "api.openai.com" }
+protocol = "tcp"
+ports = ["443"]
+
 [env]
 mode = "inherit"
 unset = [
