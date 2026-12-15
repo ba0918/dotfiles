@@ -73,7 +73,8 @@ pre-commit hook（環境固有語と secretlint の検査）、push 前に全テ
 コミット前は未ステージの変更を一時退避し、ステージ済みの内容を検査してから元に戻す。
 自動修正や自動ステージはしない。環境固有語の一覧が無いとコミットを拒否する
 （[依存](dependencies.md)の「環境固有語の一覧」）。
-secretlint の依存は `npm ci --prefix git/.config/secretlint --ignore-scripts --no-fund --no-audit` で導入する。
+secretlint の依存は `mise run bootstrap` が `~/.config/secretlint` に入れる（単独では
+`npm ci --prefix ~/.config/secretlint --ignore-scripts --no-fund --no-audit`）。
 ShellCheck の版は CI・hk とも `mise/config.toml` を参照する。更新時は CI の配布アーカイブの
 SHA-256 も合わせて更新する。
 
@@ -120,12 +121,34 @@ bash scripts/test_ssh_install.sh           # sshd 導入スクリプト
 bash scripts/test_run_tests.sh             # テスト入口（run-tests.sh）自身
 bash scripts/test_lint.sh                  # lint 入口（lint.sh）自身
 bash scripts/test_dsh_fork.sh              # dsh の起動 wrapper（dsh-fork.sh）。force-push への追従とビルドの判定
-bash scripts/test_agentic_seats.sh         # レビュー席の登録（apply-seats）
+bash scripts/test_agentic_seats.sh         # agentic-connector の席の登録（apply-seats）と seats.json の構成
 bash scripts/test_commit_identity.sh       # コミットの作者アドレスの検査（check-commit-identity.sh）
 bash scripts/test_pre_commit.sh            # git template の pre-commit hook（環境固有語・secretlint・プロジェクトの hook への中継。要 mise run bootstrap）
 ```
 
-## agentic-connector のレビュー席
+## agentic-connector の席
+
+`ai/agentic-connector/seats.json` は外部エージェントの席を定義する。どの席にも、隔離の違う
+3 つの起動プロファイルがある。委譲するときにプロファイル名で選ぶ。
+
+| プロファイル | 用途 | 作業場所 | ネットワーク | kakoi のプロファイル |
+|---|---|---|---|---|
+| `review` | 変更のレビュー | 読み取り専用 | モデルの提供元だけ | `*-review`、`external-review` |
+| `investigate` | 調査の委譲 | 読み取り専用（ビルド出力の `target/` は書ける） | 制限なし | `*-work` と `readonly-workspace.toml` |
+| `implement` | 実装の委譲 | 書ける | 制限なし | `*-work` |
+
+- `investigate` と `implement` は、Web で最新の情報を調べたり依存を入れたりできるよう、
+  所有者の判断でネットワークを制限しない。そのため、中から読めるものは外へ送れる。
+  隠す範囲と残る露出は [kakoi の作業用プロファイル](kakoi.md#作業用のプロファイル)を参照
+- どちらにも GitHub のトークンは入らない。push と GitHub の操作は委譲した側のセッションが行う
+- `implement` では中でコミットできる（git worktree の中でも）。pre-commit hook は中でも走る
+- DSH の席の `investigate` と `implement` は `--patch ~/.dsh/acp-patches/work.yml` を重ね、DSH 自前の
+  シェルのサンドボックスを外す（kakoi が境界。理由は同じ節）。`review` は DSH のサンドボックスを残す
+- `investigate` と `implement` は `--nested=isolate` で起動する。既定の `exec` では、隔離の中
+  （kakoi で隔離した codex など）から呼んだとき外側の隔離のまま動き、作業用プロファイルも
+  読み取り専用の設定も効かない
+- 実行時間の上限は `review` が無応答 300 秒（agy-neon は 900 秒）・合計 1800 秒、`investigate` が
+  無応答 900 秒・合計 3600 秒、`implement` が無応答 900 秒・合計 7200 秒
 
 `mise bootstrap` の post-dotfiles と post-tools の hook が `ai/agentic-connector/apply-seats` を実行する。
 Claude Code に MCP 接続（`agentic-connector setup claude user`）を足してから、`seats.json` の席を

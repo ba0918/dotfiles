@@ -78,7 +78,13 @@ compile = false
 "~/.config/git/attributes" = "../git/.config/git/attributes"
 "~/.config/git/ignore" = "../git/.config/git/ignore"
 "~/.config/git/template" = "../git/.config/git/template"
-"~/.config/secretlint" = "../git/.config/secretlint"
+# secretlint: pre-commit hook が呼ぶ設定と lockfile。symlink ではなく実体のディレクトリで配る。
+# kakoi の作業用プロファイル（docs/kakoi.md）は ~/.config を隠して必要なものを ro で戻すが、
+# ro はリンク先にしか効かず、リンクの名前は隠した ~/.config に現れないため。
+# node_modules は bootstrap タスクがこのディレクトリに npm ci で入れる
+"~/.config/secretlint/.secretlintrc.json" = { source = "../git/.config/secretlint/.secretlintrc.json", mode = "template" }
+"~/.config/secretlint/package.json" = { source = "../git/.config/secretlint/package.json", mode = "template" }
+"~/.config/secretlint/package-lock.json" = { source = "../git/.config/secretlint/package-lock.json", mode = "template" }
 
 # Claude Code: tests / pyc を配らないため個別宣言する。
 # CLAUDE.md はリンクの差し替えを防ぐため実体配布（変更後に再 apply）。
@@ -107,10 +113,12 @@ compile = false
 # DSH: ユーザーグローバル指示として $DSH_HOME/AGENTS.md（既定 ~/.dsh/AGENTS.md）を読む。
 # 共有文書を絶対パスで参照するため Codex と同じく template で配布する
 "~/.dsh/AGENTS.md" = { source = "../ai/dsh/AGENTS.md", mode = "template" }
-# DSH: agentic-connector の dsh-* レビュー席が --patch で渡すモデル指定。
-# kakoi の dsh-review では rw の ~/.dsh 配下になるため、実体で配って ro で見せる。
+# DSH: agentic-connector の dsh-* 席が --patch で渡すモデル指定。
+# kakoi の dsh-review / dsh-work では rw の ~/.dsh 配下になるため、実体で配って ro で見せる。
 "~/.dsh/acp-patches/astra.yml" = { source = "../ai/dsh/acp-patches/astra.yml", mode = "template" }
 "~/.dsh/acp-patches/deepseek.yml" = { source = "../ai/dsh/acp-patches/deepseek.yml", mode = "template" }
+# DSH 席の investigate / implement だけが重ねる。DSH 自身の shell の sandbox を外す（kakoi が境界）
+"~/.dsh/acp-patches/work.yml" = { source = "../ai/dsh/acp-patches/work.yml", mode = "template" }
 
 # rw 配下の symlink を経由させないため実体配布する。適用後の確認: docs/kakoi.md。
 "~/.config/kakoi/profile/default.toml" = { source = "../ai/kakoi/profile/default.toml", mode = "template" }
@@ -118,6 +126,10 @@ compile = false
 "~/.config/kakoi/profile/agy-review.toml" = { source = "../ai/kakoi/profile/agy-review.toml", mode = "template" }
 "~/.config/kakoi/profile/claude-review.toml" = { source = "../ai/kakoi/profile/claude-review.toml", mode = "template" }
 "~/.config/kakoi/profile/dsh-review.toml" = { source = "../ai/kakoi/profile/dsh-review.toml", mode = "template" }
+"~/.config/kakoi/profile/opencode-work.toml" = { source = "../ai/kakoi/profile/opencode-work.toml", mode = "template" }
+"~/.config/kakoi/profile/claude-work.toml" = { source = "../ai/kakoi/profile/claude-work.toml", mode = "template" }
+"~/.config/kakoi/profile/agy-work.toml" = { source = "../ai/kakoi/profile/agy-work.toml", mode = "template" }
+"~/.config/kakoi/profile/dsh-work.toml" = { source = "../ai/kakoi/profile/dsh-work.toml", mode = "template" }
 "~/.local/lib/kakoi/bin/powershell.exe" = { source = "../ai/kakoi/bin/powershell.exe", mode = "template" }
 
 # command-guardian: Claude / Codex の PreToolUse(Bash) hook が読む利用者設定。
@@ -281,8 +293,8 @@ lefthook = "latest"
 npm = "12.2.3"
 "npm:fkill-cli" = "latest"
 "npm:hunkdiff" = "latest"
-# Claude の ACP アダプタ。agentic-connector のレビュー席が kakoi の claude-review
-# プロファイル越しに node で直接起動する。npx のキャッシュはハッシュ名で場所が
+# Claude の ACP アダプタ。agentic-connector の claude 席が kakoi の claude-review /
+# claude-work プロファイル越しに node で直接起動する。npx のキャッシュはハッシュ名で場所が
 # 変わるため、mise の固定パス（installs/<tool>/global）から読ませる。
 "npm:@agentclientprotocol/claude-agent-acp" = "latest"
 # Claude Code の typescript-lsp プラグインが起動する LSP。npm -g は node の版ごとに
@@ -313,14 +325,14 @@ gcloud = "latest"
 #   項目は最新へ追従し、`#<commit>` で pin した項目は動かさない。名前を渡さない
 #   `apm update` は pin を新しいリリースへ書き換えるので、scripts/apm-sync.sh が
 #   pin の無い項目だけを update に渡し、残りを install で入れる
-# - git の pre-commit hook が使う secretlint を git/.config/secretlint/ に lockfile どおり入れる。
-#   hook は PATH 上の secretlint ではなく config の隣の node_modules/.bin を直接呼ぶ。
+# - git の pre-commit hook が使う secretlint を、[dotfiles] が実体で配った ~/.config/secretlint/ に
+#   lockfile どおり入れる。hook は PATH 上の secretlint ではなく config の隣の node_modules/.bin を直接呼ぶ。
 #   mise の npm backend（npm:secretlint）は preset を同梱できず config を読めないので使わない
 [tasks.bootstrap]
 run = """
 set -e
 bash ${MISE_TASK_DIR}/../scripts/apm-sync.sh
-npm ci --prefix ${MISE_TASK_DIR}/../git/.config/secretlint --ignore-scripts --no-fund --no-audit
+npm ci --prefix "$HOME/.config/secretlint" --ignore-scripts --no-fund --no-audit
 """
 
 # 全テスト（pytest + scripts/test_*.sh）と shellcheck の入口。CI も同じスクリプトを呼ぶ
@@ -345,7 +357,7 @@ run = "test -n \"${MISE_GLOBAL_CONFIG_FILE:-}\" && [ \"${MISE_GLOBAL_CONFIG_ROOT
 # post-dotfiles: deny-patterns.yaml から各ツールの deny 設定を合成・適用
 # Claude Code: conf.d/ → settings.json（[dotfiles] 管轄外、runtime allow 保持）
 # OpenCode: template 配布後に deny パターンを上書き
-# agentic-connector: Claude Code への MCP 接続と、seats.json のレビュー席を user 範囲に登録
+# agentic-connector: Claude Code への MCP 接続と、seats.json の席（レビュー・調査・実装）を user 範囲に登録
 # 合成の失敗を成功扱いしないため set -e が必要。詳細: meta/LLM-SETTINGS.md。
 [bootstrap.hooks.post-dotfiles]
 run = """
@@ -357,7 +369,7 @@ bash "$REPO_ROOT/ai/agentic-connector/apply-seats"
 """
 
 # post-tools: 新しい PC では dotfiles の時点で agentic-connector がまだ入っていない
-# （tools は dotfiles の後）ため、tools の後にもう一度レビュー席を登録する。
+# （tools は dotfiles の後）ため、tools の後にもう一度席を登録する。
 [bootstrap.hooks.post-tools]
 run = """
 set -e

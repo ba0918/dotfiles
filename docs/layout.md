@@ -38,7 +38,7 @@
 | 編集する内容 | 正本・編集先 | 配布先・用途 |
 |---|---|---|
 | Git | `git/.gitconfig`、`git/.config/git/` | `~/.gitconfig`、`~/.config/git/` |
-| コミット時の secret 検出 | `git/.config/secretlint/` | `~/.config/secretlint/`。依存は `mise run bootstrap` で生成 |
+| コミット時の secret 検出 | `git/.config/secretlint/` | `~/.config/secretlint/`（設定と lockfile を template で実体配布）。依存は `mise run bootstrap` がそこに生成 |
 | fish | `fish/.config/fish/` | `~/.config/fish/`。プラグインは `fish_plugins` と fisher で管理 |
 | Neovim | `nvim/.config/nvim/` | `~/.config/nvim/`（LazyVim） |
 | Claude Code | `ai/claude/` | `~/.claude/`。settings.json は `conf.d/` から合成 |
@@ -48,7 +48,7 @@
 | AI 共通設定 | `ai/shared/` | deny の正本、共通 hook、対話契約、persona |
 | 規範スキルの配布 | `ai/apm/apm.yml` | `~/.apm/apm.yml`。APM が各ツールへ配布 |
 | 破壊的コマンドの判定 | `ai/command-guardian/config.toml` | `~/.config/command-guardian/config.toml`（template）。[詳細](dependencies.md#command-guardian) |
-| 外部エージェントのレビュー席 | `ai/agentic-connector/seats.json` | 配布しない。bootstrap の hook が `apply-seats` で agentic-connector の user 範囲に登録する（同名の席は上書き、ほかの登録は残す）。[詳細](commands.md#agentic-connector-のレビュー席) |
+| 外部エージェントの席（レビュー・調査・実装） | `ai/agentic-connector/seats.json` | 配布しない。bootstrap の hook が `apply-seats` で agentic-connector の user 範囲に登録する（同名の席は上書き、ほかの登録は残す）。[詳細](commands.md#agentic-connector-の席) |
 | 隔離起動 | `ai/kakoi/` | 起動シム、プロファイル、代替コマンド。[詳細](kakoi.md) |
 | Yazi / Glow / Herdr | `yazi/`、`glow/`、`herdr/` の `.config/` 配下 | `~/.config/` の各ツールディレクトリ |
 | パッケージ導入時の保護 | `npm/`、`pnpm/`、`bun/` | 各パッケージマネージャの設定。[方針](dependencies.md#サプライチェーン対策) |

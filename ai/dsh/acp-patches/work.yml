@@ -1,0 +1,25 @@
+# Overlay for the DSH seats' `investigate` and `implement` profiles (seats.json), passed
+# after the model patch. Those profiles run DSH inside kakoi's dsh-work profile, which is
+# the boundary there. DSH's own shell sandbox (dsh-bash-sandbox, bwrap) builds /dev anew,
+# which hides kakoi's command guards (/dev/kakoi-guard) so every guarded program exits
+# 126, and it makes ~/.safe-chain/certs read-only so npm install fails. danger-full-access
+# runs the shell commands without DSH's sandbox (see packages/shell/bash-sandbox/README.md
+# in the deepseek-harness checkout). The `review` profile does not pass this file and
+# keeps DSH's workspace-write sandbox.
+#
+# The two entries together are what DSH_PERMISSION_MODE=danger-full-access selects in
+# the base bundle (packages/bundle/base/cordis.patch.yml), and they match its
+# `danger-full-access` permission preset. With the sandbox mode alone, the permission
+# presets plugin does not activate ("composed sandbox and approval defaults match no
+# preset"). `never` rejects approval requests without asking; with no sandbox there is
+# nothing to escalate. A patch replaces the whole config of the entry it targets, so
+# workspaceRoot is repeated from the base bundle.
+- id: sandbox-policy
+  name: '@deepseek-ai/dsh-sandbox-policy'
+  config:
+    mode: danger-full-access
+    workspaceRoot: !!js process.cwd()
+- id: approval
+  name: '@deepseek-ai/dsh-user-approval'
+  config:
+    policy: never

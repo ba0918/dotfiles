@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
-# Connect the main sessions to agentic-connector and register the review seats in
-# seats.json (user scope). Seats with other names, and project-scope
-# registrations, are left as they are; seats with the same name are replaced.
+# Connect the main sessions to agentic-connector and register the seats in
+# seats.json (user scope). Each seat has three launch profiles: review (read-only
+# workspace, network limited to the model provider), investigate (read-only
+# workspace, open network) and implement (writable workspace, open network); each
+# runs the agent under its own kakoi profile. Seats with other names, and
+# project-scope registrations, are left as they are; seats with the same name are
+# replaced.
 #
 # In seats.json, @HOME@ stands for $HOME and @DOTFILES@ for this repository's root.
 #

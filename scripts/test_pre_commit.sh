@@ -4,7 +4,7 @@
 # and environment-specific term gate)
 #
 # The hook must not depend on what `secretlint` resolves to on PATH: it runs
-# the binary installed next to the dotfiles config (git/.config/secretlint/
+# the binary installed next to the deployed config (~/.config/secretlint/
 # node_modules). Asserted from a fixture repository and a fixture
 # XDG_CONFIG_HOME, with PATH stripped of any secretlint: a clean staged file
 # passes, a staged fake credential is rejected, a missing install is rejected
@@ -20,8 +20,9 @@
 # with a code real lefthook never uses (it maps any failure to 1), which proves
 # the code is passed through unchanged. Real lefthook is exercised by hand.
 #
-# Needs the repo-local install present (`npm ci` in git/.config/secretlint,
-# done by `mise run bootstrap`).
+# Needs an install of the lockfile in git/.config/secretlint: the deployed one
+# in ~/.config/secretlint (`npm ci` there, done by `mise run bootstrap`) or, as
+# in CI, a repo-local one (`npm ci --prefix git/.config/secretlint`).
 #
 # Usage: bash scripts/test_pre_commit.sh
 
@@ -30,6 +31,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 HOOK="${ROOT}/git/.config/git/template/hooks/pre-commit"
 SECRETLINT_DIR="${ROOT}/git/.config/secretlint"
+# The deployed install comes first; CI has only the repo-local one.
+SECRETLINT_MODULES="${HOME}/.config/secretlint/node_modules"
+if [ ! -x "${SECRETLINT_MODULES}/.bin/secretlint" ]; then
+	SECRETLINT_MODULES="${SECRETLINT_DIR}/node_modules"
+fi
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT
@@ -53,8 +59,8 @@ if [ ! -x "${HOOK}" ]; then
 	printf 'FAIL: %s does not exist or is not executable\n' "${HOOK}" >&2
 	exit 1
 fi
-if [ ! -x "${SECRETLINT_DIR}/node_modules/.bin/secretlint" ]; then
-	printf 'FAIL: %s/node_modules is missing (run: npm ci --prefix %s)\n' "${SECRETLINT_DIR}" "${SECRETLINT_DIR}" >&2
+if [ ! -x "${SECRETLINT_MODULES}/.bin/secretlint" ]; then
+	printf 'FAIL: no secretlint install in ~/.config/secretlint or %s (run: mise run bootstrap, or npm ci --prefix %s)\n' "${SECRETLINT_DIR}" "${SECRETLINT_DIR}" >&2
 	exit 1
 fi
 
@@ -64,7 +70,7 @@ fi
 CONFIG_HOME="${TMP}/config"
 mkdir -p "${CONFIG_HOME}/secretlint"
 cp "${SECRETLINT_DIR}/.secretlintrc.json" "${CONFIG_HOME}/secretlint/"
-ln -s "${SECRETLINT_DIR}/node_modules" "${CONFIG_HOME}/secretlint/node_modules"
+ln -s "${SECRETLINT_MODULES}" "${CONFIG_HOME}/secretlint/node_modules"
 
 # A config home with the config but no install.
 BARE_HOME="${TMP}/bare"

@@ -160,6 +160,75 @@ kakoi --profile external-review --policy-file ai/kakoi/policy/readonly-workspace
 キー）を読まないと動かないので、これは中から読める。隠した場所以外のホームは読み取り専用で見える。
 名前付きのプロファイルは組み込みの既定へ落ちないので、apply 前に使うと終了コード 125 で止まる。
 
+### 作業用のプロファイル
+
+agentic-connector の席の `investigate`（調査の委譲）と `implement`（実装の委譲）は、
+エージェントの系統ごとの作業用プロファイルで起動する。正本は `ai/kakoi/profile/` の
+`opencode-work.toml`・`claude-work.toml`・`agy-work.toml`・`dsh-work.toml` で、配り方は
+default.toml と同じ。`implement` はそのまま、`investigate` は
+`ai/kakoi/policy/readonly-workspace.toml` を重ねて作業場所を読み取り専用にする。
+席の側の設定は [コマンド](commands.md#agentic-connector-の席) を参照。
+
+default.toml を土台にした独立のプロファイルで、レビュー用（`*-review`、`external-review`）の
+ように見せる場所を列挙する方式ではない。境界は次のとおり。
+
+- 書ける: 作業場所（ワークスペース、worktree、共有の `.git`）、`/tmp/kakoi`、パッケージの
+  キャッシュ（`~/.cache`、`~/.cargo/registry`、`~/.cargo/git`、`~/.npm`、`~/.bun/install/cache`）、
+  そのエージェント自身の状態（opencode は `~/.local/share/opencode` と `~/.local/state/opencode`、
+  Claude Code は `~/.claude`、agy は `~/.gemini/antigravity-cli`、DSH は `~/.dsh`）
+- 読み取り専用: そのエージェントの指示と設定、default.toml と同じくホストが実行するこの
+  リポジトリの場所（`ai/kakoi/shim`、`ai/shared/hooks`、`npm`、`bun`、`pnpm`）
+- 隠す: default.toml が隠す場所、`ai/shared/deny-patterns.yaml` の directories にある場所、
+  ほかのエージェントの状態と認証情報（`~/.claude`、`~/.claude.json`、`~/.codex`、`~/.gemini`、
+  `~/.dsh`、`~/.pi`、opencode の 2 つのうち自分以外）、`~/.config`、シェルや REPL の履歴
+  （`~/.bash_history`、`~/.zsh_history`、`~/.python_history`、`~/.node_repl_history`、`~/.lesshst`、
+  `~/.viminfo`、`~/.local/share/fish`、`~/.local/share/atuin`、`~/.local/state/nvim/shada`）。
+  `~/.local/share/fish` には fish の履歴ファイルしか無く（設定は `~/.config/fish`）、隠した
+  ディレクトリは空で書けるので、中で起動したシェルも動く
+- `~/.config` から読み取り専用で戻すのは、測定で必要と分かったものだけ: `~/.config/git`
+  （コミットの作者、グローバルの ignore と attributes、pre-commit hook のテンプレート）、
+  `~/.config/secretlint`（pre-commit hook が使う secretlint と設定）、
+  `~/.config/pnpm`（minimumReleaseAge を持つ設定）。opencode は `~/.config/opencode`、
+  Claude Code は hook が読む `~/.config/command-guardian` も戻す。mise は `~/.config/mise`
+  無しで動く
+- 環境変数: default.toml と同じく引き継ぎ、認証情報の変数を消す。加えて、起動したセッションの
+  識別子（`CLAUDECODE`、`CLAUDE_*`、`CODEX_COMPANION_*`、`HC_*`、`ORCA_*`）を消す
+- `[secrets]` と `[git.instead-of]` は持たない。GitHub のトークンが入らないので、default.toml の
+  force push と `gh` のガードも外した。コミットの hook を飛ばさせない git のガードは残す
+  （中からのローカルのコミットは通る。push は委譲した側が行う）
+- DSH の席の `investigate` と `implement` は `ai/dsh/acp-patches/work.yml` を重ね、DSH 自前の
+  シェルのサンドボックスを外す（`sandbox-policy` の `mode` を `danger-full-access`、`approval` の
+  `policy` を `never` にする。DSH の `danger-full-access` プリセットと同じ組み合わせ）。
+  このサンドボックスは `/dev` を作り直すので kakoi のガードの表（`/dev/kakoi-guard/table`）が
+  見えなくなり、ガードの対象のコマンドが終了コード 126 で止まった。また `~/.safe-chain/certs` が
+  読み取り専用になり `npm install` が通らなかった（2026-12-16、dsh-deepseek で測定）。
+  ここでは kakoi が境界になる。`review` はこのファイルを使わず、DSH のサンドボックスを残す
+- opencode-work は `~/.local/state/opencode/service.json` も隠す。ここにはホストで動く opencode の
+  バックグラウンドサービスのアドレスとパスワードがあり、そのサービスは隔離の外で動く。
+  `opencode acp` は自分専用のサーバーを起動するので、このファイルは要らない
+  （2026-12-16、opencode 2.5.1 で測定）
+
+ネットワークは所有者の判断で制限しない（`[network] mode = "host"`）。Web で最新の情報を
+調べることと、依存を入れることのため。その代わり、中から読めるものは外へ送れる。残る露出:
+
+- そのエージェント自身の認証情報と会話履歴（opencode の `auth.json` にある全プロバイダのキー、
+  Claude Code の `~/.claude` にあるサインイン情報と、委譲した側を含む全セッションの記録など）
+- 隠した場所以外のホーム。`~/.gitconfig`、`~/.local/share`（履歴を除くアプリのデータ）、
+  `~/.apm`、`~/ghq` と `~/develop` の checkout など
+- `~/.local/state/leak-terms.txt`（環境固有語の一覧）。pre-commit hook はこれが無いとコミットを
+  拒否するので、中からのコミットのために隠さない
+- ホストの 127.0.0.1 で待ち受けている TCP のサービスすべて。ほかのエージェントの
+  ローカルサーバーや opencode のバックグラウンドサービスも含む。そのため `investigate` の
+  読み取り専用は隔離の中のプロセスに対する境界で、ホストのサービスを経由した書き込みまで
+  防げるとは限らない（各サービスの認証は未確認）
+
+`~/.config/secretlint` は symlink ではなく実体のディレクトリで配る（`mise/config.toml` の
+`[dotfiles]`）。kakoi の項目はリンク先に効くので、symlink のままだとリンクの名前が隠した
+`~/.config` の中に現れず、pre-commit hook が secretlint を見つけられずにすべてのコミットを拒否した。
+
+`investigate` で作業場所を `/tmp/kakoi` の下に置くと、kakoi は `.env` の走査の起点を理由に起動を
+拒否する（`external-review` と読み取り専用の組み合わせでも同じ）。作業場所はホームの下などに置く。
+
 ## GitHub トークン
 
 `gh auth login` の認証情報（`~/.config/gh`、全リポジトリ +

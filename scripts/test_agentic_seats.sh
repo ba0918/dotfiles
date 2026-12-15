@@ -99,3 +99,106 @@ rm -- "$BIN/agentic-connector"
 apply > "$WORK/out"
 grep -q 'not installed' "$WORK/out"
 echo 'PASS: without agentic-connector the run is skipped'
+
+# The real seat definitions. Each check counts what it looked at, so an empty or
+# misread seats.json fails instead of passing with nothing checked.
+REAL="$ROOT/ai/agentic-connector/seats.json"
+CONFIG="$ROOT/mise/config.toml"
+POLICY='@DOTFILES@/ai/kakoi/policy/readonly-workspace.toml'
+
+count=$(jq 'length' "$REAL")
+if [[ "$count" -eq 0 ]]; then
+  echo 'FAIL: seats.json has no seats' >&2
+  exit 1
+fi
+
+bad=$(jq -r '.[] | select((.profiles | keys) != ["implement", "investigate", "review"]) | .name' "$REAL")
+if [[ -n "$bad" ]]; then
+  echo "FAIL: seats without exactly review, investigate and implement: $bad" >&2
+  exit 1
+fi
+
+bad=$(jq -r '.[] | .name as $n | .profiles as $p
+  | ["investigate", "implement"][]
+  | select([$p[.].history, $p[.].quota, $p[.].permission] != [$p.review.history, $p.review.quota, $p.review.permission])
+  | "\($n).\(.)"' "$REAL")
+if [[ -n "$bad" ]]; then
+  echo "FAIL: profiles whose history, quota or permission differ from review: $bad" >&2
+  exit 1
+fi
+echo "PASS: all $count seats have review, investigate and implement on the same history and quota"
+
+# Only the arguments before the first `--` belong to kakoi; the agent's own
+# `--profile` (DSH) comes after it.
+kakoi_args='(.args | (index("--") // length) as $end | .[:$end])'
+checked=$(jq --arg policy "$POLICY" "[.[].profiles.investigate | select($kakoi_args | index(\$policy))] | length" "$REAL")
+if [[ "$checked" -ne "$count" ]]; then
+  echo "FAIL: $((count - checked)) investigate profiles lack the read-only workspace policy" >&2
+  exit 1
+fi
+bad=$(jq -r --arg policy "$POLICY" '.[] | select(.profiles.implement.args | index($policy)) | .name' "$REAL")
+if [[ -n "$bad" ]]; then
+  echo "FAIL: implement profiles with the read-only workspace policy: $bad" >&2
+  exit 1
+fi
+echo "PASS: every investigate profile is read-only on the workspace and no implement profile is"
+
+names=$(jq -r ".[].profiles[] | select(.command == \"kakoi\") | $kakoi_args as \$a
+  | range(0; \$a | length) as \$i | select(\$a[\$i] == \"--profile\") | \$a[\$i + 1]" "$REAL" | sort -u)
+if [[ -z "$names" ]]; then
+  echo 'FAIL: no kakoi profile is referenced by seats.json' >&2
+  exit 1
+fi
+n=0
+while IFS= read -r name; do
+  if [[ ! -f "$ROOT/ai/kakoi/profile/$name.toml" ]]; then
+    echo "FAIL: kakoi profile $name has no ai/kakoi/profile/$name.toml" >&2
+    exit 1
+  fi
+  if ! grep -qF "\"~/.config/kakoi/profile/$name.toml\" = { source = \"../ai/kakoi/profile/$name.toml\", mode = \"template\" }" "$CONFIG"; then
+    echo "FAIL: kakoi profile $name is not distributed by [dotfiles] in mise/config.toml" >&2
+    exit 1
+  fi
+  n=$((n + 1))
+done <<< "$names"
+echo "PASS: all $n kakoi profiles the seats use exist and are distributed"
+
+# DSH's own shell sandbox hides kakoi's command guards, so the work profiles turn
+# it off with an overlay; review keeps it.
+WORK_PATCH='@HOME@/.dsh/acp-patches/work.yml'
+dsh=$(jq '[.[] | select(.agent == "deepseek-harness")] | length' "$REAL")
+if [[ "$dsh" -eq 0 ]]; then
+  echo 'FAIL: seats.json has no DSH seat' >&2
+  exit 1
+fi
+bad=$(jq -r --arg p "$WORK_PATCH" '.[] | select(.agent == "deepseek-harness") | .name as $n
+  | .profiles | to_entries[]
+  | select((.value.args | index($p) != null) != (.key != "review"))
+  | "\($n).\(.key)"' "$REAL")
+if [[ -n "$bad" ]]; then
+  echo "FAIL: DSH profiles that disagree with the rule (work overlay on investigate and implement only): $bad" >&2
+  exit 1
+fi
+
+# Every DSH patch a seat passes is a file in ai/dsh/acp-patches distributed by [dotfiles].
+patches=$(jq -r '.[].profiles[].args as $a | range(0; $a | length) as $i
+  | select($a[$i] == "--patch") | $a[$i + 1]
+  | select(startswith("@HOME@/.dsh/acp-patches/")) | ltrimstr("@HOME@/.dsh/acp-patches/")' "$REAL" | sort -u)
+n=0
+while IFS= read -r file; do
+  [[ -n "$file" ]] || continue
+  if [[ ! -f "$ROOT/ai/dsh/acp-patches/$file" ]]; then
+    echo "FAIL: DSH patch $file has no ai/dsh/acp-patches/$file" >&2
+    exit 1
+  fi
+  if ! grep -qF "\"~/.dsh/acp-patches/$file\" = { source = \"../ai/dsh/acp-patches/$file\", mode = \"template\" }" "$CONFIG"; then
+    echo "FAIL: DSH patch $file is not distributed by [dotfiles] in mise/config.toml" >&2
+    exit 1
+  fi
+  n=$((n + 1))
+done <<< "$patches"
+if [[ "$n" -eq 0 ]]; then
+  echo 'FAIL: no DSH patch under ~/.dsh/acp-patches is referenced by seats.json' >&2
+  exit 1
+fi
+echo "PASS: DSH work profiles drop DSH's sandbox, review keeps it, and all $n patches are distributed"

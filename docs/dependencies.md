@@ -17,9 +17,12 @@
 - **glab** — GitLab の認証は `glab auth login` で SSH 鍵を発行・GitLab へ登録する。
   `[tools]` の `glab` で導入
 - **secretlint** — `git init` テンプレートの pre-commit hook が staged ファイルを検査する。
-  PATH 上の `secretlint` は使わず、`git/.config/secretlint/`（→ `~/.config/secretlint`）に
-  `package.json` + lockfile で固定した secretlint と preset を `mise run bootstrap` が
-  `npm ci` で入れ、hook は config の隣の `node_modules/.bin/secretlint` を直接呼ぶ。
+  PATH 上の `secretlint` は使わず、`git/.config/secretlint/` の設定と `package.json` +
+  lockfile を `[dotfiles]` が `~/.config/secretlint/` に実体で配り（template モード）、
+  そこへ固定した secretlint と preset を `mise run bootstrap` が `npm ci` で入れる。
+  hook は config の隣の `node_modules/.bin/secretlint` を直接呼ぶ。symlink で配らないのは、
+  kakoi の作業用プロファイルが `~/.config` を隠して読み取り専用で戻すとき、リンクの名前は
+  戻らないため（[kakoi](kakoi.md#作業用のプロファイル)）。
   PATH 依存にしないのは、環境ごとに別の secretlint（preset を同梱しない mise の
   `npm:secretlint` 版など）が拾われて hook が壊れたことがあるため。
   実行に `node` が要り、PATH に無ければ mise の shims から探す。

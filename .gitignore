@@ -83,7 +83,7 @@ Thumbs.db
 .agents/runtime/
 .agents/HANDOFF.md
 
-# ===== secretlint for the git pre-commit hook (reproduced by `mise run bootstrap` via npm ci) =====
+# ===== secretlint installed in the repository (CI and scripts/test_pre_commit.sh; `mise run bootstrap` installs into ~/.config/secretlint) =====
 git/.config/secretlint/node_modules/
 
 # ===== Fish runtime (never commit universal vars / plugin-generated) =====

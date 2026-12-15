@@ -1,0 +1,274 @@
+# The kakoi profile for investigation and implementation delegated to opencode
+# (`opencode acp`) through agentic-connector (seats.json, profiles `investigate` and
+# `implement`). Distributed like default.toml: the canonical copy is this file, and
+# `mise bootstrap dotfiles apply` writes it out to
+# ~/.config/kakoi/profile/opencode-work.toml as a real file. `implement` uses it as is;
+# `investigate` adds policy/readonly-workspace.toml, which makes the work place
+# read-only. claude-work.toml, agy-work.toml and dsh-work.toml are the same profile for
+# the other agent families; only the agent's own state differs between them.
+#
+# Differences from default.toml:
+#   - Only this agent's own state is writable (~/.local/share/opencode,
+#     ~/.local/state/opencode); every other agent's state and credentials are hidden
+#     (~/.claude, ~/.claude.json, ~/.codex, ~/.gemini, ~/.dsh, ~/.pi).
+#   - ~/.config is hidden; ~/.config/opencode and what the toolchain needs (git, pnpm)
+#     come back, read-only.
+#   - The home directories named in ai/shared/deny-patterns.yaml (directories) that
+#     default.toml does not hide are hidden here too, as in external-review.toml.
+#   - No [secrets]: no GitHub token enters, so [git.instead-of] is dropped as well.
+#     Pushing and GitHub operations stay with the session that delegated the work.
+#   - The force-push and gh guards are omitted, since no GitHub credential enters. The
+#     git guards that keep the commit hooks running stay: the agent may commit locally.
+#   - The session identity of the launching agent (CLAUDECODE, CLAUDE_*,
+#     CODEX_COMPANION_*, HC_*, ORCA_*) is unset, so the agent does not act as a part of
+#     that session.
+#   - The host's opencode background service is reached through the address and
+#     password in ~/.local/state/opencode/service.json and runs outside the isolation,
+#     so that file is hidden. `opencode acp` runs its own private server and does not
+#     need it (measured 2026-12-16 with opencode 2.5.1).
+#
+# Differences from external-review.toml (the review profile): the network is the host's,
+# not filtered to the model provider, by the owner's decision, so the agent can read
+# current information on the web and install dependencies; the package caches are
+# writable; the home directory outside the hidden items stays readable.
+#
+# What stays exposed: with the network open, anything readable inside can leave.
+# ~/.local/share/opencode holds opencode's auth.json with the key of every provider
+# configured there, and opencode must read it to run. The rest of the home directory
+# outside the hidden items is readable, among it ~/.gitconfig, ~/.local/share (other
+# applications' data; the shell histories are hidden), ~/.local/state/leak-terms.txt
+# (the private terms the pre-commit hook rejects, which it needs to read), ~/.apm and
+# the checkouts under ~/ghq and ~/develop. Every TCP service listening on the host's
+# 127.0.0.1 is reachable.
+
+[mounts]
+rw = [
+    "${workspace}",
+    "${worktree}",
+    "${git_common_dir}",
+    "/tmp/kakoi",
+    # package caches, as in default.toml
+    "~/.cache",
+    "~/.cargo/registry",
+    "~/.cargo/git",
+    "~/.npm",
+    "~/.bun/install/cache",
+    # opencode's own runtime state
+    "~/.local/share/opencode",
+    "~/.local/state/opencode",
+]
+
+ro = [
+    # opencode's configuration, including the deny set injected by generate-deny.sh. It
+    # sits under the hidden ~/.config below and is named back in, read-only.
+    "~/.config/opencode",
+    # What the toolchain needs from the hidden ~/.config, read-only (measured
+    # 2026-12-16). git: the identity (included from ~/.gitconfig), the global ignore
+    # and attributes, and the template that installs the pre-commit hook. secretlint:
+    # the install and configuration that pre-commit hook runs; without it every commit
+    # is rejected. It is distributed as a real directory, not a link into this
+    # repository, because an item binds a link's target and the link's own name would
+    # stay missing inside the hidden ~/.config. pnpm: the user configuration that holds
+    # minimumReleaseAge.
+    "~/.config/git",
+    "~/.config/secretlint",
+    "~/.config/pnpm",
+    # Host code and package manager configuration under this repository's checkout, as
+    # in default.toml (see the comments there).
+    "{{ vars.dotfiles_root }}/ai/kakoi/shim",
+    "{{ vars.dotfiles_root }}/ai/shared/hooks",
+    "{{ vars.dotfiles_root }}/npm",
+    "{{ vars.dotfiles_root }}/bun",
+    "{{ vars.dotfiles_root }}/pnpm",
+]
+
+hide = [
+    # as in default.toml
+    "~/.safe-chain/certs",
+    "/tmp",
+    "/run/user",
+    "/run/WSL",
+    "/usr/lib/git-core/git",
+    "~/.ssh",
+    "~/.aws",
+    "~/.gnupg",
+    "~/.docker",
+    "~/.kube",
+    # every tool's configuration and the credentials some of them keep there (gh,
+    # gcloud, npm, kakoi's own secrets); covers default.toml's ~/.config items
+    "~/.config",
+    # the rest of the directories category of ai/shared/deny-patterns.yaml
+    "~/.aws-sam",
+    "~/.gcloud",
+    "~/.local/share/keyrings",
+    "~/.local/share/secret-service",
+    "~/.password-store",
+    "~/.mozilla",
+    # Shell, REPL and editor history: the history category of
+    # ai/shared/deny-patterns.yaml, plus fish's and atuin's stores and Neovim's shada.
+    # ~/.local/share/fish holds only fish's history files (fish_history and one file per
+    # session name); fish's configuration is under the hidden ~/.config. A hidden
+    # directory is empty and writable, so a shell started inside still runs.
+    # ~/.local/state/leak-terms.txt stays readable on purpose: the global pre-commit
+    # hook rejects every commit without it.
+    "~/.bash_history",
+    "~/.zsh_history",
+    "~/.python_history",
+    "~/.node_repl_history",
+    "~/.lesshst",
+    "~/.viminfo",
+    "~/.local/share/fish",
+    "~/.local/share/atuin",
+    "~/.local/state/nvim/shada",
+    # other agents: session transcripts, credentials, settings
+    "~/.claude",
+    "~/.claude.json",
+    "~/.codex",
+    "~/.gemini",
+    "~/.dsh",
+    "~/.pi",
+    # the host's opencode background service (see the header)
+    "~/.local/state/opencode/service.json",
+]
+
+# Environment files anywhere in the worktree read as empty inside the isolation.
+[[mounts.scan]]
+root    = "${worktree}"
+names   = [".env", ".env.*"]
+exclude = ["*.example", "*.sample", "*.dist", "*.template"]
+prune   = [".git", "node_modules"]
+
+# The Windows drives mounted under /mnt are hidden, except the one the work place is on.
+[[mounts.hide-mounts]]
+under  = "/mnt"
+fstype = ["9p", "drvfs"]
+
+# Open by the owner's decision (see the header).
+[network]
+mode = "host"
+
+[env]
+mode = "inherit"
+unset = [
+    "SSH_AUTH_SOCK",
+    "DISPLAY",
+    "WAYLAND_DISPLAY",
+    "XAUTHORITY",
+    "*_TOKEN",
+    "*_API_KEY",
+    "*_SECRET*",
+    "*_PASSWORD",
+    "AWS_*",
+    "GH_*",
+    "GITHUB_*",
+    "ORCA_*",
+    "CLAUDECODE",
+    "CLAUDE_*",
+    "CODEX_COMPANION_*",
+    "HC_*",
+]
+path-prepend = ["~/.local/lib/kakoi/bin"]
+
+# Guardrails copied from default.toml for the hooks the agent's local commits must run.
+# They catch accidents, not intent: an absolute path to a copied git binary walks past
+# them. Rules cannot be removed by an upper layer, and `examples` is checked on every
+# load, so a rule that stops matching them fails the start.
+#
+# An alias would run a guarded command under another name.
+[[commands.guard]]
+program = "git"
+guard-absolute-path = true
+reason = "git aliases can run a guarded command under another name; call the command directly"
+options-with-value = ["-C", "-c", "--config-env", "--git-dir", "--work-tree", "--namespace"]
+deny = [
+    ["config", "/(?i)alias[.].*/"],
+    ["config", ["--local", "--worktree", "--global", "--system", "--add", "--replace-all"], "/(?i)alias[.].*/"],
+]
+deny-option-values = { "-c" = ["/(?i)alias[.].*/"], "--config-env" = ["/(?i)alias[.].*/"] }
+examples.deny = [
+    "git -c alias.p=push p",
+    "git --config-env=alias.p=ENV p",
+    "git config alias.p 'push --force'",
+    "git config --local alias.p push",
+]
+examples.allow = [
+    "git -c color.ui=false log",
+    "git config user.name",
+    "git status",
+]
+
+# The pre-commit and pre-push hooks run the secret scan, lint and tests. `-n` means
+# --no-verify only for commit (for push it is --dry-run), so it has a rule of its own.
+# Hook runner overrides can disable checks or replace their configuration.
+[[commands.guard]]
+program = "git"
+guard-absolute-path = true
+reason = "commit and push hooks run the secret scan and the tests; do not skip them, fix what they report"
+options-with-value = ["-C", "-c", "--config-env", "--git-dir", "--work-tree", "--namespace"]
+for = [["commit"], ["push"], ["merge"], ["rebase"], ["am"], ["cherry-pick"], ["revert"]]
+deny-flags = ["--no-verify"]
+deny-env = [
+    "LEFTHOOK", "LEFTHOOK_BIN", "LEFTHOOK_EXCLUDE",
+    "HK", "HK_SKIP_HOOK", "HK_SKIP_HOOKS", "HK_SKIP_STEP", "HK_SKIP_STEPS",
+    "HK_FILE", "HK_CONFIG_DIR", "HK_STASH",
+]
+examples.deny = [
+    "git commit --no-verify -m msg",
+    "git push --no-verify",
+    "git -C repo merge --no-verify topic",
+    "git rebase --no-verify main",
+    "LEFTHOOK=0 git commit -m msg",
+    "LEFTHOOK_BIN=/bin/true git push",
+    "HK=0 git commit -m msg",
+    "HK_SKIP_STEPS=secrets git commit -m msg",
+    "HK_SKIP_HOOKS=pre-push git push",
+    "HK_FILE=other.pkl git commit -m msg",
+    "HK_STASH=none git commit -m msg",
+]
+examples.allow = [
+    "git commit -m 'drop --no-verify from the docs'",
+    "git push origin topic",
+    "git log --no-verify",
+    "LEFTHOOK=0 git status",
+]
+
+[[commands.guard]]
+program = "git"
+guard-absolute-path = true
+reason = "commit hooks run the secret scan and the tests; do not skip them, fix what they report"
+options-with-value = ["-C", "-c", "--config-env", "--git-dir", "--work-tree", "--namespace"]
+for = [["commit"]]
+deny-flags = ["-n"]
+examples.deny = [
+    "git commit -n -m msg",
+    "git commit -anm msg",
+]
+examples.allow = [
+    "git commit -am msg",
+    "git push -n",
+]
+
+# Pointing core.hooksPath elsewhere skips every hook at once.
+[[commands.guard]]
+program = "git"
+guard-absolute-path = true
+reason = "changing core.hooksPath skips the commit and push hooks; do not skip them"
+options-with-value = ["-C", "-c", "--config-env", "--git-dir", "--work-tree", "--namespace"]
+# A value after the key sets it; the key alone only reads it and stays allowed.
+deny = [
+    ["config", "/(?i)core[.]hookspath/", "/.*/"],
+    ["config", ["--local", "--worktree", "--global", "--system", "--add", "--replace-all"], "/(?i)core[.]hookspath/", "/.*/"],
+    ["config", ["--unset", "--unset-all"], "/(?i)core[.]hookspath/"],
+]
+deny-option-values = { "-c" = ["/(?i)core[.]hookspath(=.*)?/"], "--config-env" = ["/(?i)core[.]hookspath=.*/"] }
+examples.deny = [
+    "git -c core.hooksPath=/dev/null commit -m msg",
+    "git --config-env=core.hooksPath=ENV push",
+    "git config core.hooksPath /tmp/empty",
+    "git config --local core.hooksPath /tmp/empty",
+    "git config --unset core.hooksPath",
+]
+examples.allow = [
+    "git config core.hooksPath",
+    "git -c core.autocrlf=false status",
+]
