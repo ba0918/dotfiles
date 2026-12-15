@@ -13,7 +13,7 @@
       "command": "kakoi",
       "args": ["--nested=isolate", "--profile", "agy-review", "--",
                "@HOME@/.local/share/mise/installs/antigravity-cli/global/agy", "acp", "--disable-telemetry"],
-      "history": "antigravity-cli-local-default", "permission": "allow", "idle": 300, "total": 1800, "quota": "agy"}}
+      "history": "antigravity-cli-local-default", "permission": "allow", "idle": 900, "total": 1800, "quota": "agy"}}
   },
   {
     "name": "claude", "scope": "user", "agent": "claude-agent-acp", "model": "opus", "allow_unverified": false,
