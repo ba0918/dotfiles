@@ -8,11 +8,13 @@ trap 'rm -rf -- "$WORK"' EXIT
 git -C "$WORK" init -q
 
 check() {
-  (cd "$WORK" && env -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_EMAIL "$@" bash "$CHECK")
+  # git var refuses to report an identity without a name, and a CI runner has none configured.
+  (cd "$WORK" && env -u GIT_AUTHOR_EMAIL -u GIT_COMMITTER_EMAIL \
+    GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test "$@" bash "$CHECK")
 }
 
-check GIT_AUTHOR_EMAIL=ba0918@users.noreply.github.com GIT_COMMITTER_EMAIL=pub.dev.delusions@gmail.com
-echo 'PASS: allowed author and committer addresses pass'
+check GIT_AUTHOR_EMAIL=ba0918@users.noreply.github.com GIT_COMMITTER_EMAIL=ba0918@users.noreply.github.com
+echo 'PASS: the allowed address as author and committer passes'
 
 for pair in "someone@example.com ba0918@users.noreply.github.com" "ba0918@users.noreply.github.com someone@example.com"; do
   read -r author committer <<< "$pair"

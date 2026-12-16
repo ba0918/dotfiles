@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # Refuse a commit in this public repository unless both the author and the
-# committer use one of the addresses below. A machine may keep another address
+# committer use the address below. A machine may keep another address
 # in its global Git configuration (for example a work address); set this
 # repository's own with: git config user.email <allowed address>
 set -euo pipefail
 
 allowed=(
   ba0918@users.noreply.github.com
-  pub.dev.delusions@gmail.com
 )
 
 email_of() {
