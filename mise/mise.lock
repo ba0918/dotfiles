@@ -3,14 +3,14 @@
 lockfile_version = 4
 
 [[tools.antigravity-cli]]
-version = "1.5.32"
+version = "1.6.0"
 backend = "aqua:google-antigravity/antigravity-cli"
 specifiers = ["latest"]
 
 [tools.antigravity-cli."platforms.linux-x64"]
-checksum = "sha256:e27ebe5049e0dd31d5d7340ac02375e15cacc892e879050343ad2446ffb35a5b"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.32/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/889107120"
+checksum = "sha256:fa87f972d284c69cc2dad2ed3f080c7a3ef2293ab49798ac6f338acd7db8b4c6"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.0/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/896696076"
 
 [[tools."aqua:jetify-com/devbox"]]
 version = "0.23.0"
@@ -57,13 +57,13 @@ url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/853083251"
 provenance = "github-attestations"
 
 [[tools.aws-cli]]
-version = "2.43.6"
+version = "2.43.7"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "blake3:26aa2ecf89004ee8e2c78d30034ce8a2af33175c4969f61ba2d65b5f8fbe23aa"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.6.zip"
+checksum = "blake3:402787e520234e052eee0b1a027484487b550d16d1f5652ad5d0c9df419842a3"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.7.zip"
 
 [[tools.bottom]]
 version = "0.15.0"
@@ -143,14 +143,14 @@ backend = "cargo:similarity-ts"
 specifiers = ["latest"]
 
 [[tools.claude]]
-version = "2.1.351"
+version = "2.1.352"
 backend = "aqua:anthropics/claude-code"
 specifiers = ["latest"]
 
 [tools.claude."platforms.linux-x64"]
-checksum = "sha256:d5d327d7263a81b8fbf8f99d72c9479af0bec2c38f7ceff7e78f997dc08136cc"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.351/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/892777750"
+checksum = "sha256:b7f19fa54bf06e6dd93e8942d0448fe449c58d6cf10b81298a33a30e7074bc2c"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.352/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/896364932"
 
 [[tools.codex]]
 version = "0.178.0"
@@ -469,16 +469,16 @@ checksum = "sha256:c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a80
 url = "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz"
 
 [[tools.node]]
-version = "26.15.0"
+version = "26.15.1"
 backend = "core:node"
-specifiers = ["26.15.0"]
+specifiers = ["26.15.1"]
 
 [tools.node.options]
 compile = "false"
 
 [tools.node."platforms.linux-x64"]
-checksum = "sha256:a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0"
-url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz"
+checksum = "sha256:1866b4e5a0116e006cdffd40c32980429760613406df18fa5e8900efd0a662cd"
+url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-linux-x64.tar.gz"
 
 [[tools.npm]]
 version = "12.2.3"
@@ -490,8 +490,8 @@ checksum = "blake3:698092c76b1664e098e67ab3dac54ef6e74eb03f32d17870b2469cfd648ff
 url = "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz"
 
 [[tools."npm:@agentclientprotocol/claude-agent-acp"]]
-version = "0.116.0"
-aube = { path = ".mise/locks/npm-agentclientprotocol-claude-agent-acp/0.116.0", digest = "sha256:a818302a904893870cffb92c83f65ffd591daced334d9ba860b867e776edd9c3" }
+version = "0.117.0"
+aube = { path = ".mise/locks/npm-agentclientprotocol-claude-agent-acp/0.117.0", digest = "sha256:60beacdbddfb20f890214a57935b79fe428c84869d0dd114627e77549d21da73" }
 backend = "npm:@agentclientprotocol/claude-agent-acp"
 specifiers = ["latest"]
 
@@ -499,8 +499,8 @@ specifiers = ["latest"]
 repository = "github.com/agentclientprotocol/claude-agent-acp"
 
 [[tools."npm:@opencode/cli"]]
-version = "2.5.1"
-aube = { path = ".mise/locks/npm-opencode-cli/2.5.1~009061c2", digest = "sha256:cdef6311b7fdb8e470b127393d6702347b03447a48d2e999d5dee4af9aac70e6" }
+version = "2.6.3"
+aube = { path = ".mise/locks/npm-opencode-cli/2.6.3~009061c2", digest = "sha256:ef070c805f725b518c4683fbe09bacf90fab9aab1a02f36acbd919804169d122" }
 backend = "npm:@opencode/cli"
 specifiers = ["latest"]
 
@@ -511,8 +511,8 @@ allow_builds = '["@opencode/cli"]'
 repository = "github.com/anomalyco/opencode"
 
 [[tools."npm:cf"]]
-version = "1.0.0"
-aube = { path = ".mise/locks/npm-cf/1.0.0", digest = "sha256:294d49509d877138cbefd70661c24330ca8e6b2bd7dfe46c247e193681777eba" }
+version = "1.1.0"
+aube = { path = ".mise/locks/npm-cf/1.1.0", digest = "sha256:72f652f56237cd373418b7ea10d40624332c83b06c4167bcd12ebf97aeb31a1d" }
 backend = "npm:cf"
 specifiers = ["latest"]
 
@@ -544,8 +544,8 @@ specifiers = ["latest"]
 repository = "github.com/typescript-language-server/typescript-language-server"
 
 [[tools."npm:wrangler"]]
-version = "4.172.1"
-aube = { path = ".mise/locks/npm-wrangler/4.172.1", digest = "sha256:38d68900e733c25018431a4ba38a6402b2f8e63aa1539d14ae754d5c9ce7a1a6" }
+version = "4.173.1"
+aube = { path = ".mise/locks/npm-wrangler/4.173.1", digest = "sha256:96e81b50a82a235d45f7e18d12c2c57d8f4041951b15cfbf445e13d3b795055e" }
 backend = "npm:wrangler"
 specifiers = ["latest"]
 
@@ -573,10 +573,10 @@ url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-x
 url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/867551058"
 
 [[tools."pipx:apm-cli"]]
-version = "0.40.0"
+version = "0.40.1"
 backend = "pipx:apm-cli"
 specifiers = ["latest"]
-uv = { path = ".mise/locks/pipx-apm-cli/0.40.0", digest = "sha256:06973b6dc3daa1066e9be85b815571436c99dba5dba60411b1e840220782a5ea" }
+uv = { path = ".mise/locks/pipx-apm-cli/0.40.1", digest = "sha256:90be257c5146ed6eaa5c60cb661c1d2a8c9b062738baaa511d8e2942e02d66dc" }
 
 [[tools."pipx:pytest"]]
 version = "9.2.0"
@@ -652,14 +652,14 @@ signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-c
 repository_ids = { repository = "677629099" }
 
 [[tools.uv]]
-version = "0.13.13"
+version = "0.13.14"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744071"
+checksum = "sha256:7102a7a85acbd33cd847451ead0b1e955ce28029e17ddb6bcc2bbc35f8fa2595"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.14/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/860951552"
 provenance = "github-attestations"
 
 [[tools.yazi]]

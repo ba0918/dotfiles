@@ -19,7 +19,7 @@ DEVBOX_USE_VERSION = { value = "{{ tools | get(key='aqua:jetify-com/devbox', def
 
 [settings]
 dotfiles.default_mode = "symlink"
-minimum_release_age = "7d"
+minimum_release_age = "24h"
 # 旧名 auto_update は非推奨（mise の settings リファレンス）
 self_update.auto = true
 # mise.lock（この config の隣）に、入れた版と取得元・チェックサムを記録する。
@@ -206,7 +206,7 @@ aws-cli = { version = "latest", symlink_bins = "true" }
 bottom = "latest"
 bun = "latest"
 # AI CLI (claude / codex / opencode) は最新追従が優先のため、グローバルの
-# minimum_release_age (7d) を per-tool で 0d にして待たない。aqua の cosign /
+# minimum_release_age (24h) を per-tool で 0d にして待たない。aqua の cosign /
 # GitHub Artifact Attestations 検証はそのまま効く（npm で入れる opencode には無い）
 claude = { version = "latest", minimum_release_age = "0d" }
 codex = { version = "latest", minimum_release_age = "0d" }
@@ -239,7 +239,7 @@ lazygit = "latest"
 # （旧 code.gitea.io/tea は go.mod の宣言と食い違い導入不能）。上げるときは gitea.com/gitea/tea の release を見る
 "go:gitea.dev/tea" = "0.16.0"
 neovim = "latest"
-node = "26.15.0"
+node = "26.15.1"
 # ollama: ローカル LLM。公式 installer（/usr/local/bin + systemd service）ではなく
 # バイナリだけを mise で持つ。サーバは使うときに `ollama serve` で手動起動
 ollama = "latest"
