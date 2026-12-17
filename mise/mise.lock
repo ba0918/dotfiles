@@ -3,14 +3,14 @@
 lockfile_version = 4
 
 [[tools.antigravity-cli]]
-version = "1.5.31"
+version = "1.5.32"
 backend = "aqua:google-antigravity/antigravity-cli"
 specifiers = ["latest"]
 
 [tools.antigravity-cli."platforms.linux-x64"]
-checksum = "sha256:5aa8b7ef5fe9c5d008bfceeb9db6ad9519f5a4be4b32d15711e5991e9138d076"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.31/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/882742132"
+checksum = "sha256:e27ebe5049e0dd31d5d7340ac02375e15cacc892e879050343ad2446ffb35a5b"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.32/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/889107120"
 
 [[tools."aqua:jetify-com/devbox"]]
 version = "0.23.0"
@@ -46,24 +46,24 @@ url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-
 url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/753396224"
 
 [[tools.atuin]]
-version = "18.26.0"
+version = "18.27.0"
 backend = "aqua:atuinsh/atuin"
 specifiers = ["latest"]
 
 [tools.atuin."platforms.linux-x64"]
-checksum = "sha256:46c3881c3ed7e1d9e4172c0b291a51a15b8286747550602ad76195d4223a1508"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.26.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/825290095"
+checksum = "sha256:031920c173929dbefc55860813c84a8dc1cc49b5df92919951aae8d2755459bf"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.27.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/853083251"
 provenance = "github-attestations"
 
 [[tools.aws-cli]]
-version = "2.43.5"
+version = "2.43.6"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "blake3:aec3fc4e1f2381bea0536a4cb4257d1e8a6afac9aea8c92f80b40f81c3580a36"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.5.zip"
+checksum = "blake3:26aa2ecf89004ee8e2c78d30034ce8a2af33175c4969f61ba2d65b5f8fbe23aa"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.43.6.zip"
 
 [[tools.bottom]]
 version = "0.15.0"
@@ -143,33 +143,33 @@ backend = "cargo:similarity-ts"
 specifiers = ["latest"]
 
 [[tools.claude]]
-version = "2.1.348"
+version = "2.1.351"
 backend = "aqua:anthropics/claude-code"
 specifiers = ["latest"]
 
 [tools.claude."platforms.linux-x64"]
-checksum = "sha256:cbad4fd9a2d657e8af899831a7259fae24016aa88c3c8ccd0f67059c1fcfb42d"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.348/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/886125554"
+checksum = "sha256:d5d327d7263a81b8fbf8f99d72c9479af0bec2c38f7ceff7e78f997dc08136cc"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.351/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/892777750"
 
 [[tools.codex]]
-version = "0.177.4"
+version = "0.178.0"
 backend = "aqua:openai/codex"
 specifiers = ["latest"]
 
 [tools.codex."platforms.linux-x64"]
-checksum = "sha256:5723c51c71532ed4b14f842a1378b1662ec893164613f639aa61a6bdb13248e9"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.4/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/871942982"
+checksum = "sha256:493626d618ba486c9322d273f475d28ab55d45301c4827f148b702a39377a84d"
+url = "https://github.com/openai/codex/releases/download/rust-v0.178.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/887396945"
 
 [[tools.deno]]
-version = "2.9.8"
+version = "2.9.9"
 backend = "core:deno"
 specifiers = ["latest"]
 
 [tools.deno."platforms.linux-x64"]
-checksum = "sha256:a39762429792913fe762ef0b59c9cba41dbd38195984da99221a193b13d97b40"
-url = "https://dl.deno.land/release/v2.9.8/deno-x86_64-unknown-linux-gnu.zip"
+checksum = "sha256:96da89ab0779d69b8448930e5ec04b0313577a0efc6a7ed401e3fb01c5e8cf15"
+url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-unknown-linux-gnu.zip"
 
 [[tools.direnv]]
 version = "2.38.2"
@@ -350,14 +350,14 @@ url = "https://github.com/ba0918/shoryo/releases/download/v0.7.1/shoryo-x86_64-u
 url_api = "https://api.github.com/repos/ba0918/shoryo/releases/assets/875835819"
 
 [[tools.glab]]
-version = "1.136.0"
+version = "1.138.0"
 backend = "gitlab:gitlab-org/cli"
 specifiers = ["latest"]
 
 [tools.glab."platforms.linux-x64"]
-checksum = "sha256:e2fbfd86f1fd4387e43b65390cc4afaaae4b4c35c774c79c12fb1f5cf149d235"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.136.0/downloads/glab_1.136.0_linux_amd64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E136%2E0/glab_1%2E136%2E0_linux_amd64%2Etar%2Egz"
+checksum = "sha256:e05114f037d4d93a80003c410473c271421808c2939163d490fc30d4107d9971"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.138.0/downloads/glab_1.138.0_linux_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E138%2E0/glab_1%2E138%2E0_linux_amd64%2Etar%2Egz"
 
 [[tools.glow]]
 version = "3.1.0"
@@ -450,13 +450,13 @@ url_api = "https://api.github.com/repos/evilmartians/lefthook/releases/assets/84
 provenance = "github-attestations"
 
 [[tools.neovim]]
-version = "0.12.7"
+version = "0.13.0"
 backend = "vfox:jdx/vfox-neovim"
 specifiers = ["latest"]
 
 [tools.neovim."platforms.linux-x64"]
-checksum = "sha256:bb488a65a18b75c4bf35f128ac91b962eab845ba0e89685f33609b70f6090a12"
-url = "https://github.com/neovim/neovim/releases/download/v0.12.7/nvim-linux-x86_64.tar.gz"
+checksum = "sha256:c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0"
+url = "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz"
 
 [[tools.node]]
 version = "26.15.0"
@@ -480,8 +480,8 @@ checksum = "blake3:698092c76b1664e098e67ab3dac54ef6e74eb03f32d17870b2469cfd648ff
 url = "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz"
 
 [[tools."npm:@agentclientprotocol/claude-agent-acp"]]
-version = "0.115.1"
-aube = { path = ".mise/locks/npm-agentclientprotocol-claude-agent-acp/0.115.1", digest = "sha256:ec4f8f8f7fb931b51b5d00576f4ecf3116845d6ed15ed69936594e57ec0df2a0" }
+version = "0.116.0"
+aube = { path = ".mise/locks/npm-agentclientprotocol-claude-agent-acp/0.116.0", digest = "sha256:a818302a904893870cffb92c83f65ffd591daced334d9ba860b867e776edd9c3" }
 backend = "npm:@agentclientprotocol/claude-agent-acp"
 specifiers = ["latest"]
 
@@ -534,8 +534,8 @@ specifiers = ["latest"]
 repository = "github.com/typescript-language-server/typescript-language-server"
 
 [[tools."npm:wrangler"]]
-version = "4.172.0"
-aube = { path = ".mise/locks/npm-wrangler/4.172.0", digest = "sha256:d94a72c669cf91637d164c6ecba5a43c5a29fa4d8d7d6313705af99805c51b96" }
+version = "4.172.1"
+aube = { path = ".mise/locks/npm-wrangler/4.172.1", digest = "sha256:38d68900e733c25018431a4ba38a6402b2f8e63aa1539d14ae754d5c9ce7a1a6" }
 backend = "npm:wrangler"
 specifiers = ["latest"]
 
@@ -581,14 +581,14 @@ specifiers = ["latest"]
 uv = { path = ".mise/locks/pipx-skills-ref/0.1.1", digest = "sha256:a975be67a649faea328a07e38a78b012548eed202d03903fdb933b1424fd347b" }
 
 [[tools.pnpm]]
-version = "12.28.0"
+version = "12.29.0"
 backend = "aqua:pnpm/pnpm"
 specifiers = ["latest"]
 
 [tools.pnpm."platforms.linux-x64"]
-checksum = "sha256:1ff4db79e0b3d029189e7c1ae8e23e7de1ea0136f180e7e87fcbb283af1e0ee4"
-url = "https://github.com/pnpm/pnpm/releases/download/v12.28.0/pnpm-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/847341906"
+checksum = "sha256:a53b536f534d100d1b1d7e7409495910bd52b2014a73156ae1dd463db8b61eaf"
+url = "https://github.com/pnpm/pnpm/releases/download/v12.29.0/pnpm-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/pnpm/pnpm/releases/assets/857795063"
 provenance = "github-attestations"
 
 [[tools.python]]
