@@ -2,6 +2,6 @@
   "name": "mise-npm-install",
   "private": true,
   "dependencies": {
-    "@agentclientprotocol/claude-agent-acp": "0.117.0"
+    "hunkdiff": "0.26.0"
   }
 }
