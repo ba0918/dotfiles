@@ -508,6 +508,15 @@ allow_builds = '["@opencode/cli"]'
 [tools."npm:@opencode/cli".provenance]
 repository = "github.com/anomalyco/opencode"
 
+[[tools."npm:agent-browser"]]
+version = "0.45.1"
+aube = { path = ".mise/locks/npm-agent-browser/0.45.1", digest = "sha256:9abfff86600d1185c20bd9908b127a19179cbc61decc2d30f440079b920b45e5" }
+backend = "npm:agent-browser"
+specifiers = ["latest"]
+
+[tools."npm:agent-browser".provenance]
+repository = "github.com/vercel-labs/agent-browser"
+
 [[tools."npm:cf"]]
 version = "1.1.0"
 aube = { path = ".mise/locks/npm-cf/1.1.0", digest = "sha256:72f652f56237cd373418b7ea10d40624332c83b06c4167bcd12ebf97aeb31a1d" }

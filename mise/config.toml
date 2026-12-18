@@ -1,5 +1,5 @@
 [env]
-# bun global installs (e.g. agent-browser) are not in mise-managed paths.
+# bun global installs are not in mise-managed paths.
 # 起動シムを mise 管理の本体より前に保つ。fish_add_path だけでは再構築時に後ろへ回る。
 # 起動経路ごとの設定: docs/kakoi.md「起動経路と PATH」。
 _.path = [
@@ -200,6 +200,10 @@ compile = false
 "pipx:pytest" = "latest"
 # agentskills: Agent Skills 仕様のリファレンス実装 / バリデータ（PyPI: skills-ref）
 "pipx:skills-ref" = "latest"
+# agent-browser: ブラウザ自動化 CLI。registry の既定（aqua）は GitHub Release のバイナリだけで
+# skill-data を含まず、`agent-browser skills get` が動かないので npm パッケージで入れる。
+# バイナリは optionalDependencies のプラットフォーム別パッケージにあり、postinstall は不要
+"npm:agent-browser" = "latest"
 ast-grep = "latest"
 atuin = "latest"
 aws-cli = { version = "latest", symlink_bins = "true" }
