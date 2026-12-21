@@ -3,14 +3,14 @@
 lockfile_version = 4
 
 [[tools.antigravity-cli]]
-version = "1.6.0"
+version = "1.6.1"
 backend = "aqua:google-antigravity/antigravity-cli"
 specifiers = ["latest"]
 
 [tools.antigravity-cli."platforms.linux-x64"]
-checksum = "sha256:fa87f972d284c69cc2dad2ed3f080c7a3ef2293ab49798ac6f338acd7db8b4c6"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.0/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/896696076"
+checksum = "sha256:773d7e6bdcd48d5d522e09ffa100b56d3247a95d570f41ad72fe4ce4dd2f963b"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.6.1/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/903205274"
 
 [[tools."aqua:jetify-com/devbox"]]
 version = "0.23.1"
@@ -45,24 +45,24 @@ url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-
 url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/871879246"
 
 [[tools.atuin]]
-version = "18.28.0"
+version = "18.29.0"
 backend = "aqua:atuinsh/atuin"
 specifiers = ["latest"]
 
 [tools.atuin."platforms.linux-x64"]
-checksum = "sha256:666c459d10732bc675bb97c04b335bde3726702bc3a2108c78660cdd2f439f30"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.28.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/868091812"
+checksum = "sha256:5cfb3fdd75cbc5ca17c3d709381d67fc2dcc83f34234c957264dad0a15d3cca6"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259889"
 provenance = "github-attestations"
 
 [[tools.aws-cli]]
-version = "2.44.2"
+version = "2.44.5"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "blake3:5e79e58e680dd0c60a026197e8c8aa429d58735ec4b52d316cd854b1f421e147"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.2.zip"
+checksum = "blake3:7daa1ee3be0bc837ec06da4531d51774977870cbc11cd52ceda8db3ac5152732"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.5.zip"
 
 [[tools.bottom]]
 version = "0.15.0"
@@ -76,25 +76,29 @@ url_api = "https://api.github.com/repos/ClementTsang/bottom/releases/assets/6968
 provenance = "github-attestations"
 
 [[tools.bun]]
-version = "1.4.5"
+version = "1.5.0"
 backend = "core:bun"
 specifiers = ["latest"]
 
 [tools.bun."platforms.linux-x64"]
-checksum = "sha256:94559b3b528995a49452f9f2404cec74f2efd7d06e0a000a8cd214b02c3666eb"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64.zip"
+checksum = "sha256:a88270d43012c3dd0bf41f1977af753851c383b179c889ae1dba822c43533b8e"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/900958804"
 
 [tools.bun."platforms.linux-x64-baseline"]
-checksum = "sha256:dcb23a18a1c2fff12d57bcef696dbbb42eb67fde29f43816ecb595459a24c463"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-baseline.zip"
+checksum = "sha256:95e57eecbe15d4570b0353bad0e9eee33656c8a4e533aee867781adbe2da701d"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-baseline.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/900961103"
 
 [tools.bun."platforms.linux-x64-musl"]
-checksum = "sha256:9b6bdba1fa0914b6adfe48e4438212e2c106d9199b77ba642a9b8a3968a49a59"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl.zip"
+checksum = "sha256:f8fbc2b0bdb495733e70306a627e4ea86d82ae6d4193b7f0a1c941a7c33f7d71"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-musl.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/900959252"
 
 [tools.bun."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6"
-url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl-baseline.zip"
+checksum = "sha256:a68553da0160d45be95d8eca6d4a34320877edf6e5b81286d69080cd956bfa74"
+url = "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-linux-x64-musl-baseline.zip"
+url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/900961582"
 
 [[tools."cargo:cargo-audit"]]
 version = "0.23.0"
@@ -142,14 +146,14 @@ backend = "cargo:similarity-ts"
 specifiers = ["latest"]
 
 [[tools.claude]]
-version = "2.1.352"
+version = "2.1.353"
 backend = "aqua:anthropics/claude-code"
 specifiers = ["latest"]
 
 [tools.claude."platforms.linux-x64"]
-checksum = "sha256:b7f19fa54bf06e6dd93e8942d0448fe449c58d6cf10b81298a33a30e7074bc2c"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.352/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/896364932"
+checksum = "sha256:5b9c482edaf2426a923bfe0c1aa54f5742c1bbf7c910cadf230574ae3841cad4"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.353/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/902175780"
 
 [[tools.codex]]
 version = "0.179.0"
@@ -224,13 +228,13 @@ url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linu
 url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
 
 [[tools.gcloud]]
-version = "596.0.0"
+version = "596.0.1"
 backend = "vfox:jdx/vfox-gcloud"
 specifiers = ["latest"]
 
 [tools.gcloud."platforms.linux-x64"]
-checksum = "sha256:aed142da5aad202cd0205c9b6ea6c7b91e1d6c832508401f9784c16564249fce"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:ad9949a7c7827207134d8a1b9da1505e4dd9d2924bf36cf44d1acd44c0e1e1a7"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1-linux-x86_64.tar.gz"
 
 [[tools.gh]]
 version = "2.108.0"
@@ -297,14 +301,14 @@ url = "https://github.com/ba0918/command-guardian/releases/download/v0.3.1/comma
 url_api = "https://api.github.com/repos/ba0918/command-guardian/releases/assets/609953041"
 
 [[tools."github:ba0918/kakoi"]]
-version = "0.8.0"
+version = "0.8.1"
 backend = "github:ba0918/kakoi"
 specifiers = ["latest"]
 
 [tools."github:ba0918/kakoi"."platforms.linux-x64"]
-checksum = "sha256:b5c249b07eb67539d7b8af4947d3be3cb327b3b3a6cabc4b01bcc9425c30eb2f"
-url = "https://github.com/ba0918/kakoi/releases/download/v0.8.0/kakoi-v0.8.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/kakoi/releases/assets/875503069"
+checksum = "sha256:96eaba1c1b9e3ad0de27c102477448495f5f1052ed802cbc48f7edd95ab98d54"
+url = "https://github.com/ba0918/kakoi/releases/download/v0.8.1/kakoi-v0.8.1-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/kakoi/releases/assets/902746711"
 
 [[tools."github:ba0918/kemi"]]
 version = "0.4.6"
@@ -327,14 +331,14 @@ url = "https://github.com/ba0918/kotowari/releases/download/kotowari-v0.8.5/koto
 url_api = "https://api.github.com/repos/ba0918/kotowari/releases/assets/807927494"
 
 [[tools."github:ba0918/ptest"]]
-version = "0.1.0"
+version = "0.2.0"
 backend = "github:ba0918/ptest"
 specifiers = ["latest"]
 
 [tools."github:ba0918/ptest"."platforms.linux-x64"]
-checksum = "sha256:f4fb3fdff9cb9e49fcac46063562c1ed0b35f84893c4e81c46cac0cda9e0e88d"
-url = "https://github.com/ba0918/ptest/releases/download/v0.1.0/ptest-0.1.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/ptest/releases/assets/891508182"
+checksum = "sha256:c50e6b62a6bc55d9078273469a719cd924204b59c9d4e515cf38e5a972f86075"
+url = "https://github.com/ba0918/ptest/releases/download/v0.2.0/ptest-0.2.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/ptest/releases/assets/909808564"
 
 [[tools."github:ba0918/run-if-present"]]
 version = "0.1.0"
@@ -497,8 +501,8 @@ specifiers = ["latest"]
 repository = "github.com/agentclientprotocol/claude-agent-acp"
 
 [[tools."npm:@opencode/cli"]]
-version = "2.6.4"
-aube = { path = ".mise/locks/npm-opencode-cli/2.6.4~009061c2", digest = "sha256:f05930c119421708c4dbd71b9a733a41461727ad97c828081f4e815278d2d38b" }
+version = "2.6.6"
+aube = { path = ".mise/locks/npm-opencode-cli/2.6.6~009061c2", digest = "sha256:99baf35a1a01e0d82dddfc94484ebb9d53e2f2f6b810dfcc472d6141cf3c57dd" }
 backend = "npm:@opencode/cli"
 specifiers = ["latest"]
 
@@ -518,8 +522,8 @@ specifiers = ["latest"]
 repository = "github.com/vercel-labs/agent-browser"
 
 [[tools."npm:cf"]]
-version = "1.1.0"
-aube = { path = ".mise/locks/npm-cf/1.1.0", digest = "sha256:72f652f56237cd373418b7ea10d40624332c83b06c4167bcd12ebf97aeb31a1d" }
+version = "1.2.0"
+aube = { path = ".mise/locks/npm-cf/1.2.0", digest = "sha256:9cf8eaf7ed0007d7212f88410d4af6edd82adcd82bfc2f8b7dbee3761039a2a5" }
 backend = "npm:cf"
 specifiers = ["latest"]
 
@@ -551,8 +555,8 @@ specifiers = ["latest"]
 repository = "github.com/typescript-language-server/typescript-language-server"
 
 [[tools."npm:wrangler"]]
-version = "4.175.0"
-aube = { path = ".mise/locks/npm-wrangler/4.175.0", digest = "sha256:984ecd520bf2c69b02d3b48afaf8a09f7c5b996e1352a0394f1a53d6e0107ab3" }
+version = "4.176.0"
+aube = { path = ".mise/locks/npm-wrangler/4.176.0", digest = "sha256:2d676af7f96e2916d9ac5a31386a7352c26181d1c6ac1fcd18766ff76b2ce03f" }
 backend = "npm:wrangler"
 specifiers = ["latest"]
 
@@ -560,14 +564,14 @@ specifiers = ["latest"]
 repository = "github.com/cloudflare/workers-sdk"
 
 [[tools.ollama]]
-version = "0.40.23"
+version = "0.40.25"
 backend = "aqua:ollama/ollama"
 specifiers = ["latest"]
 
 [tools.ollama."platforms.linux-x64"]
-checksum = "sha256:fbf188459b018a528cfac8b6b0c084bf090999a4d68e7508d74cc714b30b5963"
-url = "https://github.com/ollama/ollama/releases/download/v0.40.23/ollama-linux-amd64.tar.zst"
-url_api = "https://api.github.com/repos/ollama/ollama/releases/assets/893056848"
+checksum = "sha256:48dae470e2cf4a5d42d36dcf8a9364facef4bd277bf2a7a5e7518a9991d4ef99"
+url = "https://github.com/ollama/ollama/releases/download/v0.40.25/ollama-linux-amd64.tar.zst"
+url_api = "https://api.github.com/repos/ollama/ollama/releases/assets/907660336"
 
 [[tools.pi]]
 version = "1.10.0"
@@ -580,10 +584,10 @@ url = "https://github.com/earendil-works/pi/releases/download/v1.10.0/pi-linux-x
 url_api = "https://api.github.com/repos/earendil-works/pi/releases/assets/867551058"
 
 [[tools."pipx:apm-cli"]]
-version = "0.42.0"
+version = "1.0.0"
 backend = "pipx:apm-cli"
 specifiers = ["latest"]
-uv = { path = ".mise/locks/pipx-apm-cli/0.42.0", digest = "sha256:f25b2b6b289cd5a12ae9e9dd2e138ed0b300cd8523ffc8a00f706f1b2b8a6fad" }
+uv = { path = ".mise/locks/pipx-apm-cli/1.0.0", digest = "sha256:77b6a3df3e784a8c2f732c72aff5963a2b5a2b4a928b6b9db3fa5c907345d3b7" }
 
 [[tools."pipx:pytest"]]
 version = "9.2.0"
@@ -648,25 +652,25 @@ url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellche
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
 
 [[tools.usage]]
-version = "7.6.0"
+version = "7.6.1"
 backend = "packslip:github.com/jdx/usage"
 specifiers = ["latest"]
 
 [tools.usage."platforms.linux-x64"]
-checksum = "sha256:52a3ccd6dc782c8a96dc16ee6984ff687f652f4f5467d5486dd4a2897a4f566b"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:a2d104b85ae5cfd95b544b301ed37f6e6222fa33327447c333c23af7e3a52f5d"
+url = "https://github.com/jdx/usage/releases/download/v7.6.1/usage-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [[tools.uv]]
-version = "0.13.17"
+version = "0.14.0"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:aed32e5d7f83da8d91dc5cd266791282eb2c4d0393ae825d26786d1cf72ac55c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.17/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/892583713"
+checksum = "sha256:5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/898258101"
 provenance = "github-attestations"
 
 [[tools.yazi]]
