@@ -105,7 +105,9 @@ curl -fsSL https://raw.githubusercontent.com/ba0918/kakoi/v0.2.0/examples/shim/c
 既定ではすべての呼び出しが隔離に入る。`--help` も `--version`
 も例外ではなく、サブコマンドを見て隔離の要否を決める分岐も無い。外れるのは
 `KAKOI_SHIM_OFF=1` を付けたときと、シム冒頭の許可リストに名前を足したときだけで、
-許可リストとフラグ無しの一覧はどちらも空で配っている。`app-server` / `mcp-server`
+許可リストは空で配っている。フラグ無しの一覧には `queue` だけを入れてある
+（`codex queue` は `--dangerously-bypass-approvals-and-sandbox` を拒否する。隔離には入る）。
+`app-server` / `mcp-server`
 （Claude Code の codex plugin 経由の実行）も同じく隔離に入る。壊れたときにどちらの一覧へ
 名前を足すか、あるいはどちらでもなくプロファイルを直すかは、シムのヘッダーにある表に従う。
 

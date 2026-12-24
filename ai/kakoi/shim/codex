@@ -99,7 +99,7 @@ readonly ALLOW_LIST=()
 # Subcommands that go through kakoi but without BYPASS_FLAG in front.
 # Empty as shipped: put a name here when the command refuses the flag or takes
 # it without effect.
-readonly NO_FLAG_LIST=()
+readonly NO_FLAG_LIST=(queue)
 
 # ---------------------------------------------------------------------------
 # Nothing below this line is specific to the command being wrapped.
