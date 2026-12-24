@@ -13,14 +13,14 @@ url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1
 url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/925654631"
 
 [[tools."aqua:jetify-com/devbox"]]
-version = "0.23.1"
+version = "0.23.2"
 backend = "aqua:jetify-com/devbox"
 specifiers = ["latest"]
 
 [tools."aqua:jetify-com/devbox"."platforms.linux-x64"]
-checksum = "sha256:f0b065baf8f49ab06ff6cd169777353fbc577d5eaa6e3150782512f13be996a7"
-url = "https://github.com/jetify-com/devbox/releases/download/0.23.1/devbox_0.23.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/jetify-com/devbox/releases/assets/886281158"
+checksum = "sha256:79ad11e308b71f2fc454892771f2288fe40638c683fa3cd20a46be75669ca03a"
+url = "https://github.com/jetify-com/devbox/releases/download/0.23.2/devbox_0.23.2_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/jetify-com/devbox/releases/assets/922908936"
 provenance = "github-attestations"
 
 [[tools."aqua:k1LoW/mo"]]
@@ -56,13 +56,13 @@ url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259889"
 provenance = "github-attestations"
 
 [[tools.aws-cli]]
-version = "2.44.6"
+version = "2.44.7"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "blake3:a22f92d7e017be521e209354f91d4853623ce248353b366badc51ffdd4b27210"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.6.zip"
+checksum = "blake3:048d82ca1fa170e26d87b994e97ae960230a0bfa4ba12d9ebbbd2661289bcb29"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.7.zip"
 
 [[tools.bottom]]
 version = "0.15.0"
@@ -156,23 +156,24 @@ url = "https://github.com/anthropics/claude-code/releases/download/v2.1.357/clau
 url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/925259508"
 
 [[tools.codex]]
-version = "0.179.0"
+version = "0.180.0"
 backend = "aqua:openai/codex"
 specifiers = ["latest"]
 
 [tools.codex."platforms.linux-x64"]
-checksum = "sha256:415bdd1152999b6d54c36986fb8f0b6fcf0ed6dfd1fdeab6f3137273cf1eb3cf"
-url = "https://github.com/openai/codex/releases/download/rust-v0.179.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/898230484"
+checksum = "sha256:2cb8bcc392ab7d5a18e767bbd7350fbd88d499ada25d6ba7baaf33dc10b70cb2"
+url = "https://github.com/openai/codex/releases/download/rust-v0.180.0/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/925097847"
+provenance = "cosign"
 
 [[tools.deno]]
-version = "2.9.9"
+version = "2.9.10"
 backend = "core:deno"
 specifiers = ["latest"]
 
 [tools.deno."platforms.linux-x64"]
-checksum = "sha256:96da89ab0779d69b8448930e5ec04b0313577a0efc6a7ed401e3fb01c5e8cf15"
-url = "https://dl.deno.land/release/v2.9.9/deno-x86_64-unknown-linux-gnu.zip"
+checksum = "sha256:8e107a598f66d9d48f1999265db7a6e9fc4f3454c30a1a0fe5e02b7ea46f2cd4"
+url = "https://dl.deno.land/release/v2.9.10/deno-x86_64-unknown-linux-gnu.zip"
 
 [[tools.direnv]]
 version = "2.38.2"
@@ -259,14 +260,14 @@ url = "https://github.com/x-motemen/ghq/releases/download/v1.12.0/ghq_linux_amd6
 url_api = "https://api.github.com/repos/x-motemen/ghq/releases/assets/706006368"
 
 [[tools."github:ba0918/agentic-connector"]]
-version = "0.3.0"
+version = "0.4.0"
 backend = "github:ba0918/agentic-connector"
-specifiers = ["0.3.0"]
+specifiers = ["0.4.0"]
 
 [tools."github:ba0918/agentic-connector"."platforms.linux-x64"]
-checksum = "sha256:c5c31a2a2a0752acc6a5c53721cf44a50c6de88ed83d85a054a489d2e7fe607b"
-url = "https://github.com/ba0918/agentic-connector/releases/download/v0.3.0/agentic-connector-0.3.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/agentic-connector/releases/assets/877802881"
+checksum = "sha256:aaf005e50468f77ec7489de61c8342990a56f18d0a5f3c15d0e1f0802d6a8b23"
+url = "https://github.com/ba0918/agentic-connector/releases/download/v0.4.0/agentic-connector-0.4.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/agentic-connector/releases/assets/932479255"
 
 [[tools."github:ba0918/claude-statusline"]]
 version = "0.2.0"
@@ -362,14 +363,14 @@ url = "https://github.com/ba0918/shoryo/releases/download/v0.7.1/shoryo-x86_64-u
 url_api = "https://api.github.com/repos/ba0918/shoryo/releases/assets/875835819"
 
 [[tools.glab]]
-version = "1.140.0"
+version = "1.141.0"
 backend = "gitlab:gitlab-org/cli"
 specifiers = ["latest"]
 
 [tools.glab."platforms.linux-x64"]
-checksum = "sha256:122d79b077a23cebe169e9fc529b2fb94dcb7591babf9dfd6ece0ef32ef12b3c"
-url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.140.0/downloads/glab_1.140.0_linux_amd64.tar.gz"
-url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E140%2E0/glab_1%2E140%2E0_linux_amd64%2Etar%2Egz"
+checksum = "sha256:0147da1669cc0833533cc31d444294a9cac14577637eb181a327383c7a063893"
+url = "https://gitlab.com/gitlab-org/cli/-/releases/v1.141.0/downloads/glab_1.141.0_linux_amd64.tar.gz"
+url_api = "https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/1%2E141%2E0/glab_1%2E141%2E0_linux_amd64%2Etar%2Egz"
 
 [[tools.glow]]
 version = "3.1.0"
@@ -491,13 +492,19 @@ checksum = "blake3:698092c76b1664e098e67ab3dac54ef6e74eb03f32d17870b2469cfd648ff
 url = "https://registry.npmjs.org/npm/-/npm-12.2.3.tgz"
 
 [[tools."npm:@agentclientprotocol/claude-agent-acp"]]
-version = "0.119.0"
-aube = { path = ".mise/locks/npm-agentclientprotocol-claude-agent-acp/0.119.0", digest = "sha256:3b28a62630298b3e6805e99efd29b1cee9d2b303b99a20b168168b3747361668" }
+version = "0.119.2"
+aube = { path = ".mise/locks/npm-agentclientprotocol-claude-agent-acp/0.119.2", digest = "sha256:d03ba5475729dd1ee80fd2810042a852294f82ef961586a255945e690374df44" }
 backend = "npm:@agentclientprotocol/claude-agent-acp"
 specifiers = ["latest"]
 
 [tools."npm:@agentclientprotocol/claude-agent-acp".provenance]
 repository = "github.com/agentclientprotocol/claude-agent-acp"
+
+[[tools."npm:@agentclientprotocol/codex-acp"]]
+version = "2.17.0"
+aube = { path = ".mise/locks/npm-agentclientprotocol-codex-acp/2.17.0", digest = "sha256:f59f94678c93991d30666739559920e1c0913481ebf7a2456b3e101729f4f943" }
+backend = "npm:@agentclientprotocol/codex-acp"
+specifiers = ["latest"]
 
 [[tools."npm:@opencode/cli"]]
 version = "2.6.7"
@@ -554,8 +561,8 @@ specifiers = ["latest"]
 repository = "github.com/typescript-language-server/typescript-language-server"
 
 [[tools."npm:wrangler"]]
-version = "4.176.2"
-aube = { path = ".mise/locks/npm-wrangler/4.176.2", digest = "sha256:47e7924afcb92b0cc89d95a81498cfaa3c315f412285c0c5dc22c1ad2d264781" }
+version = "4.177.0"
+aube = { path = ".mise/locks/npm-wrangler/4.177.0", digest = "sha256:64801e02a89cb314a59557cb0b49ce34c97570e2af305d1c2afb123914a8f386" }
 backend = "npm:wrangler"
 specifiers = ["latest"]
 
