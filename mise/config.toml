@@ -326,7 +326,7 @@ gcloud = "latest"
 "github:ba0918/command-guardian" = { version = "latest", minimum_release_age = "0d" }
 "github:ba0918/shoryo" = { version = "latest", minimum_release_age = "0d" }
 "github:ba0918/claude-statusline" = { version = "latest", minimum_release_age = "0d" }
-"github:ba0918/agentic-connector" = { version = "0.4.0", minimum_release_age = "0d" }
+"github:ba0918/agentic-connector" = { version = "0.5.0", minimum_release_age = "0d" }
 "github:ba0918/ptest" = { version = "latest", minimum_release_age = "0d" }
 "npm:wrangler" = "latest"
 "npm:cf" = "latest"

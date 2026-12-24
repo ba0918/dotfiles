@@ -22,7 +22,7 @@ cat > "$seats" <<'JSON'
 ]
 JSON
 
-# A stand-in for agentic-connector 0.4.0: records its arguments and input, answers
+# A stand-in for agentic-connector 0.5.0: records its arguments and input, answers
 # setup with FAKE_SETUP and register with one line per seat carrying FAKE_STATUS.
 cat > "$BIN/agentic-connector" <<'FAKE'
 #!/usr/bin/env bash
@@ -59,7 +59,7 @@ grep -qx 'agentic-connector seat one: updated' "$WORK/out"
 grep -qx 'agentic-connector seat two: updated' "$WORK/out"
 echo 'PASS: every seat is registered with update and the home and repo paths filled in'
 
-for product in claude opencode dsh agy; do
+for product in claude opencode dsh agy codex; do
   grep -qx "messaging enable $product" "$WORK/args" || {
     echo "FAIL: messaging was not enabled for $product" >&2
     exit 1
@@ -69,7 +69,7 @@ if FAKE_MESSAGE_FAILURE=opencode FAKE_STATUS=unchanged apply > "$WORK/out" 2>&1;
   echo 'FAIL: messaging setup failure was ignored' >&2
   exit 1
 fi
-echo 'PASS: messaging is enabled for all four products and setup failures propagate'
+echo 'PASS: messaging is enabled for all five products and setup failures propagate'
 
 grep -qx 'setup claude user' "$WORK/args"
 grep -qx 'setup dsh user' "$WORK/args"

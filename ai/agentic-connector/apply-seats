@@ -71,7 +71,7 @@ if [[ "$status" -ne 0 || "$(jq -s length <<< "$results")" -ne "$(jq length <<< "
   exit 1
 fi
 
-# Rendering OpenCode and Claude Code settings removes the messaging integration.
-for product in claude opencode dsh agy; do
+# Rendering the OpenCode, Claude Code and Codex settings removes the messaging integration.
+for product in claude opencode dsh agy codex; do
   "$connector" messaging enable "$product"
 done

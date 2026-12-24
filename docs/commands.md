@@ -166,6 +166,14 @@ bash ai/agentic-connector/apply-seats   # 席ごとに added / updated / unchang
 - `seats.json` の `@HOME@` は `$HOME`、`@DOTFILES@` はこのリポジトリのルートに置き換わる
 - MCP 接続には mise の shim（`~/.local/share/mise/shims/agentic-connector`）を `--command` で記録する。
   版入りの install パスを記録すると、agentic-connector を上げたときに接続が切れる
+- 最後に `agentic-connector messaging enable` を claude、opencode、dsh、agy、codex に実行する。
+  設定を描画し直すとメイン間通信の連携が消えるので、apply のたびに入れ直す
+  - Codex は、有効化の後に `/hooks` で連携の hook を一度信頼するまで参加しない
+  - kakoi の内側の Codex は中継を起動できない（`~/.local/state/agentic-connector` に書けない）。
+    ほかの製品の会話が中継を動かしている間だけ参加する。参加するのはターミナルの対話セッション
+    だけで、`codex exec` と委譲された Codex は参加しない
+  - agentic-connector を上げた直後は、以前の版の中継が動いている間 `relay_outdated` になる。
+    メイン間通信を使っている会話を全部閉じてから開き直す
 - 席が動くには、ほかに次が要る（apply では入らない）
   - Claude Code 以外をメインにするときの MCP 接続: `agentic-connector setup opencode user` など。
     Claude Code の接続が既にあって内容が違うときは warning を出して変えないので、`--update` を付けて手で実行する

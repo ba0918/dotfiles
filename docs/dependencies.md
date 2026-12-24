@@ -240,6 +240,16 @@ Orca の版が変わるたびにずれるので、書き込みは Orca に任せ
 `mise bootstrap dotfiles status` が `~/.codex/hooks.json` を「差分あり」と出すのも
 Orca の追記によるもので、異常ではない。
 
+agentic-connector のメイン間通信の hook も、この repo に写しを持たない。
+`agentic-connector messaging enable codex` が `~/.codex/hooks.json` の SessionStart、
+UserPromptSubmit、SessionEnd に hook を 1 つずつ足し、`~/.codex/config.toml` に
+`[mcp_servers.agentic-message]` を書く。Orca と違い、`mise bootstrap` が hooks.json を
+描画し直した直後に `ai/agentic-connector/apply-seats` が入れ直すので、消えたままには
+ならない。同じ内容で書き直されるため、Codex の `/hooks` での信頼も残る。
+`mise bootstrap dotfiles status` が「差分あり」と出す点は Orca と同じ。
+この hook は `node` が `PATH` に無いとき、または連携スクリプトが読めないときは何もせず
+正常終了する（`codex-review` プロファイルの席がこれに当たる）。
+
 `statusLine` は `[tools]` の `github:ba0918/claude-statusline` で入れる `claude-statusline` を
 `run-if-present command claude-statusline` で起動する。この repo が導入するものだが、
 `mise install` をまだ流していないマシンでは statusline のたびに「コマンドが無い」エラーが
