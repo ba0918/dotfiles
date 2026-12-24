@@ -22,7 +22,7 @@ cat > "$seats" <<'JSON'
 ]
 JSON
 
-# A stand-in for agentic-connector 0.3.0: records its arguments and input, answers
+# A stand-in for agentic-connector 0.4.0: records its arguments and input, answers
 # setup with FAKE_SETUP and register with one line per seat carrying FAKE_STATUS.
 cat > "$BIN/agentic-connector" <<'FAKE'
 #!/usr/bin/env bash

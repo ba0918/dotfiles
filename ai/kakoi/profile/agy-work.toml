@@ -4,8 +4,9 @@
 # `mise bootstrap dotfiles apply` writes it out to
 # ~/.config/kakoi/profile/agy-work.toml as a real file. `implement` uses it as is;
 # `investigate` adds policy/readonly-workspace.toml, which makes the work place
-# read-only. opencode-work.toml, claude-work.toml and dsh-work.toml are the same profile
-# for the other agent families; only the agent's own state differs between them.
+# read-only. opencode-work.toml, claude-work.toml, codex-work.toml and dsh-work.toml are
+# the same profile for the other agent families; only the agent's own state differs
+# between them.
 #
 # Differences from default.toml:
 #   - Only this agent's own state is writable (~/.gemini/antigravity-cli); the rest of

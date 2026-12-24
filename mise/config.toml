@@ -126,10 +126,12 @@ compile = false
 "~/.config/kakoi/profile/agy-review.toml" = { source = "../ai/kakoi/profile/agy-review.toml", mode = "template" }
 "~/.config/kakoi/profile/claude-review.toml" = { source = "../ai/kakoi/profile/claude-review.toml", mode = "template" }
 "~/.config/kakoi/profile/dsh-review.toml" = { source = "../ai/kakoi/profile/dsh-review.toml", mode = "template" }
+"~/.config/kakoi/profile/codex-review.toml" = { source = "../ai/kakoi/profile/codex-review.toml", mode = "template" }
 "~/.config/kakoi/profile/opencode-work.toml" = { source = "../ai/kakoi/profile/opencode-work.toml", mode = "template" }
 "~/.config/kakoi/profile/claude-work.toml" = { source = "../ai/kakoi/profile/claude-work.toml", mode = "template" }
 "~/.config/kakoi/profile/agy-work.toml" = { source = "../ai/kakoi/profile/agy-work.toml", mode = "template" }
 "~/.config/kakoi/profile/dsh-work.toml" = { source = "../ai/kakoi/profile/dsh-work.toml", mode = "template" }
+"~/.config/kakoi/profile/codex-work.toml" = { source = "../ai/kakoi/profile/codex-work.toml", mode = "template" }
 "~/.local/lib/kakoi/bin/powershell.exe" = { source = "../ai/kakoi/bin/powershell.exe", mode = "template" }
 
 # command-guardian: Claude / Codex の PreToolUse(Bash) hook が読む利用者設定。
@@ -301,6 +303,10 @@ npm = "12.2.3"
 # claude-work プロファイル越しに node で直接起動する。npx のキャッシュはハッシュ名で場所が
 # 変わるため、mise の固定パス（installs/<tool>/global）から読ませる。
 "npm:@agentclientprotocol/claude-agent-acp" = "latest"
+# Codex の ACP アダプタ。agentic-connector の codex 席が kakoi の codex-review /
+# codex-work プロファイル越しに node で直接起動する。同梱の Codex は使わず、席が
+# CODEX_PATH で mise 管理の codex を指定する。
+"npm:@agentclientprotocol/codex-acp" = "latest"
 # Claude Code の typescript-lsp プラグインが起動する LSP。npm -g は node の版ごとに
 # 入るため node を上げると消える。mise で管理する。tsserver はワークスペースの
 # node_modules/typescript を使う（TypeScript 7 は tsserver.js を持たないので使えない）
@@ -320,7 +326,7 @@ gcloud = "latest"
 "github:ba0918/command-guardian" = { version = "latest", minimum_release_age = "0d" }
 "github:ba0918/shoryo" = { version = "latest", minimum_release_age = "0d" }
 "github:ba0918/claude-statusline" = { version = "latest", minimum_release_age = "0d" }
-"github:ba0918/agentic-connector" = { version = "0.3.0", minimum_release_age = "0d" }
+"github:ba0918/agentic-connector" = { version = "0.4.0", minimum_release_age = "0d" }
 "github:ba0918/ptest" = { version = "latest", minimum_release_age = "0d" }
 "npm:wrangler" = "latest"
 "npm:cf" = "latest"

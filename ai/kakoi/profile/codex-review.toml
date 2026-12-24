@@ -1,0 +1,73 @@
+# Run the installed Codex ACP adapter (codex-acp) without giving it the npm registry.
+# The adapter starts `$CODEX_PATH app-server`; CODEX_PATH points at the mise-managed
+# Codex instead of the older one bundled with the adapter. Not at ai/kakoi/shim/codex:
+# that shim starts kakoi again.
+#
+# INITIAL_AGENT_MODE is read-only: the review seat keeps Codex's own mode on top of
+# kakoi, as the DSH review profile keeps DSH's sandbox. Measured 2026-12-24 with
+# codex-acp 2.17.0, Codex 0.180.0 and the seat's `permission: allow`: shell commands
+# run, a write to the workspace fails with "Read-only file system", and the turn ends
+# with an answer instead of being cancelled.
+#
+# PATH carries the install directories of command-guardian and run-if-present, which
+# the Codex hooks (~/.codex/hooks.json) call by name.
+#
+# What stays exposed: ~/.codex holds the account's sign-in credentials and every Codex
+# session transcript, and Codex must use it to run. Session storage and token rotation
+# stay on the host's ~/.codex.
+[mounts]
+mode = "listed"
+ro = [
+    "${workspace}", "${worktree}", "${git_common_dir}",
+    "~/.local/share/mise/installs/node",
+    "~/.local/share/mise/installs/npm-agentclientprotocol-codex-acp",
+    # Codex finds its bundled tools relative to its own binary.
+    "~/.local/share/mise/installs/codex",
+    "~/.local/share/mise/installs/github-ba0918-command-guardian",
+    "~/.local/share/mise/installs/github-ba0918-run-if-present",
+    "~/.config/command-guardian",
+    # The instructions, hooks and skills Codex runs under, as in default.toml.
+    "~/.codex/AGENTS.md", "~/.codex/hooks.json", "~/.codex/hooks",
+    "~/.codex/skills", "~/.codex/prompts",
+    # ~/.codex/AGENTS.md refers to the shared documents here by absolute path, and the
+    # links under ~/.codex/hooks point into ai/shared/hooks.
+    "{{ vars.dotfiles_root }}/ai/shared",
+]
+# Writable as a directory: Codex persists config.toml via tmp + rename, which an
+# rw-file bind of its own would break (see default.toml).
+rw = ["~/.codex", "~/.codex/rules"]
+
+[[mounts.scan]]
+root = "${worktree}"
+names = [".env", ".env.*"]
+prune = [".git"]
+
+[env]
+mode = "clear"
+pass = ["HOME", "USER", "LANG", "TZ"]
+
+# kakoi does not expand `~` in these values, so the home directory is filled in when
+# `mise bootstrap dotfiles apply` renders this file.
+[env.set]
+PATH = "{{ env.HOME }}/.local/share/mise/installs/github-ba0918-command-guardian/global:{{ env.HOME }}/.local/share/mise/installs/github-ba0918-run-if-present/global:/usr/bin:/bin"
+CODEX_PATH = "{{ env.HOME }}/.local/share/mise/installs/codex/global/bin/codex"
+INITIAL_AGENT_MODE = "read-only"
+
+# The ChatGPT sign-in, as in external-review.toml (see the comments there).
+[network]
+mode = "filtered"
+
+[[network.allow]]
+destination = { dns = "chatgpt.com" }
+protocol = "tcp"
+ports = ["443"]
+
+[[network.allow]]
+destination = { dns = "auth.openai.com" }
+protocol = "tcp"
+ports = ["443"]
+
+[[network.allow]]
+destination = { dns = "api.openai.com" }
+protocol = "tcp"
+ports = ["443"]

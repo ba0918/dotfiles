@@ -60,6 +60,28 @@
         "history": "claude-code-local-default", "permission": "allow", "idle": 900, "total": 7200, "quota": "claude"}}
   },
   {
+    "name": "codex-astra", "scope": "user", "agent": "codex", "model": "gpt-6.3-astra[high]", "allow_unverified": false,
+    "profiles": {
+      "review": {
+        "command": "kakoi",
+        "args": ["--nested=isolate", "--profile", "codex-review", "--",
+                 "@HOME@/.local/share/mise/installs/node/global/bin/node",
+                 "@HOME@/.local/share/mise/installs/npm-agentclientprotocol-codex-acp/global/node_modules/@agentclientprotocol/codex-acp/dist/index.js"],
+        "history": "codex", "permission": "allow", "idle": 300, "total": 1800, "quota": "codex"},
+      "investigate": {
+        "command": "kakoi",
+        "args": ["--nested=isolate", "--profile", "codex-work", "--policy-file", "@DOTFILES@/ai/kakoi/policy/readonly-workspace.toml", "--",
+                 "@HOME@/.local/share/mise/installs/node/global/bin/node",
+                 "@HOME@/.local/share/mise/installs/npm-agentclientprotocol-codex-acp/global/node_modules/@agentclientprotocol/codex-acp/dist/index.js"],
+        "history": "codex", "permission": "allow", "idle": 900, "total": 3600, "quota": "codex"},
+      "implement": {
+        "command": "kakoi",
+        "args": ["--nested=isolate", "--profile", "codex-work", "--",
+                 "@HOME@/.local/share/mise/installs/node/global/bin/node",
+                 "@HOME@/.local/share/mise/installs/npm-agentclientprotocol-codex-acp/global/node_modules/@agentclientprotocol/codex-acp/dist/index.js"],
+        "history": "codex", "permission": "allow", "idle": 900, "total": 7200, "quota": "codex"}}
+  },
+  {
     "name": "dsh-astra", "scope": "user", "agent": "deepseek-harness", "model": "[\"openai\",\"gpt-6.3-astra\"]", "allow_unverified": false,
     "profiles": {
       "review": {

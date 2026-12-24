@@ -166,7 +166,7 @@ kakoi --profile external-review --policy-file ai/kakoi/policy/readonly-workspace
 
 agentic-connector の席の `investigate`（調査の委譲）と `implement`（実装の委譲）は、
 エージェントの系統ごとの作業用プロファイルで起動する。正本は `ai/kakoi/profile/` の
-`opencode-work.toml`・`claude-work.toml`・`agy-work.toml`・`dsh-work.toml` で、配り方は
+`opencode-work.toml`・`claude-work.toml`・`codex-work.toml`・`agy-work.toml`・`dsh-work.toml` で、配り方は
 default.toml と同じ。`implement` はそのまま、`investigate` は
 `ai/kakoi/policy/readonly-workspace.toml` を重ねて作業場所を読み取り専用にする。
 席の側の設定は [コマンド](commands.md#agentic-connector-の席) を参照。
@@ -177,7 +177,7 @@ default.toml を土台にした独立のプロファイルで、レビュー用�
 - 書ける: 作業場所（ワークスペース、worktree、共有の `.git`）、`/tmp/kakoi`、パッケージの
   キャッシュ（`~/.cache`、`~/.cargo/registry`、`~/.cargo/git`、`~/.npm`、`~/.bun/install/cache`）、
   そのエージェント自身の状態（opencode は `~/.local/share/opencode` と `~/.local/state/opencode`、
-  Claude Code は `~/.claude`、agy は `~/.gemini/antigravity-cli`、DSH は `~/.dsh`）
+  Claude Code は `~/.claude`、Codex は `~/.codex`、agy は `~/.gemini/antigravity-cli`、DSH は `~/.dsh`）
 - 読み取り専用: そのエージェントの指示と設定、default.toml と同じくホストが実行するこの
   リポジトリの場所（`ai/kakoi/shim`、`ai/shared/hooks`、`npm`、`bun`、`pnpm`）
 - 隠す: default.toml が隠す場所、`ai/shared/deny-patterns.yaml` の directories にある場所、
@@ -191,7 +191,7 @@ default.toml を土台にした独立のプロファイルで、レビュー用�
   （コミットの作者、グローバルの ignore と attributes、pre-commit hook のテンプレート）、
   `~/.config/secretlint`（pre-commit hook が使う secretlint と設定）、
   `~/.config/pnpm`（minimumReleaseAge を持つ設定）。opencode は `~/.config/opencode`、
-  Claude Code は hook が読む `~/.config/command-guardian` も戻す。mise は `~/.config/mise`
+  Claude Code と Codex は hook が読む `~/.config/command-guardian` も戻す。mise は `~/.config/mise`
   無しで動く
 - 環境変数: default.toml と同じく引き継ぎ、認証情報の変数を消す。加えて、起動したセッションの
   識別子（`CLAUDECODE`、`CLAUDE_*`、`CODEX_COMPANION_*`、`HC_*`、`ORCA_*`）を消す
@@ -205,6 +205,14 @@ default.toml を土台にした独立のプロファイルで、レビュー用�
   見えなくなり、ガードの対象のコマンドが終了コード 126 で止まった。また `~/.safe-chain/certs` が
   読み取り専用になり `npm install` が通らなかった（2026-12-16、dsh-deepseek で測定）。
   ここでは kakoi が境界になる。`review` はこのファイルを使わず、DSH のサンドボックスを残す
+- Codex の席の `investigate` と `implement` は codex-acp の `INITIAL_AGENT_MODE` を
+  `agent-full-access` にし、Codex 自前の承認とサンドボックスを使わない。kakoi のシムが
+  `--dangerously-bypass-approvals-and-sandbox` で codex を起動するのと同じく、kakoi が境界になる。
+  `review` は `read-only` のままにする（席の `permission: allow` の下で、コマンドは実行でき、
+  作業場所への書き込みは失敗し、回答は返る。2026-12-24、codex-acp 2.17.0 で測定）。`CODEX_PATH` は
+  mise 管理の codex の実体を指す（アダプタ同梱の古い Codex を使わせないため。シムを指すと
+  kakoi をもう一度起動する）。`codex-review` は環境変数を消して `PATH` を絞るので、hook が呼ぶ
+  `command-guardian` と `run-if-present` の install ディレクトリを `PATH` に足している
 - opencode-work は `~/.local/state/opencode/service.json` も隠す。ここにはホストで動く opencode の
   バックグラウンドサービスのアドレスとパスワードがあり、そのサービスは隔離の外で動く。
   `opencode acp` は自分専用のサーバーを起動するので、このファイルは要らない
@@ -214,7 +222,8 @@ default.toml を土台にした独立のプロファイルで、レビュー用�
 調べることと、依存を入れることのため。その代わり、中から読めるものは外へ送れる。残る露出:
 
 - そのエージェント自身の認証情報と会話履歴（opencode の `auth.json` にある全プロバイダのキー、
-  Claude Code の `~/.claude` にあるサインイン情報と、委譲した側を含む全セッションの記録など）
+  Claude Code の `~/.claude` にあるサインイン情報と、委譲した側を含む全セッションの記録、
+  Codex の `~/.codex` にあるサインイン情報と全セッションの記録など）
 - 隠した場所以外のホーム。`~/.gitconfig`、`~/.local/share`（履歴を除くアプリのデータ）、
   `~/.apm`、`~/ghq` と `~/develop` の checkout など
 - `~/.local/state/leak-terms.txt`（環境固有語の一覧）。pre-commit hook はこれが無いとコミットを

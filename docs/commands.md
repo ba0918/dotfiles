@@ -144,6 +144,9 @@ bash scripts/test_pre_commit.sh            # git template の pre-commit hook（
 - `implement` では中でコミットできる（git worktree の中でも）。pre-commit hook は中でも走る
 - DSH の席の `investigate` と `implement` は `--patch ~/.dsh/acp-patches/work.yml` を重ね、DSH 自前の
   シェルのサンドボックスを外す（kakoi が境界。理由は同じ節）。`review` は DSH のサンドボックスを残す
+- Codex の席は Codex の ACP アダプタ（codex-acp）を node で直接起動する。どのプロファイルでも
+  `CODEX_PATH` で mise 管理の codex を使わせる。`INITIAL_AGENT_MODE` は `investigate` と `implement` が
+  `agent-full-access`（kakoi が境界。理由は同じ節）、`review` は `read-only`
 - `investigate` と `implement` は `--nested=isolate` で起動する。既定の `exec` では、隔離の中
   （kakoi で隔離した codex など）から呼んだとき外側の隔離のまま動き、作業用プロファイルも
   読み取り専用の設定も効かない
@@ -169,7 +172,7 @@ bash ai/agentic-connector/apply-seats   # 席ごとに added / updated / unchang
   - DSH の席: `~/.dsh/profiles/web/cordis.patch.yml`（`--patch` で渡す。dsh web の設定として作られ、
     モデルの一覧を持つ）
   - DSH の席: `ghq get shiguredo/deepseek-harness` と `dsh --check`（取得とビルド）
-  - 各 CLI のログイン: claude、agy、dsh、opencode
+  - 各 CLI のログイン: claude、codex、agy、dsh、opencode
 
 ## clipboard2path-wsl
 
