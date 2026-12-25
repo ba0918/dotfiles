@@ -229,13 +229,13 @@ url = "https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linu
 url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/879721166"
 
 [[tools.gcloud]]
-version = "596.0.1"
+version = "596.0.2"
 backend = "vfox:jdx/vfox-gcloud"
 specifiers = ["latest"]
 
 [tools.gcloud."platforms.linux-x64"]
-checksum = "sha256:ad9949a7c7827207134d8a1b9da1505e4dd9d2924bf36cf44d1acd44c0e1e1a7"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1-linux-x86_64.tar.gz"
+checksum = "sha256:6bcec95729b083f8f2246748837ce25b99bcc43d4bf4ae88e5ff7f24a9c9b26c"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.2-linux-x86_64.tar.gz"
 
 [[tools.gh]]
 version = "2.108.0"
@@ -302,14 +302,14 @@ url = "https://github.com/ba0918/command-guardian/releases/download/v0.3.1/comma
 url_api = "https://api.github.com/repos/ba0918/command-guardian/releases/assets/609953041"
 
 [[tools."github:ba0918/kakoi"]]
-version = "0.8.1"
+version = "0.8.2"
 backend = "github:ba0918/kakoi"
 specifiers = ["latest"]
 
 [tools."github:ba0918/kakoi"."platforms.linux-x64"]
-checksum = "sha256:96eaba1c1b9e3ad0de27c102477448495f5f1052ed802cbc48f7edd95ab98d54"
-url = "https://github.com/ba0918/kakoi/releases/download/v0.8.1/kakoi-v0.8.1-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/kakoi/releases/assets/902746711"
+checksum = "sha256:1f78f2510465f925952542685e4e0a2ab3e1ac4e2135a48064a0b4b58d5ed429"
+url = "https://github.com/ba0918/kakoi/releases/download/v0.8.2/kakoi-v0.8.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/kakoi/releases/assets/938422868"
 
 [[tools."github:ba0918/kemi"]]
 version = "0.4.6"
@@ -332,14 +332,14 @@ url = "https://github.com/ba0918/kotowari/releases/download/kotowari-v0.8.5/koto
 url_api = "https://api.github.com/repos/ba0918/kotowari/releases/assets/807927494"
 
 [[tools."github:ba0918/ptest"]]
-version = "0.2.0"
+version = "0.2.1"
 backend = "github:ba0918/ptest"
 specifiers = ["latest"]
 
 [tools."github:ba0918/ptest"."platforms.linux-x64"]
-checksum = "sha256:c50e6b62a6bc55d9078273469a719cd924204b59c9d4e515cf38e5a972f86075"
-url = "https://github.com/ba0918/ptest/releases/download/v0.2.0/ptest-0.2.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/ptest/releases/assets/909808564"
+checksum = "sha256:ccef4bf430621330ab242dd51f4a5dd8971671825ac03f2514b8fa458e8a3034"
+url = "https://github.com/ba0918/ptest/releases/download/v0.2.1/ptest-0.2.1-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/ptest/releases/assets/936969206"
 
 [[tools."github:ba0918/run-if-present"]]
 version = "0.1.0"
