@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       '@agentclientprotocol/codex-acp':
-        specifier: 2.17.0
-        version: 2.17.0
+        specifier: 2.18.0
+        version: 2.18.0
 
 packages:
 
-  '@agentclientprotocol/codex-acp@2.17.0':
-    resolution: {integrity: sha512-7Xnm2t5fqT2pU3TIzHA1Mck4mZj6yBHO+N0I0JssANxXnmAYG18YSG09BwoY055tFdTAJ+3GHi1RcxO4c1lREA==}
+  '@agentclientprotocol/codex-acp@2.18.0':
+    resolution: {integrity: sha512-OXeyd7mG8ZOIGGiW+ZwoW6G6Exm1VC/+UH9gVGKa/PwH50fY4e3zTCccPgpFhYVDs1CbfC7cJIQTdE+M0FyPNg==}
     hasBin: true
 
-  '@agentclientprotocol/sdk@2.15.0':
-    resolution: {integrity: sha512-mB6TH8bRutv8sIO6/nfUzPbTGU+8wYgrK/YCl77CZppBw+LJngYIWVqho5W5ZdkUc7gApjw973HrRIAwfu6Cbg==}
+  '@agentclientprotocol/sdk@2.16.1':
+    resolution: {integrity: sha512-3+rJtBJ5DIKW6pqMV1Ny1rLi3SNlnOrvOZleS5TzFHpj/kvzqhrqIjW6duuroxxy0Wluiykw6uOM487Qda78QA==}
     peerDependencies:
       '@modelcontextprotocol/server': ^2.4.0
       zod: ^3.25.76 || ^4.0.0
@@ -27,50 +27,50 @@ packages:
       '@modelcontextprotocol/server':
         optional: true
 
-  '@openai/codex-darwin-arm64@0.179.0-darwin-arm64':
-    resolution: {integrity: sha512-JOzMa/uSwC1HH4qnyNtWF9Mr5cwjF1ZEyC+JlahIja13aBw8K1rEKdSJhYSUddG2aprUwlaIPHAtjs8QSQjnMg==}
+  '@openai/codex-darwin-arm64@0.180.0-darwin-arm64':
+    resolution: {integrity: sha512-19IG8fNGmwNPqdkP9EusfDJKCP1iexr+WqpgUMSBD5fSstK25p4G+g4w43G1Mlu286PI+nFEDWyA1bjVSTxAJA==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [darwin]
     aliasOf: '@openai/codex'
 
-  '@openai/codex-darwin-x64@0.179.0-darwin-x64':
-    resolution: {integrity: sha512-k0UcN5+YNcOD7MsRSP8mhhKRid82/rRrsIRgEmxRv2rm6pek7rOQVFe7uwWyCLpQPQt+H2xpKC+u1oYSHaNSkQ==}
+  '@openai/codex-darwin-x64@0.180.0-darwin-x64':
+    resolution: {integrity: sha512-ActayWiZ1sOVQCZkZEMFzRB5eEYi8Baiesav+QLZSkwjH8ZTPMRVVM/9mRkHRXv0LYdsjYrEr8okKSPNiqmHCA==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [darwin]
     aliasOf: '@openai/codex'
 
-  '@openai/codex-linux-arm64@0.179.0-linux-arm64':
-    resolution: {integrity: sha512-lC8ru79BqsM45MgS5GD7oRYKucRp7KrKrSPkk9WMecOZPJ2M9HQc/RAHn7kujvevS5UDQG1d+eBAExAvL9jTzg==}
+  '@openai/codex-linux-arm64@0.180.0-linux-arm64':
+    resolution: {integrity: sha512-8biBqj5XLrjfB1PKB5/WlZjKUGhQ8koRBVi5CIRwg97ZXlcd039vizJ3gOfr/3z/0sUaI+9Rx8GVEtS+fsQ5sA==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [linux]
     aliasOf: '@openai/codex'
 
-  '@openai/codex-linux-x64@0.179.0-linux-x64':
-    resolution: {integrity: sha512-4+3scHuHLyLkwveuIEifTvBeNJq+P66Y1S/e/b6DhJ07egobs0yjfLqDt4eLgrKHqGjjZOZGPC7D6ExlGWBMqA==}
+  '@openai/codex-linux-x64@0.180.0-linux-x64':
+    resolution: {integrity: sha512-J4NDVus5omTCK+onN+a8KFUcXmP2ddc3FB/FPikrGQfIU5eJyMZ/5gu5bvp49+9pbbvx2YwO6VDMqmT+arcyQg==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [linux]
     aliasOf: '@openai/codex'
 
-  '@openai/codex-win32-arm64@0.179.0-win32-arm64':
-    resolution: {integrity: sha512-qD1noukqopmXQG7PXztLkEGFQGVZGck+AsR5wOgyzHL3nmSHzTkD58IEh1eFwHCOuj4fYcTdLDno6lqc1d51hQ==}
+  '@openai/codex-win32-arm64@0.180.0-win32-arm64':
+    resolution: {integrity: sha512-Xgm/yL/aXoyP3AGMPKCGf7n0MK6svAjEr9KZCjodbGnhESTLEpxgw13Qotc4swycbqmRVLOTMvArq/jrVOFbcw==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [win32]
     aliasOf: '@openai/codex'
 
-  '@openai/codex-win32-x64@0.179.0-win32-x64':
-    resolution: {integrity: sha512-+5PWoSzczP4pq5IiBTSSyQme0kbpYBRYqKbpZ8lxkH3InEa93WlHhYEAJ/yWem1zE2/YboHeF4hgoSC8Aj+mdg==}
+  '@openai/codex-win32-x64@0.180.0-win32-x64':
+    resolution: {integrity: sha512-d2lvL89PG2IqUOoF66EeGOUP9swhXcXDrjcEUqf0oEwa6jUWbGGpi6pnZWugr4UsqsHNcPgMlA5JnHINRH6g0Q==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
     aliasOf: '@openai/codex'
 
-  '@openai/codex@0.179.0':
-    resolution: {integrity: sha512-lLH1ba5CW1xIqlyMLUttVB/zL+TZ+z+2BpBIJ0aczOooIhiNA+XgDpPiG9PMh4XwKAxFBwl5bPeyoiICYVRtgA==}
+  '@openai/codex@0.180.0':
+    resolution: {integrity: sha512-zzTQhaseqFwVMeOSQmZEsNfdB/WfNwntpu2AQ9LBpolgdCPJswsdPSbjqT4e4jzrUjM/bcNyCtzoVEfk3UUNXA==}
     engines: {node: '>=16'}
     hasBin: true
 
@@ -161,10 +161,10 @@ packages:
 
 snapshots:
 
-  '@agentclientprotocol/codex-acp@2.17.0':
+  '@agentclientprotocol/codex-acp@2.18.0':
     dependencies:
-      '@agentclientprotocol/sdk': 2.15.0(zod@4.6.7)
-      '@openai/codex': 0.179.0
+      '@agentclientprotocol/sdk': 2.16.1(zod@4.6.7)
+      '@openai/codex': 0.180.0
       cross-spawn: 7.1.2
       diff: 9.0.0
       open: 11.0.4
@@ -173,36 +173,36 @@ snapshots:
     transitivePeerDependencies:
       - '@modelcontextprotocol/server'
 
-  '@agentclientprotocol/sdk@2.15.0(zod@4.6.7)':
+  '@agentclientprotocol/sdk@2.16.1(zod@4.6.7)':
     dependencies:
       zod: 4.6.7
 
-  '@openai/codex-darwin-arm64@0.179.0-darwin-arm64':
+  '@openai/codex-darwin-arm64@0.180.0-darwin-arm64':
     optional: true
 
-  '@openai/codex-darwin-x64@0.179.0-darwin-x64':
+  '@openai/codex-darwin-x64@0.180.0-darwin-x64':
     optional: true
 
-  '@openai/codex-linux-arm64@0.179.0-linux-arm64':
+  '@openai/codex-linux-arm64@0.180.0-linux-arm64':
     optional: true
 
-  '@openai/codex-linux-x64@0.179.0-linux-x64':
+  '@openai/codex-linux-x64@0.180.0-linux-x64':
     optional: true
 
-  '@openai/codex-win32-arm64@0.179.0-win32-arm64':
+  '@openai/codex-win32-arm64@0.180.0-win32-arm64':
     optional: true
 
-  '@openai/codex-win32-x64@0.179.0-win32-x64':
+  '@openai/codex-win32-x64@0.180.0-win32-x64':
     optional: true
 
-  '@openai/codex@0.179.0':
+  '@openai/codex@0.180.0':
     optionalDependencies:
-      '@openai/codex-darwin-arm64': 0.179.0-darwin-arm64
-      '@openai/codex-darwin-x64': 0.179.0-darwin-x64
-      '@openai/codex-linux-arm64': 0.179.0-linux-arm64
-      '@openai/codex-linux-x64': 0.179.0-linux-x64
-      '@openai/codex-win32-arm64': 0.179.0-win32-arm64
-      '@openai/codex-win32-x64': 0.179.0-win32-x64
+      '@openai/codex-darwin-arm64': 0.180.0-darwin-arm64
+      '@openai/codex-darwin-x64': 0.180.0-darwin-x64
+      '@openai/codex-linux-arm64': 0.180.0-linux-arm64
+      '@openai/codex-linux-x64': 0.180.0-linux-x64
+      '@openai/codex-win32-arm64': 0.180.0-win32-arm64
+      '@openai/codex-win32-x64': 0.180.0-win32-x64
 
   bundle-name@4.1.1:
     dependencies:
