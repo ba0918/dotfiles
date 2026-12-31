@@ -2,9 +2,25 @@
 
 `ba0918` の dotfiles。**mise** の `bootstrap` で管理する。
 
-## セットアップ（新マシン / WSL 内）
+## セットアップ（WSL2 / ネイティブ Ubuntu）
 
-前提: まっさらな WSL。Windows 側の環境構築は対象外。
+Ubuntu 24.04 / 26.04 LTS（amd64）が対象。一般ユーザーで実行する。
+WSL はカーネル名で判定するため、SSH 経由でもホスト名や Windows 側の環境変数に依存しない。
+Ubuntu Server ではインストール時に OpenSSH を選び、リモートからの鍵認証を先に確認しておく。
+
+| 項目 | WSL2 | ネイティブ Ubuntu |
+|---|---|---|
+| fish | PowerShell、clip、画像貼り付け | BROWSER を保持。Windows 用の alias とキー割り当ては作らない |
+| Yazi | Explorer で開く | GUI があれば xdg-open。画面のない SSH セッションでは無効 |
+| Docker（任意） | Desktop との二重起動を防ぎ、必要なら wsl.conf を更新 | Docker Engine を導入。wsl.conf は触らない |
+| ssh/install.sh | Windows ホスト向けに localhost 限定で構成 | 接続を切らないよう変更前に終了。既存の OpenSSH を使う |
+
+既存の WSL で更新したときも、一度 `./bootstrap.sh --dry-run` で確認し、`./bootstrap.sh` で
+ホスト判定と Yazi 用のリンクを配置してから fish を再起動する。
+
+新規環境では git、curl、gnupg、ca-certificates、sudo と Ubuntu の universe が必要。
+24.04 は同梱の fish 4 PPA、26.04 は Ubuntu の fish を使う。既存の apt ソースは自動で書き換えない。
+OS をアップグレードした場合は古い PPA と Docker の配布元を先に確認する。
 
 ```bash
 # 1. repo を clone（場所は自由。repo 内の相対パスで解決される）
@@ -14,13 +30,15 @@ git clone https://github.com/ba0918/dotfiles.git ~/develop/dotfiles
 ~/develop/dotfiles/mise/install.sh --dry-run   # 検証だけ試す
 ~/develop/dotfiles/mise/install.sh             # 検証して導入
 
+export PATH="$HOME/.local/bin:$PATH"
+
 # 3. 変更予定を確認して適用（config の場所解決・trust・apt 設定を含む）
 ~/develop/dotfiles/bootstrap.sh --dry-run
 ~/develop/dotfiles/bootstrap.sh
 
-# 4. (opt-in) Docker Desktop を使わない機械だけ: WSL 内に dockerd を直接入れる
+# 4. (opt-in) Docker Desktop を使わない機械だけ: Ubuntu に dockerd を直接入れる
 ~/develop/dotfiles/docker/install.sh --dry-run   # 計画を確認
-~/develop/dotfiles/docker/install.sh             # 適用（sudo。systemd 未有効なら wsl --shutdown が必要）
+~/develop/dotfiles/docker/install.sh             # 適用（sudo。WSL で systemd 未有効なら wsl --shutdown が必要）
 
 # 5. (opt-in) Windows 側の IDE / エージェントから WSL へ ssh する機械だけ
 ~/develop/dotfiles/ssh/install.sh --dry-run      # 計画を確認
@@ -36,7 +54,7 @@ keyserver を引く必要がなく、鍵が差し替われば diff に出る。�
 初回適用後は fish から `mise bootstrap` を使える。mise 本体は `self_update.auto` により
 self-update で最新版へ追従する。apt で導入した環境では self-update が封じられるため、
 その場合だけ `apt upgrade` で更新する。
-clipboard2path / Devbox の補助初期化に失敗した場合は、エラーと警告を表示して続行する。
+clipboard2path（WSL のみ） / Devbox の補助初期化に失敗した場合は、エラーと警告を表示して続行する。
 警告が出たら原因を解消して `bootstrap.sh` を再実行する。
 
 ## fish プラグイン

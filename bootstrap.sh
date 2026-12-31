@@ -35,22 +35,29 @@ for arg in "$@"; do
 	esac
 done
 
+suite="$(bash "${REPO_ROOT}/scripts/host.sh" ubuntu-suite)"
+APT_SOURCES_DIR="${BOOTSTRAP_APT_SOURCES_DIR:-/etc/apt/sources.list.d}"
+
 # Install bundled apt repos (apt/*.sources) into /etc/apt/sources.list.d/.
 install_apt_repos() {
 	local repo updated=false
 	for repo in "${REPO_ROOT}"/apt/*.sources; do
 		[ -e "${repo}" ] || continue
+		# Resolute already carries fish 4. Never mix Noble packages into it.
+		if [[ "${repo}" == *-noble.sources && "${suite}" != noble ]]; then
+			continue
+		fi
 		# A repo already registered under another file name (a docker.list or
 		# mise.list written by hand from the vendor's docs) must not be added a
 		# second time: apt then warns about duplicate targets on every update.
 		uri_host="$(sed -n 's|^URIs:[[:space:]]*[a-z]*://\([^/[:space:]]*\).*|\1|p' "${repo}" | head -1)"
-		if [ -n "${uri_host}" ] && grep -rlq -- "${uri_host}" /etc/apt/sources.list.d/ 2>/dev/null; then
+		if [ -n "${uri_host}" ] && grep -rlq -- "${uri_host}" "${APT_SOURCES_DIR}/" 2>/dev/null; then
 			continue
 		fi
-		if [ ! -e "/etc/apt/sources.list.d/$(basename "${repo}")" ]; then
+		if [ ! -e "${APT_SOURCES_DIR}/$(basename "${repo}")" ]; then
 			echo "apt: installing $(basename "${repo}")"
 			if [ "${DRY_RUN}" = false ]; then
-				sudo cp "${repo}" /etc/apt/sources.list.d/
+				sudo cp "${repo}" "${APT_SOURCES_DIR}/"
 				updated=true
 			fi
 		fi
@@ -87,7 +94,7 @@ mise bootstrap "$@"
 
 # Clipboard2path service: unit / wl-paste wrapper はツールの init が生成する。
 # fish hook は dotfiles 管理なので --no-hook（冪等 — 再実行しても既存は上書き）。
-if [ "${DRY_RUN}" = false ]; then
+if [ "${DRY_RUN}" = false ] && bash "${REPO_ROOT}/scripts/host.sh" is-wsl; then
 	mise x github:ba0918/clipboard2path-wsl -- clipboard2path-wsl init --no-hook || \
 		clipboard2path-wsl init --no-hook || \
 		echo "bootstrap: warning: clipboard2path initialization failed (continuing)" >&2

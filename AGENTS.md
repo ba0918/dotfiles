@@ -5,14 +5,14 @@ Claude Code / Codex / Cursor / Aider and others load it directly.
 
 ## Project overview
 
-- Personal dotfiles (WSL2 + fish + a number of dev tools)
+- Personal dotfiles (Ubuntu 24.04 / 26.04 on WSL2 or native Linux + fish + a number of dev tools)
 - Management: declarative symlink deployment via **mise bootstrap**
   (`[bootstrap.packages]` / `[dotfiles]` / `[tools]`)
 - Each top-level directory is a "package". A path inside a package reproduces its
   `$HOME`-relative path as is, and the `[dotfiles]` source declarations in
   `mise/config.toml` deploy it as a symlink into `$HOME`
 - The real global config is `mise/config.toml` (referenced by `MISE_GLOBAL_CONFIG_FILE`)
-- Users: single user / single machine today; possibly cross-environment in the future
+- Users: single user across WSL2 and native Ubuntu machines
 
 ## Rules to follow when changing things
 

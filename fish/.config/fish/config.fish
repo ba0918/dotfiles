@@ -44,7 +44,11 @@ SHELL=(status fish-path) devbox global shellenv --init-hook | source
 
 # environment
 set -gx EDITOR nvim
-set -gx BROWSER powershell.exe
+set -l is_wsl false
+if bash "$dotfiles_root/scripts/host.sh" is-wsl
+    set is_wsl true
+    set -gx BROWSER powershell.exe
+end
 set -gx PAGER 'less -R'
 set -gx BAT_THEME OneHalfDark
 
@@ -57,7 +61,9 @@ if status is-interactive
     alias bat batcat
     alias fd fdfind
     # WSL → Windows クリップボード (UTF-8 → UTF-16LE + BOM 変換で文字化け回避)
-    alias clip 'iconv -t utf16 | clip.exe'
+    if test "$is_wsl" = true
+        alias clip 'iconv -t utf16 | clip.exe'
+    end
 
     # config 再読込（設定変更を即時反映）
     alias reload 'source ~/.config/fish/config.fish'

@@ -5,6 +5,5 @@
 
 [mgr]
 prepend_keymap = [
-  # WSL: Windows エクスプローラーで現在のディレクトリを開く
-  { on = "E", run = "shell 'explorer.exe .' --orphan", desc = "Open current dir in Windows Explorer" },
+  { on = "E", run = """shell 'bash "$HOME/.config/yazi/open.sh" open .' --orphan""", desc = "Open current directory" },
 ]

@@ -46,6 +46,12 @@ for arg in "$@"; do
 	esac
 done
 
+# On a remote host the loopback-only drop-in would cut off SSH access.
+if ! bash "${HERE}/../scripts/host.sh" is-wsl; then
+	echo 'ssh/install.sh: WSL only. Keep the native OpenSSH listener and configure keys separately.' >&2
+	exit 1
+fi
+
 SSHD_CONF_DIR="${SSH_INSTALL_SSHD_CONF_DIR:-/etc/ssh/sshd_config.d}"
 SOCKET_CONF_DIR="${SSH_INSTALL_SOCKET_CONF_DIR:-/etc/systemd/system/ssh.socket.d}"
 WSL_CONF="${SSH_INSTALL_WSL_CONF:-/etc/wsl.conf}"

@@ -116,6 +116,7 @@ git diff                                   # 修正内容を見て、必要な�
 pytest ai/shared/hooks/tests               # security hooks（[tools] の pipx:pytest。python3 -m pytest は不可）
 bash scripts/test_generate_deny.sh         # deny 生成スクリプト
 bash scripts/test_mise_install.sh          # mise 導入スクリプト（署名検証）
+bash scripts/test_host.sh                  # WSL 判定と Yazi の起動先
 bash scripts/test_docker_install.sh        # Docker 導入スクリプト
 bash scripts/test_ssh_install.sh           # sshd 導入スクリプト
 bash scripts/test_run_tests.sh             # テスト入口（run-tests.sh）自身
@@ -182,7 +183,7 @@ bash ai/agentic-connector/apply-seats   # 席ごとに added / updated / unchang
   - DSH の席: `ghq get shiguredo/deepseek-harness` と `dsh --check`（取得とビルド）
   - 各 CLI のログイン: claude、codex、agy、dsh、opencode
 
-## clipboard2path-wsl
+## clipboard2path-wsl（WSL 専用）
 
 クリップボードの画像をファイル保存してパスを返す daemon（自作ツール）。
 binary は mise の `[tools]` で導入し、systemd unit は `init` で生成する。
@@ -254,7 +255,7 @@ herdr plugin install smarzban/herdr-file-viewer
 herdr plugin list
 ```
 
-## Docker（WSL 内ネイティブ）
+## Docker Engine（ネイティブ Ubuntu / WSL）
 
 Docker Desktop 環境では使わない。opt-in の導入スクリプト。
 

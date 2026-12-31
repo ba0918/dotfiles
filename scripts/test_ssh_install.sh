@@ -16,6 +16,10 @@ SCRIPT="${ROOT}/ssh/install.sh"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT
+mkdir -p "${TMP}/bin"
+printf '%s\n' '#!/bin/sh' 'echo "${TEST_KERNEL:-6.6-microsoft-standard-WSL2}"' > "${TMP}/bin/uname"
+chmod +x "${TMP}/bin/uname"
+export PATH="${TMP}/bin:$PATH"
 
 pass=0
 fail=0
@@ -61,6 +65,10 @@ run() {
 	RC=$?
 	set -e
 }
+
+S="${TMP}/native"; fresh "${S}"
+TEST_KERNEL=6.17.0-generic run "${S}" --dry-run
+check "native SSH is left alone" '[ "${RC}" -ne 0 ] && grep -q "WSL only" <<<"${OUT}" && ! grep -q "^plan:" <<<"${OUT}"'
 
 # --- fresh machine: every step is planned ----------------------------------------
 

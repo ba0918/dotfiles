@@ -55,9 +55,8 @@
 
 `fish/.config/fish` は以下に依存する:
 
-- **fish 本体** — 4.x は repo 同梱の PPA（`apt/fish-shell-ubuntu-release-4-noble.sources`）
-  から `apt:fish` で導入。`apt/*.sources` と `docker/docker.sources` は `Suites: noble` と
-  ファイル名で Ubuntu 24.04 に固定している。Ubuntu を上げるときはここを先に直す
+- **fish 本体** — Ubuntu 24.04 は同梱の PPA、26.04 は標準の universe から `apt:fish` で 4.x を導入。
+  `scripts/host.sh ubuntu-suite` が /etc/os-release を確認する
 - **シェルツール** — `bat` / `fd-find` / `eza` / `zoxide`。
   config.fish の alias / abbr / プロンプト連携に使う。`bat` と `fd-find` は
   `[bootstrap.packages]` の `apt:*` 宣言、`eza` と `zoxide` は `[tools]` で導入する
@@ -67,7 +66,7 @@
 - **clipboard2path-wsl** — 自作ツール（[ba0918/clipboard2path-wsl]）。
   クリップボードの画像をファイル保存してパスを返す daemon。
   binary は `[tools]` の `github:ba0918/clipboard2path-wsl` で GitHub Releases から
-  直接導入する。systemd user service と
+  直接導入する。バイナリと wl-clipboard は共通で、WSL のときだけ初期化する。systemd user service と
   wl-paste wrapper は `clipboard2path-wsl init --no-hook` が生成する
   （fish hook のみ `conf.d/clipboard2path.fish` を dotfiles 管理）
 - **Aikido Safe Chain**（[AikidoSec/safe-chain]）— npm / pnpm / bun / pip 等の
@@ -94,7 +93,7 @@
 
 - **yazi** — `[tools]` の `yazi`。`ya` 関数で起動すると終了時のカレント
   ディレクトリに移動。`S` で ripgrep によるファイル内容検索、`E` で
-  Windows Explorer を開く（WSL 向け opener は `explorer.exe` へ委譲）
+  現在のディレクトリを開く。WSL は Explorer、ネイティブの GUI は xdg-open を使う
 
 ## glow
 
@@ -345,11 +344,11 @@ UserPromptSubmit、SessionEnd に hook を 1 つずつ足し、`~/.codex/config.
 [mise/install.sh](../mise/install.sh) が GPG 署名を、更新時は self-update の zipsign
 署名を検証する。ただし冷却期間は無く、リリース当日の版へ上がりうる。
 
-## Docker（WSL 内ネイティブ）
+## Docker Engine（ネイティブ Ubuntu / WSL）
 
 `docker/install.sh` が Docker 公式 apt リポジトリ・`docker-ce` 一式・
-`/etc/docker/daemon.json`・`docker` グループ・`/etc/wsl.conf` の `systemd=true`
-を冪等に整える。
+`/etc/docker/daemon.json`・`docker` グループを整える。新規の apt ソースには
+ホストの Ubuntu コード名を使う。WSL だけ `/etc/wsl.conf` の `systemd=true` を設定する。
 
 `[bootstrap.packages]` には入れない。会社 PC のように Docker Desktop の
 WSL 統合が daemon を提供する環境で `docker-ce` を入れると

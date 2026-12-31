@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Native dockerd inside WSL — opt-in, not part of `mise bootstrap`.
+# Docker Engine on Ubuntu (native or WSL) — opt-in, not part of `mise bootstrap`.
 #
 # Two kinds of machine share these dotfiles: ones where Docker Desktop on
 # Windows provides the daemon through its WSL integration, and ones with
@@ -15,7 +15,7 @@
 #   3. /etc/docker/daemon.json from docker/daemon.json (never overwrites one
 #      that already exists and differs)
 #   4. the current user in the `docker` group
-#   5. systemd=true in /etc/wsl.conf, which docker.service needs; this takes
+#   5. WSL only: systemd=true in /etc/wsl.conf, which docker.service needs; this takes
 #      effect only after `wsl --shutdown` from Windows
 #   6. docker.service enabled and started (when systemd is already running)
 #
@@ -106,16 +106,9 @@ in_docker_group() {
 	return 1
 }
 
-# The wsl.conf content with systemd enabled, from the shared helper. Comparing
-# it with the file decides whether anything has to be written: a `systemd=true`
-# outside [boot], or a second [boot] section, no longer passes for enabled.
-WSL_CONF_WANTED="$(mktemp)"
-trap 'rm -f "${WSL_CONF_WANTED}"' EXIT
-bash "${HERE}/../scripts/wsl-conf-systemd.sh" "${WSL_CONF}" > "${WSL_CONF_WANTED}"
-
-wsl_systemd_enabled() {
-	[ -f "${WSL_CONF}" ] && cmp -s "${WSL_CONF_WANTED}" "${WSL_CONF}"
-}
+suite="$(bash "${HERE}/../scripts/host.sh" ubuntu-suite)"
+work="$(mktemp -d)"
+trap 'rm -rf "${work}"' EXIT
 
 # --- 1. apt source ---------------------------------------------------------------------
 
@@ -128,8 +121,10 @@ docker_source_present() {
 	grep -rlq 'download\.docker\.com' "${SOURCES_DIR}" 2>/dev/null
 }
 if ! docker_source_present; then
-	plan "apt source ${SOURCES_DIR}/${SOURCE_NAME}"
-	run sudo install -m 0644 "${HERE}/${SOURCE_NAME}" "${SOURCES_DIR}/${SOURCE_NAME}"
+	plan "apt source ${SOURCES_DIR}/${SOURCE_NAME} (suite ${suite})"
+	sed "s/^Suites: noble$/Suites: ${suite}/" "${HERE}/${SOURCE_NAME}" > "${work}/docker.sources"
+	grep -qx "Suites: ${suite}" "${work}/docker.sources"
+	run sudo install -m 0644 "${work}/docker.sources" "${SOURCES_DIR}/${SOURCE_NAME}"
 	run sudo apt-get update
 fi
 
@@ -162,13 +157,17 @@ fi
 
 # --- 5. systemd in wsl.conf ------------------------------------------------------------------
 
-if ! wsl_systemd_enabled; then
-	plan "wsl.conf: enable systemd in ${WSL_CONF} (then run \`wsl --shutdown\` from Windows and reopen the distro)"
-	if [ "${DRY_RUN}" = true ]; then
-		printf '  would write %s as:\n' "${WSL_CONF}"
-		sed 's/^/    /' "${WSL_CONF_WANTED}"
-	else
-		sudo install -m 0644 "${WSL_CONF_WANTED}" "${WSL_CONF}"
+if bash "${HERE}/../scripts/host.sh" is-wsl; then
+	WSL_CONF_WANTED="${work}/wsl.conf"
+	bash "${HERE}/../scripts/wsl-conf-systemd.sh" "${WSL_CONF}" > "${WSL_CONF_WANTED}"
+	if ! cmp -s "${WSL_CONF_WANTED}" "${WSL_CONF}"; then
+		plan "wsl.conf: enable systemd in ${WSL_CONF} (then run \`wsl --shutdown\` from Windows and reopen the distro)"
+		if [ "${DRY_RUN}" = true ]; then
+			printf '  would write %s as:\n' "${WSL_CONF}"
+			sed 's/^/    /' "${WSL_CONF_WANTED}"
+		else
+			sudo install -m 0644 "${WSL_CONF_WANTED}" "${WSL_CONF}"
+		fi
 	fi
 fi
 
