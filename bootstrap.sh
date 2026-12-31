@@ -36,6 +36,7 @@ for arg in "$@"; do
 done
 
 suite="$(bash "${REPO_ROOT}/scripts/host.sh" ubuntu-suite)"
+APT_SOURCES_DIR="${BOOTSTRAP_APT_SOURCES_DIR:-/etc/apt/sources.list.d}"
 
 # Install bundled apt repos (apt/*.sources) into /etc/apt/sources.list.d/.
 install_apt_repos() {
@@ -50,13 +51,13 @@ install_apt_repos() {
 		# mise.list written by hand from the vendor's docs) must not be added a
 		# second time: apt then warns about duplicate targets on every update.
 		uri_host="$(sed -n 's|^URIs:[[:space:]]*[a-z]*://\([^/[:space:]]*\).*|\1|p' "${repo}" | head -1)"
-		if [ -n "${uri_host}" ] && grep -rlq -- "${uri_host}" /etc/apt/sources.list.d/ 2>/dev/null; then
+		if [ -n "${uri_host}" ] && grep -rlq -- "${uri_host}" "${APT_SOURCES_DIR}/" 2>/dev/null; then
 			continue
 		fi
-		if [ ! -e "/etc/apt/sources.list.d/$(basename "${repo}")" ]; then
+		if [ ! -e "${APT_SOURCES_DIR}/$(basename "${repo}")" ]; then
 			echo "apt: installing $(basename "${repo}")"
 			if [ "${DRY_RUN}" = false ]; then
-				sudo cp "${repo}" /etc/apt/sources.list.d/
+				sudo cp "${repo}" "${APT_SOURCES_DIR}/"
 				updated=true
 			fi
 		fi

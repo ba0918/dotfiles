@@ -63,8 +63,11 @@ exit "${FALLBACK_FAIL}"
 SH
 chmod +x "${TMP}/bin/"*
 
+# The host's own apt sources must not decide which repos the tests see.
+mkdir -p "${TMP}/sources.list.d"
 run() {
     env -u MISE_GLOBAL_CONFIG_ROOT HOME="${TMP}/home" PATH="${TMP}/bin:/usr/bin:/bin" \
+        BOOTSTRAP_APT_SOURCES_DIR="${TMP}/sources.list.d" \
         INIT_FAIL="$1" FALLBACK_FAIL="$2" bash "${TMP}/repo/bootstrap.sh" "${@:3}" \
         >"${TMP}/out" 2>"${TMP}/err"
 }
