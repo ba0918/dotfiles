@@ -17,6 +17,13 @@ SCRIPT="${ROOT}/docker/install.sh"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT
+mkdir -p "${TMP}/bin"
+printf '%s\n' '#!/bin/sh' 'echo "${TEST_KERNEL:-6.6-microsoft-standard-WSL2}"' > "${TMP}/bin/uname"
+chmod +x "${TMP}/bin/uname"
+export PATH="${TMP}/bin:$PATH"
+export DOTFILES_OS_RELEASE="${TMP}/os-release"
+echo 'UBUNTU_CODENAME=noble' > "$DOTFILES_OS_RELEASE"
+
 
 pass=0
 fail=0
@@ -113,6 +120,12 @@ S="${TMP}/daemon"; fresh "${S}"
 echo '{"bip":"10.9.0.1/24"}' > "${S}/docker/daemon.json"
 INSTALLED="" GROUPS_="" run "${S}" --dry-run
 check "a differing daemon.json is reported, not replaced" 'grep -qi "daemon.json differs" <<<"${OUT}" && ! grep -q "^plan: daemon.json" <<<"${OUT}"'
+
+S="${TMP}/native"; fresh "${S}"
+echo 'UBUNTU_CODENAME=resolute' > "$DOTFILES_OS_RELEASE"
+TEST_KERNEL=6.17.0-generic run "${S}" --dry-run
+check "native Docker uses Resolute and leaves wsl.conf alone" \
+    '[ "${RC}" -eq 0 ] && grep -q "suite resolute" <<<"${OUT}" && ! grep -q "wsl.conf" <<<"${OUT}"'
 
 # --- summary ------------------------------------------------------------------------
 

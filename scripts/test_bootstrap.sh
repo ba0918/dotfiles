@@ -6,7 +6,14 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "${TMP}"' EXIT
-mkdir -p "${TMP}/repo" "${TMP}/bin" "${TMP}/home/.safe-chain/bin"
+mkdir -p "${TMP}/bin"
+printf '%s\n' '#!/bin/sh' 'echo "${TEST_KERNEL:-6.6-microsoft-standard-WSL2}"' > "${TMP}/bin/uname"
+chmod +x "${TMP}/bin/uname"
+export DOTFILES_OS_RELEASE="${TMP}/os-release"
+echo 'UBUNTU_CODENAME=noble' > "$DOTFILES_OS_RELEASE"
+
+mkdir -p "${TMP}/repo/scripts" "${TMP}/home/.safe-chain/bin"
+cp "${ROOT}/scripts/host.sh" "${TMP}/repo/scripts/"
 cp "${ROOT}/bootstrap.sh" "${TMP}/repo/bootstrap.sh"
 # The installed Safe Chain reports the version bootstrap.sh pins, so the
 # installer is not fetched unless a test replaces this stand-in.
@@ -61,6 +68,14 @@ run() {
         INIT_FAIL="$1" FALLBACK_FAIL="$2" bash "${TMP}/repo/bootstrap.sh" "${@:3}" \
         >"${TMP}/out" 2>"${TMP}/err"
 }
+
+TEST_KERNEL=6.17.0-generic run 1 1
+grep -q 'warning: devbox' "${TMP}/err"
+if grep -q 'clipboard2path' "${TMP}/err"; then
+    echo 'FAIL: native bootstrap touched the WSL clipboard' >&2
+    exit 1
+fi
+echo 'PASS: native bootstrap keeps Devbox but skips WSL clipboard setup'
 
 run 1 1
 if ! grep -q 'warning: clipboard2path initialization failed' "${TMP}/err" ||
@@ -142,3 +157,15 @@ rm "${TMP}/home/.config/fish/config.fish"
 run 0 0
 test ! -s "${TMP}/err"
 echo 'PASS: a reinstall without a fish config emits no warnings'
+
+mkdir -p "${TMP}/repo/apt"
+touch "${TMP}/repo/apt/fish-shell-ubuntu-release-4-noble.sources"
+run 0 0 --dry-run
+grep -q 'fish-shell-ubuntu-release-4-noble' "${TMP}/out"
+echo 'UBUNTU_CODENAME=resolute' > "$DOTFILES_OS_RELEASE"
+run 0 0 --dry-run
+if grep -q 'noble' "${TMP}/out"; then
+    echo 'FAIL: Noble PPA on Resolute' >&2
+    exit 1
+fi
+echo 'PASS: fish PPA follows the Ubuntu release, independently of WSL'

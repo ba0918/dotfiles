@@ -74,6 +74,7 @@ compile = false
 "apt:xfonts-scalable" = "latest"
 
 [dotfiles]
+"~/.local/lib/dotfiles/host.sh" = "../scripts/host.sh"
 "~/.gitconfig" = "../git/.gitconfig"
 "~/.config/git/attributes" = "../git/.config/git/attributes"
 "~/.config/git/ignore" = "../git/.config/git/ignore"
@@ -159,6 +160,7 @@ compile = false
 # ツールの `init --no-hook` が生成。binary は github backend ([tools]) で導入）
 
 # Yazi: 設定のみ（プラグイン・キャッシュは yazi が自分のディレクトリで管理）
+"~/.config/yazi/open.sh" = "../yazi/.config/yazi/open.sh"
 "~/.config/yazi/yazi.toml" = "../yazi/.config/yazi/yazi.toml"
 "~/.config/yazi/keymap.toml" = "../yazi/.config/yazi/keymap.toml"
 
