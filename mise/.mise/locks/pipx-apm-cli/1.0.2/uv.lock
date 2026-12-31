@@ -8,7 +8,7 @@ resolution-markers = [
 ]
 
 [options]
-exclude-newer = "2026-12-23T19:59:44.938830668Z"
+exclude-newer = "2026-12-26T21:45:57.488330502Z"
 
 [[package]]
 name = "aiohappyeyeballs"
@@ -216,7 +216,7 @@ wheels = [
 
 [[package]]
 name = "apm-cli"
-version = "1.0.1"
+version = "1.0.2"
 source = { registry = "https://pypi.org/simple/" }
 dependencies = [
     { name = "click" },
@@ -237,9 +237,9 @@ dependencies = [
     { name = "watchdog" },
     { name = "websockets" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/70/63/76a1be4de938a920ad70cc7069ec4ac13f31262a825ce6230840a21d9301/apm_cli-1.0.1.tar.gz", hash = "sha256:0cd0ff62c5f963ad4854fd0b100f7f9f37013cefede422579197e2d39d798d2e", size = 4180006, upload-time = "2026-12-23T18:11:48.658Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8b/db/2d8a09dc0c082c896653ea9406cbf539fdd976f2151a574c350c8e0b6ff0/apm_cli-1.0.2.tar.gz", hash = "sha256:397af59e8d5fba0d6d12dfd3284b33b86a76fd791b4f2ce86df73d2d4fb03441", size = 4287565, upload-time = "2026-12-26T20:32:39.147Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a2/b2/7f906e055c110410eff6f69de12a939bab8924ef898a2a984410f00827f1/apm_cli-1.0.1-py3-none-any.whl", hash = "sha256:156044eb3709e489bbfa97bff6c9fa3eed60aa72a5232273adfd241ea348d550", size = 4708639, upload-time = "2026-12-23T18:11:46.718Z" },
+    { url = "https://files.pythonhosted.org/packages/71/ba/489eff85edbb67c4152622837b9aabc8058d87214ae63e0c42cf292820de/apm_cli-1.0.2-py3-none-any.whl", hash = "sha256:57db1dc49d44490d77752d331016add1276d5d43b882d314b953e8fa1b6fdb0f", size = 4824496, upload-time = "2026-12-26T20:32:36.638Z" },
 ]
 
 [[package]]
@@ -802,7 +802,7 @@ dependencies = [
     { name = "pip" },
     { name = "pluggy" },
     { name = "puremagic", version = "1.30", source = { registry = "https://pypi.org/simple/" }, marker = "python_full_version < '3.12'" },
-    { name = "puremagic", version = "2.3.0", source = { registry = "https://pypi.org/simple/" }, marker = "python_full_version >= '3.12'" },
+    { name = "puremagic", version = "2.3.1", source = { registry = "https://pypi.org/simple/" }, marker = "python_full_version >= '3.12'" },
     { name = "pydantic" },
     { name = "pyreadline3", marker = "sys_platform == 'win32'" },
     { name = "python-ulid" },
@@ -860,7 +860,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "apm-cli", specifier = "==1.0.1" }]
+requires-dist = [{ name = "apm-cli", specifier = "==1.0.2" }]
 
 [[package]]
 name = "multidict"
@@ -1197,15 +1197,15 @@ wheels = [
 
 [[package]]
 name = "puremagic"
-version = "2.3.0"
+version = "2.3.1"
 source = { registry = "https://pypi.org/simple/" }
 resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'emscripten'",
     "python_full_version >= '3.12' and sys_platform != 'emscripten'",
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a7/8d/4d60110e23f445e2dc106340f9bd5f422bb6c540f4fb21086d3ee44b52ab/puremagic-2.3.0.tar.gz", hash = "sha256:b54e4a69dd37c50bacc879380f132382ab4e9a935529628c8975abcc73e10640", size = 1214491, upload-time = "2026-11-16T04:55:04.12Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f6/0e/ad59e8e4416de8ecec1ed3a40efd9c5846fa1f0c7aceb71957b2e2214f21/puremagic-2.3.1.tar.gz", hash = "sha256:9952f4aaba65e90f6fda5c99badc0c4c20dce475591ba2c7eefea616cc950915", size = 1243626, upload-time = "2026-12-24T01:49:48.748Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8c/40/72fcaa2f4b850da0207c111be7d2748a57a1c8e8ab149fdc1618323a0b87/puremagic-2.3.0-py3-none-any.whl", hash = "sha256:15ce035fe4c3f23e884a105d07448a5a81dd2e297985bdb636928ddf89bb3fe7", size = 73366, upload-time = "2026-11-16T04:55:02.784Z" },
+    { url = "https://files.pythonhosted.org/packages/2b/51/65fbc13f1b0300ce81a0acddcc00c2b3c68bbf0899324e7570cbe52175db/puremagic-2.3.1-py3-none-any.whl", hash = "sha256:2193f5b3a96da873aa37235841a8b2fc51e58c0e8c6de0806f37ad7028a1e23e", size = 73501, upload-time = "2026-12-24T01:49:47.667Z" },
 ]
 
 [[package]]
@@ -1370,11 +1370,11 @@ wheels = [
 
 [[package]]
 name = "pyreadline3"
-version = "3.6.1"
+version = "5.0.5"
 source = { registry = "https://pypi.org/simple/" }
-sdist = { url = "https://files.pythonhosted.org/packages/ef/85/9de23417155b0eaa918da10351f232fd5c58f1a70d9e4a99fc23ad4417ac/pyreadline3-3.6.1.tar.gz", hash = "sha256:b5a04666810e0c7727e6d701394e21684a7a2bae83545a87516f6fd4a1331a94", size = 117333, upload-time = "2026-12-18T23:49:59.751Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b4/92/511b7c0b26af80b73da1c665729e90dd4057b929406ca2c4e475e069dcd1/pyreadline3-5.0.5.tar.gz", hash = "sha256:8a0d1727938d1a4f37d1de02289457986b655666e9f844afe19b34b1786cbfe2", size = 134187, upload-time = "2026-12-26T02:36:45.525Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1f/98/73155707ee73a550a234698b22c785fae13a13eb36208bd3a9adbd4d0ac5/pyreadline3-3.6.1-py3-none-any.whl", hash = "sha256:8645c2a14ea57a933c741fd26f0d8cc08bb5dc69b48c08b07b0d62fd66757375", size = 89638, upload-time = "2026-12-18T23:49:58.69Z" },
+    { url = "https://files.pythonhosted.org/packages/48/83/a5ab852412416a7fe846ef0e14aff67a0a6904aecfd4c7933260bb96952e/pyreadline3-5.0.5-py3-none-any.whl", hash = "sha256:b22425ab6c426eec6e039be4090202ab57f22ba5bc07bf446396a5d9f5a990d3", size = 112019, upload-time = "2026-12-26T02:36:44.625Z" },
 ]
 
 [[package]]
