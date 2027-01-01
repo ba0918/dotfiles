@@ -87,9 +87,12 @@ BASE=$(echo "$BASE" | jq \
 # Step 4: Handle --status
 if $STATUS; then
   if [ -f "$TARGET" ]; then
-    BASE_ALLOW=$(echo "$BASE" | jq -r '.permissions.allow // [] | .[]' | sort)
-    CURRENT_ALLOW=$(jq -r '.permissions.allow // [] | .[]' "$TARGET" | sort)
-    RUNTIME_ALLOW=$(comm -13 <(echo "$BASE_ALLOW") <(echo "$CURRENT_ALLOW"))
+    # sort and comm must agree on the order. uutils coreutils (Ubuntu 26.04) sorts by the
+    # locale but has comm compare by bytes, so a locale-sorted list is rejected as unsorted.
+    # GNU comm follows the locale instead, so both sides are pinned to C.
+    BASE_ALLOW=$(echo "$BASE" | jq -r '.permissions.allow // [] | .[]' | LC_ALL=C sort)
+    CURRENT_ALLOW=$(jq -r '.permissions.allow // [] | .[]' "$TARGET" | LC_ALL=C sort)
+    RUNTIME_ALLOW=$(LC_ALL=C comm -13 <(echo "$BASE_ALLOW") <(echo "$CURRENT_ALLOW"))
 
     echo "=== Managed allow entries (from conf.d/25-allow.json) ==="
     echo "$BASE_ALLOW" | wc -l | xargs printf "%d entries\n"
