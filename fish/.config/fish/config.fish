@@ -42,6 +42,12 @@ set -l devbox_version (mise current aqua:jetify-com/devbox 2>/dev/null)
 test -n "$devbox_version"; and set -gx DEVBOX_USE_VERSION $devbox_version
 SHELL=(status fish-path) devbox global shellenv --init-hook | source
 
+# devbox が上の出力で定義する refresh-global は、$SHELL を固定せずに devbox を
+# 呼び直すため、同じ理由で構文エラーになる。$SHELL を固定した版で上書きする
+function refresh-global --description 'Recompute the devbox global environment'
+    SHELL=(status fish-path) devbox global shellenv --preserve-path-stack -r | source
+end
+
 # environment
 set -gx EDITOR nvim
 set -l is_wsl false
