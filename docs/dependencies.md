@@ -285,6 +285,27 @@ UserPromptSubmit、SessionEnd に hook を 1 つずつ足し、`~/.codex/config.
   `github:ba0918/kemi`（自分がリリースするので `minimum_release_age` は per-tool で 0d）、
   エージェント向けの使い方は apm の `ba0918/kemi/skills/kemi` で配る。
   `ai/claude/CLAUDE.md` と `ai/codex/AGENTS.md` が、diff-review の提示手段としてこのスキルを指定する
+- **kemi / shoryo を別マシンのブラウザから開く** — どちらも既定では `127.0.0.1` で
+  待ち受けるので、サーバーで起動した画面を別マシンのブラウザから開くには、待ち受け
+  アドレスなどを環境変数で渡す（kemi 0.6.0 / shoryo 0.9.0 以降）。値（ホスト名、アドレス、
+  ポートの範囲）はマシン固有なので repo に持たず、各マシンの `~/.config/fish/conf.d/` に
+  未追跡のファイルを置く。fish は `conf.d/*.fish` を起動時に読み込み、`symlink-each` 配布は
+  未追跡のファイルに触れないので、読み込むための仕組みは repo に無い。ファイルを置かない
+  マシンでは既定のまま動く:
+  ```fish
+  # ~/.config/fish/conf.d/local.fish（例。値は各マシンのものに置き換える）
+  set -gx KEMI_BIND 192.0.2.10        # 待ち受けアドレス（IPv4）
+  set -gx KEMI_PUBLIC_HOST myhost     # 表示する URL のホスト名
+  set -gx KEMI_PORT_RANGE 8000-8009   # 空いている最小の番号を使う
+  set -gx KEMI_NO_OPEN 1              # ブラウザを自動で開かない
+  set -gx SHORYO_BIND 192.0.2.10
+  set -gx SHORYO_PUBLIC_HOST myhost
+  set -gx SHORYO_PORT_RANGE 8000-8009
+  ```
+  kemi と shoryo は同じポートの範囲を共有できる。引数を渡せば引数が優先され、値が不正な
+  ときは URL を出す前にエラーで終了する。`127.0.0.1` 以外で待ち受けると、diff や質問の画面が
+  認証なしの平文 HTTP でそのネットワークに公開されるので、`0.0.0.0` ではなく、信頼できる
+  ネットワーク（tailnet など）のアドレスを指定する。値は fish を起動し直したセッションから効く
 - **python** — `[tools]` の `python`（3.15 系）。PATH 上の `python` / `python3` の版を決める。
   宣言が無いと mise のシムは `python3` を system の 3.12 へ落とし、system に無い `python` は
   エラーになる。しばらく 3.14 系に留めていたのは、apm が固定していた pyyaml 6.0.3 に
