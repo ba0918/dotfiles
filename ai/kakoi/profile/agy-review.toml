@@ -9,6 +9,10 @@ ro = [
     "${git_common_dir}",
     "~/.local/share/mise/installs/antigravity-cli",
     "~/.gemini/antigravity-cli/settings.json",
+    # agy 1.6.7 reads the token named antigravity-oauth-token-unified only
+    # after it finds this empty file. Absent on hosts whose token has the
+    # older name; kakoi skips a missing entry.
+    "~/.gemini/antigravity-unified-session",
 ]
 rw = ["~/.gemini/antigravity-cli"]
 
@@ -20,7 +24,11 @@ prune = [".git"]
 [env]
 mode = "clear"
 pass = ["HOME", "USER", "LANG", "TZ"]
-set = { PATH = "/usr/bin:/bin" }
+# The bus address points at no socket on purpose. With neither this variable
+# nor /run/user/<uid>/bus, agy 1.6.7 looks only for the older token name and
+# reports "Authentication required" on a host whose token is the unified one.
+# Mounting the real session bus would expose it to the reviewer.
+set = { PATH = "/usr/bin:/bin", DBUS_SESSION_BUS_ADDRESS = "unix:path=/nonexistent" }
 
 [network]
 mode = "filtered"
