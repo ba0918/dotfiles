@@ -260,14 +260,14 @@ url = "https://github.com/x-motemen/ghq/releases/download/v1.12.0/ghq_linux_amd6
 url_api = "https://api.github.com/repos/x-motemen/ghq/releases/assets/706006368"
 
 [[tools."github:ba0918/agentic-connector"]]
-version = "0.6.0"
+version = "0.6.1"
 backend = "github:ba0918/agentic-connector"
-specifiers = ["0.6.0"]
+specifiers = ["0.6.1"]
 
 [tools."github:ba0918/agentic-connector"."platforms.linux-x64"]
-checksum = "sha256:72f50eb2d0ddfaa88a5f30036008d6b44f01b7b134338f5d4dc4af60c1fa3916"
-url = "https://github.com/ba0918/agentic-connector/releases/download/v0.6.0/agentic-connector-0.6.0-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/agentic-connector/releases/assets/986729971"
+checksum = "sha256:44db10897986eab85e296dbabb3476a5ca41d8e7f22e0f18d3bc162bf3b13c5d"
+url = "https://github.com/ba0918/agentic-connector/releases/download/v0.6.1/agentic-connector-0.6.1-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/agentic-connector/releases/assets/986868406"
 
 [[tools."github:ba0918/claude-statusline"]]
 version = "0.2.0"
