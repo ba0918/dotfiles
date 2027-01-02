@@ -45,24 +45,24 @@ url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-
 url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/871879246"
 
 [[tools.atuin]]
-version = "18.30.0"
+version = "18.30.1"
 backend = "aqua:atuinsh/atuin"
 specifiers = ["latest"]
 
 [tools.atuin."platforms.linux-x64"]
-checksum = "sha256:79817f26dffaa48e3048582273ad7a3036178a99c22a714e16c2fd716d4941b8"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.30.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/971033026"
+checksum = "sha256:b6b56072e619bac890e3b133d971e9bd0093f6ad393251ffe0d403bc12d01b94"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.30.1/atuin-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/976367640"
 provenance = "github-attestations"
 
 [[tools.aws-cli]]
-version = "2.44.10"
+version = "2.44.11"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "blake3:199d547595b702f91e05459addd1bc42e27f7d65367aba1644d783f691f70c3d"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.10.zip"
+checksum = "blake3:5ac705e7e55a0945a9e7991221fd09dfd55018599041a0e9e9da9af6c991a4a8"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.11.zip"
 
 [[tools.bottom]]
 version = "0.16.1"
@@ -260,15 +260,14 @@ url = "https://github.com/x-motemen/ghq/releases/download/v1.12.0/ghq_linux_amd6
 url_api = "https://api.github.com/repos/x-motemen/ghq/releases/assets/706006368"
 
 [[tools."github:ba0918/agentic-connector"]]
-version = "0.5.2"
+version = "0.6.0"
 backend = "github:ba0918/agentic-connector"
-specifiers = ["0.5.2"]
+specifiers = ["0.6.0"]
 
 [tools."github:ba0918/agentic-connector"."platforms.linux-x64"]
-checksum = "sha256:5ec7759d53c786401394c0ff27b03013ff560d07647198bb5245bcd5d36be548"
-checksum_source = "mise-versions"
-url = "https://github.com/ba0918/agentic-connector/releases/download/v0.5.2/agentic-connector-0.5.2-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/ba0918/agentic-connector/releases/assets/953394899"
+checksum = "sha256:72f50eb2d0ddfaa88a5f30036008d6b44f01b7b134338f5d4dc4af60c1fa3916"
+url = "https://github.com/ba0918/agentic-connector/releases/download/v0.6.0/agentic-connector-0.6.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/ba0918/agentic-connector/releases/assets/986729971"
 
 [[tools."github:ba0918/claude-statusline"]]
 version = "0.2.0"
